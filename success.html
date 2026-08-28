@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0a0a0a">
+    <meta name="description" content="Payment successful — Prince Digital Hub">
+    <title>Payment Successful — Prince Digital Hub</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/@phosphor-icons/web@2.1.1/src/index.js"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace']
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background: #0a0a0a;
+            color: #f5f5f7;
+            font-family: Inter, sans-serif;
+            transition: background .3s ease, color .3s ease;
+        }
+
+        html:not(.dark) body {
+            background: #f5f5f7;
+            color: #1d1d1f;
+        }
+
+        .font-mono {
+            font-family: 'JetBrains Mono', monospace !important;
+        }
+
+        .glass {
+            background: rgba(17, 17, 17, .6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, .05);
+        }
+
+        html:not(.dark) .glass {
+            background: rgba(255, 255, 255, .72);
+            border-color: rgba(0, 0, 0, .05);
+        }
+
+        .btn-shine {
+            position: relative;
+            overflow: hidden;
+            background: #f5f5f7;
+            color: #1d1d1f;
+            transition: transform .2s ease;
+        }
+
+        .btn-shine::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -60%;
+            width: 40%;
+            height: 200%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255,255,255,.55),
+                transparent
+            );
+            transform: rotate(25deg);
+            transition: left .5s ease;
+        }
+
+        .btn-shine:hover::after {
+            left: 120%;
+        }
+
+        .btn-shine:hover {
+            transform: scale(1.02);
+        }
+
+        .secondary-btn {
+            background: rgba(255,255,255,.05);
+            border: 1px solid rgba(255,255,255,.08);
+            transition: all .2s ease;
+        }
+
+        html:not(.dark) .secondary-btn {
+            background: rgba(0,0,0,.035);
+            border-color: rgba(0,0,0,.08);
+        }
+
+        .secondary-btn:hover {
+            background: rgba(255,255,255,.09);
+        }
+
+        html:not(.dark) .secondary-btn:hover {
+            background: rgba(0,0,0,.07);
+        }
+
+        .success-circle {
+            position: relative;
+            width: 92px;
+            height: 92px;
+            margin: 0 auto;
+            border-radius: 999px;
+            background: #f5f5f7;
+            color: #1d1d1f;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: popIn .55s cubic-bezier(.2,.8,.2,1) both;
+        }
+
+        .success-circle::before {
+            content: '';
+            position: absolute;
+            inset: -10px;
+            border: 1px solid rgba(255,255,255,.08);
+            border-radius: inherit;
+            animation: pulseRing 1.8s ease-out .4s both;
+        }
+
+        .success-circle i {
+            font-size: 45px;
+            animation: checkIn .45s ease .3s both;
+        }
+
+        @keyframes popIn {
+            from {
+                opacity: 0;
+                transform: scale(.75);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes checkIn {
+            from {
+                opacity: 0;
+                transform: scale(.5) rotate(-15deg);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) rotate(0);
+            }
+        }
+
+        @keyframes pulseRing {
+            0% {
+                opacity: .7;
+                transform: scale(.8);
+            }
+            100% {
+                opacity: 0;
+                transform: scale(1.35);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp .55s ease both;
+        }
+
+        .delay-1 {
+            animation-delay: .08s;
+        }
+
+        .delay-2 {
+            animation-delay: .16s;
+        }
+
+        .delay-3 {
+            animation-delay: .24s;
+        }
+
+        .detail-row + .detail-row {
+            border-top: 1px solid rgba(255,255,255,.05);
+        }
+
+        html:not(.dark) .detail-row + .detail-row {
+            border-color: rgba(0,0,0,.05);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: .01ms !important;
+                transition-duration: .01ms !important;
+            }
+        }
+    </style>
+
+    <script>
+        (() => {
+            try {
+                const theme = localStorage.getItem('pdh_theme');
+
+                if (theme === 'light') {
+                    document.documentElement.classList.remove('dark');
+                } else {
+                    document.documentElement.classList.add('dark');
+                }
+            } catch {
+                document.documentElement.classList.add('dark');
+            }
+        })();
+    </script>
+</head>
+
+<body class="min-h-screen antialiased">
+
+<header class="border-b border-black/5 dark:border-white/5">
+    <div class="mx-auto flex h-16 max-w-[1400px] items-center justify-between px-4 sm:px-6 lg:px-8">
+
+        <a href="index.html" class="flex items-center gap-3">
+            <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-white text-black">
+                <i class="ph ph-cube text-xl"></i>
+            </div>
+
+            <div>
+                <div class="text-sm font-bold">
+                    Prince Digital Hub
+                </div>
+
+                <div class="font-mono text-[9px] uppercase tracking-[.18em] text-zinc-500">
+                    Digital Store
+                </div>
+            </div>
+        </a>
+
+        <div class="flex items-center gap-2 text-zinc-500">
+            <i class="ph ph-shield-check text-lg"></i>
+            <span class="hidden text-xs sm:inline">
+                Secure Order
+            </span>
+        </div>
+
+    </div>
+</header>
+
+
+<main class="mx-auto max-w-[1100px] px-4 py-10 sm:px-6 sm:py-16 lg:px-8">
+
+    <!-- Success Header -->
+    <section class="text-center">
+
+        <div class="success-circle">
+            <i class="ph ph-check"></i>
+        </div>
+
+        <div class="fade-in-up delay-1 mt-8">
+
+            <p class="font-mono text-[9px] uppercase tracking-[.25em] text-zinc-500">
+                Payment Complete
+            </p>
+
+            <h1 class="mt-3 text-3xl font-extrabold tracking-[-.04em] sm:text-5xl">
+                Thank you for your order.
+            </h1>
+
+            <p class="mx-auto mt-4 max-w-xl text-sm leading-6 text-zinc-500 sm:text-base">
+                Your payment has been received successfully.
+                Your digital product details are shown below.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- Order Content -->
+    <section class="mt-10 grid gap-6 lg:grid-cols-[1fr_360px]">
+
+        <!-- Order Details -->
+        <div class="glass rounded-3xl p-5 sm:p-7 fade-in-up delay-2">
+
+            <div class="flex items-center justify-between gap-4">
+
+                <div>
+                    <p class="font-mono text-[9px] uppercase tracking-[.2em] text-zinc-500">
+                        Order Details
+                    </p>
+
+                    <h2 class="mt-1 text-lg font-bold">
+                        Purchase confirmation
+                    </h2>
+                </div>
+
+                <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/5">
+                    <i class="ph ph-receipt text-lg text-zinc-500"></i>
+                </div>
+
+            </div>
+
+
+            <div class="mt-6 overflow-hidden rounded-2xl border border-black/5 dark:border-white/5">
+
+                <div class="detail-row flex items-center justify-between gap-4 px-4 py-4">
+
+                    <span class="text-xs text-zinc-500">
+                        Order ID
+                    </span>
+
+                    <span id="orderId"
+                          class="max-w-[60%] break-all text-right font-mono text-xs">
+                        —
+                    </span>
+
+                </div>
+
+
+                <div class="detail-row flex items-center justify-between gap-4 px-4 py-4">
+
+                    <span class="text-xs text-zinc-500">
+                        Payment ID
+                    </span>
+
+                    <span id="paymentId"
+                          class="max-w-[60%] break-all text-right font-mono text-xs">
+                        —
+                    </span>
+
+                </div>
+
+
+                <div class="detail-row flex items-center justify-between gap-4 px-4 py-4">
+
+                    <span class="text-xs text-zinc-500">
+                        Product
+                    </span>
+
+                    <span id="productName"
+                          class="max-w-[60%] text-right text-xs font-medium">
+                        —
+                    </span>
+
+                </div>
+
+
+                <div class="detail-row flex items-center justify-between gap-4 px-4 py-4">
+
+                    <span class="text-xs text-zinc-500">
+                        Customer
+                    </span>
+
+                    <span id="customerName"
+                          class="max-w-[60%] text-right text-xs">
+                        —
+                    </span>
+
+                </div>
+
+
+                <div class="detail-row flex items-center justify-between gap-4 px-4 py-4">
+
+                    <span class="text-xs text-zinc-500">
+                        Email
+                    </span>
+
+                    <span id="customerEmail"
+                          class="max-w-[60%] break-all text-right text-xs">
+                        —
+                    </span>
+
+                </div>
+
+
+                <div class="detail-row flex items-center justify-between gap-4 px-4 py-4">
+
+                    <span class="text-xs text-zinc-500">
+                        Date
+                    </span>
+
+                    <span id="orderDate"
+                          class="text-right font-mono text-xs">
+                        —
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- Items -->
+            <div id="orderItemsSection" class="mt-7">
+
+                <div class="mb-3 flex items-center justify-between">
+
+                    <h3 class="text-sm font-semibold">
+                        Purchased Products
+                    </h3>
+
+                    <span id="itemCount"
+                          class="font-mono text-[9px] uppercase tracking-wider text-zinc-500">
+                        0 items
+                    </span>
+
+                </div>
+
+                <div id="orderItems" class="space-y-3">
+                    <!-- Generated -->
+                </div>
+
+            </div>
+
+
+            <!-- Download Section -->
+            <div id="downloadSection"
+                 class="mt-7 rounded-2xl border border-black/5 bg-white/[.02] p-4 dark:border-white/5">
+
+                <div class="flex gap-3">
+
+                    <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/5">
+                        <i class="ph ph-download-simple text-lg"></i>
+                    </div>
+
+                    <div class="min-w-0 flex-1">
+
+                        <h3 class="text-sm font-semibold">
+                            Your digital product
+                        </h3>
+
+                        <p class="mt-1 text-xs leading-5 text-zinc-500">
+                            Click the button below to access your purchased
+                            digital product.
+                        </p>
+
+                        <div id="downloadButtons" class="mt-4 space-y-2">
+                            <!-- Generated by JS -->
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Right Column -->
+        <aside class="space-y-6">
+
+            <!-- Amount -->
+            <div class="glass rounded-3xl p-5 sm:p-7 fade-in-up delay-2">
+
+                <p class="font-mono text-[9px] uppercase tracking-[.2em] text-zinc-500">
+                    Payment Summary
+                </p>
+
+                <div class="mt-5 flex items-end justify-between gap-4">
+
+                    <div>
+                        <p class="text-sm font-semibold">
+                            Total Paid
+                        </p>
+
+                        <p class="mt-1 text-xs text-zinc-500">
+                            Including processing fee
+                        </p>
+                    </div>
+
+                    <span id="totalAmount"
+                          class="font-mono text-2xl">
+                        ₹0
+                    </span>
+
+                </div>
+
+
+                <div class="mt-5 flex items-center gap-2 rounded-xl border border-black/5 bg-black/[.02] px-3 py-3 dark:border-white/5 dark:bg-white/[.025]">
+
+                    <i class="ph ph-check-circle text-lg"></i>
+
+                    <span class="text-xs text-zinc-500">
+                        Payment status:
+                    </span>
+
+                    <span class="font-mono text-[10px] uppercase tracking-wider">
+                        Completed
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- Actions -->
+            <div class="grid gap-3">
+
+                <a href="products.html"
+                   class="btn-shine flex items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-sm font-semibold">
+                    <i class="ph ph-squares-four"></i>
+                    Browse More Products
+                </a>
+
+                <a href="index.html"
+                   class="secondary-btn flex items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-sm font-semibold">
+                    <i class="ph ph-house"></i>
+                    Back to Home
+                </a>
+
+            </div>
+
+        </aside>
+
+    </section>
+
+
+    <!-- Help -->
+    <section class="mt-6">
+
+        <div class="glass rounded-3xl p-5 sm:p-7">
+
+            <div class="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+
+                <div class="flex gap-3">
+
+                    <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/5">
+                        <i class="ph ph-headset text-lg text-zinc-500"></i>
+                    </div>
+
+                    <div>
+
+                        <h3 class="text-sm font-semibold">
+                            Need help with your order?
+                        </h3>
+
+                        <p class="mt-1 text-xs leading-5 text-zinc-500">
+                            Our support team can help with downloads,
+                            payments, and order questions.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <a href="contact.html"
+                   class="secondary-btn inline-flex shrink-0 items-center justify-center gap-2 rounded-xl px-4 py-3 text-xs font-semibold">
+                    Contact Support
+                    <i class="ph ph-arrow-up-right"></i>
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<script>
+    /* ==========================================
+       PRINCE DIGITAL HUB — SUCCESS PAGE
+    ========================================== */
+
+    const STORAGE = {
+        products: 'pdh_products',
+        orders: 'pdh_orders',
+        lastOrder: 'pdh_last_order'
+    };
+
+
+    /* ==========================================
+       STORAGE HELPERS
+    ========================================== */
+
+    function getStorage(key, fallback) {
+        try {
+            const value = localStorage.getItem(key);
+            return value ? JSON.parse(value) : fallback;
+        } catch {
+            return fallback;
+        }
+    }
+
+
+    let products =
+        getStorage(STORAGE.products, []);
+
+    let orders =
+        getStorage(STORAGE.orders, []);
+
+    let orderData = null;
+
+
+    /* ==========================================
+       HELPERS
+    ========================================== */
+
+    function escapeHTML(value) {
+        return String(value ?? '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#039;');
+    }
+
+
+    function formatPrice(value) {
+        return new Intl.NumberFormat('en-IN', {
+            style: 'currency',
+            currency: 'INR',
+            maximumFractionDigits: 0
+        }).format(Number(value) || 0);
+    }
+
+
+    function getQueryOrderId() {
+
+        const params =
+            new URLSearchParams(
+                window.location.search
+            );
+
+        return params.get('orderId');
+    }
+
+
+    function formatDate(dateValue) {
+
+        if (!dateValue) return '—';
+
+        const date =
+            new Date(dateValue);
+
+        if (Number.isNaN(date.getTime())) {
+            return '—';
+        }
+
+        return date.toLocaleString(
+            'en-IN',
+            {
+                day: '2-digit',
+                month: 'short',
+                year: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            }
+        );
+    }
+
+
+    /* ==========================================
+       LOAD ORDER
+    ========================================== */
+
+    function loadOrder() {
+
+        const queryOrderId =
+            getQueryOrderId();
+
+        const lastOrder =
+            getStorage(
+                STORAGE.lastOrder,
+                null
+            );
+
+
+        if (
+            queryOrderId &&
+            lastOrder &&
+            String(lastOrder.orderId) ===
+            String(queryOrderId)
+        ) {
+
+            return lastOrder;
+        }
+
+
+        if (queryOrderId) {
+
+            const found =
+                orders.find(
+                    order =>
+                        String(order.id) ===
+                        String(queryOrderId)
+                );
+
+            if (found) {
+
+                const matchingItems =
+                    Array.isArray(found.items)
+                        ? found.items
+                        : [{
+                            id: found.productId,
+                            name: found.productName,
+                            price: found.price,
+                            quantity: found.quantity || 1,
+                            downloadLink: found.downloadLink || '',
+                            deliveryFile: found.deliveryFile || null
+                        }];
+
+                return {
+                    orderId: found.id,
+                    paymentId: found.paymentId,
+                    productId: found.productId,
+                    productName: found.productName,
+                    items: matchingItems,
+                    customerName: found.customerName,
+                    customerEmail: found.customerEmail,
+                    customerPhone: found.customerPhone,
+                    address: found.address,
+                    subtotal: found.subtotal,
+                    tax: found.tax,
+                    fee: found.fee,
+                    total: found.total,
+                    status: found.status,
+                    date: found.date,
+                    downloadLink: found.downloadLink || '',
+                    deliveryFile: found.deliveryFile || null
+                };
+            }
+        }
+
+
+        return lastOrder;
+    }
+
+
+    /* ==========================================
+       RENDER ORDER
+    ========================================== */
+
+    function renderOrder() {
+
+        orderData =
+            loadOrder();
+
+
+        if (!orderData) {
+
+            document.getElementById('orderId')
+                .textContent = 'ORDER NOT FOUND';
+
+            document.getElementById('productName')
+                .textContent = 'No order information available';
+
+            document.getElementById('totalAmount')
+                .textContent = '₹0';
+
+            document.getElementById('downloadSection')
+                .classList.add('hidden');
+
+            return;
+        }
+
+
+        document.getElementById('orderId')
+            .textContent =
+            orderData.orderId || '—';
+
+
+        document.getElementById('paymentId')
+            .textContent =
+            orderData.paymentId || '—';
+
+
+        document.getElementById('productName')
+            .textContent =
+            orderData.productName || 'Digital Product';
+
+
+        document.getElementById('customerName')
+            .textContent =
+            orderData.customerName || '—';
+
+
+        document.getElementById('customerEmail')
+            .textContent =
+            orderData.customerEmail || '—';
+
+
+        document.getElementById('orderDate')
+            .textContent =
+            formatDate(orderData.date);
+
+
+        document.getElementById('totalAmount')
+            .textContent =
+            formatPrice(orderData.total);
+
+
+        renderItems();
+
+        renderDownloadButtons();
+    }
+
+
+    /* ==========================================
+       RENDER ITEMS
+    ========================================== */
+
+    function renderItems() {
+
+        const container =
+            document.getElementById('orderItems');
+
+        let items =
+            Array.isArray(orderData.items)
+                ? orderData.items
+                : [];
+
+
+        if (!items.length && orderData.productId) {
+
+            items = [{
+                id: orderData.productId,
+                name: orderData.productName,
+                price: orderData.total,
+                quantity: 1,
+                downloadLink: orderData.downloadLink || '',
+                deliveryFile: orderData.deliveryFile || null
+            }];
+        }
+
+
+        document.getElementById('itemCount')
+            .textContent =
+            `${items.length} ${items.length === 1 ? 'item' : 'items'}`;
+
+
+        if (!items.length) {
+
+            container.innerHTML = `
+                <div class="rounded-2xl border border-white/5 p-4 text-xs text-zinc-500">
+                    Product information unavailable.
+                </div>
+            `;
+
+            return;
+        }
+
+
+        container.innerHTML =
+            items.map(item => {
+
+                const product =
+                    products.find(
+                        productItem =>
+                            String(productItem.id) ===
+                            String(item.id)
+                    );
+
+
+                const image =
+                    product?.image || '';
+
+
+                return `
+                    <div class="flex items-center gap-3 rounded-2xl border border-black/5 bg-black/[.02] p-3 dark:border-white/5 dark:bg-white/[.025]">
+
+                        <div class="h-14 w-20 shrink-0 overflow-hidden rounded-xl bg-black/10 dark:bg-white/5">
+
+                            ${
+                                image
+                                    ? `
+                                        <img
+                                            src="${escapeHTML(image)}"
+                                            alt="${escapeHTML(item.name)}"
+                                            class="h-full w-full object-cover"
+                                            loading="lazy"
+                                        >
+                                      `
+                                    : `
+                                        <div class="flex h-full w-full items-center justify-center">
+                                            <i class="ph ph-package text-xl text-zinc-600"></i>
+                                        </div>
+                                      `
+                            }
+
+                        </div>
+
+
+                        <div class="min-w-0 flex-1">
+
+                            <h4 class="truncate text-xs font-semibold">
+                                ${escapeHTML(item.name)}
+                            </h4>
+
+                            <p class="mt-1 font-mono text-[9px] text-zinc-500">
+                                Qty ${Number(item.quantity || 1)}
+                            </p>
+
+                        </div>
+
+
+                        <span class="shrink-0 font-mono text-xs">
+                            ${formatPrice(
+                                Number(item.price || 0) *
+                                Number(item.quantity || 1)
+                            )}
+                        </span>
+
+                    </div>
+                `;
+
+            }).join('');
+    }
+
+
+    /* ==========================================
+       RENDER DOWNLOAD BUTTONS (FIXED - File + Link Both)
+    ========================================== */
+
+    function renderDownloadButtons() {
+
+        const container =
+            document.getElementById('downloadButtons');
+
+        if (!container) return;
+
+        // Get items from order data
+        let items =
+            Array.isArray(orderData.items)
+                ? orderData.items
+                : [];
+
+        // If no items, try to use single product info
+        if (!items.length && orderData.productId) {
+            items = [{
+                id: orderData.productId,
+                name: orderData.productName || 'Digital Product',
+                price: orderData.price || orderData.total || 0,
+                quantity: 1,
+                downloadLink: orderData.downloadLink || '',
+                deliveryFile: orderData.deliveryFile || null
+            }];
+        }
+
+        // IMPORTANT: For each item, check products list for downloadLink OR deliveryFile
+        items = items.map(item => {
+            // First check if item already has downloadLink
+            let link = item.downloadLink || '';
+            let deliveryFile = item.deliveryFile || null;
+
+            // If no link, search in products list
+            if (!link && !deliveryFile) {
+                const product = products.find(
+                    p => String(p.id) === String(item.id)
+                );
+                if (product) {
+                    link = product.downloadLink || '';
+                    deliveryFile = product.deliveryFile || null;
+                }
+            }
+
+            return {
+                ...item,
+                downloadLink: link,
+                deliveryFile: deliveryFile
+            };
+        });
+
+        // Check if any item has download link OR delivery file
+        const hasDownload =
+            items.some(item =>
+                (item.downloadLink && item.downloadLink.trim() !== '') ||
+                (item.deliveryFile && item.deliveryFile.data)
+            );
+
+        if (!hasDownload) {
+            container.innerHTML = `
+                <div class="rounded-xl border border-dashed border-white/10 p-4 text-center">
+                    <p class="text-xs text-zinc-500">
+                        Download link is not available yet.
+                        Please contact support with your Order ID.
+                    </p>
+                    <a href="contact.html"
+                       class="mt-3 inline-block text-xs text-zinc-400 underline underline-offset-4 hover:text-white">
+                        Contact Support
+                    </a>
+                </div>
+            `;
+            return;
+        }
+
+        // Show download buttons for each item with link or file
+        let buttonsHTML = '';
+
+        items.forEach(item => {
+            // Check for download link
+            if (item.downloadLink && item.downloadLink.trim() !== '') {
+                buttonsHTML += `
+                    <a
+                        href="${escapeHTML(item.downloadLink)}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="btn-shine inline-flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold"
+                    >
+                        <i class="ph ph-download-simple"></i>
+                        Download: ${escapeHTML(item.name || 'Product')}
+                    </a>
+                `;
+            }
+
+            // Check for delivery file (base64 data)
+            if (item.deliveryFile && item.deliveryFile.data) {
+                // Create a download from base64 data
+                const fileName = item.deliveryFile.name || 'download';
+                const fileType = item.deliveryFile.type || 'application/octet-stream';
+                const fileData = item.deliveryFile.data;
+
+                // Create a blob URL
+                try {
+                    // Convert base64 to blob
+                    const byteString = atob(fileData.split(',')[1]);
+                    const mimeString = fileData.split(',')[0].split(':')[1].split(';')[0];
+                    const ab = new ArrayBuffer(byteString.length);
+                    const ia = new Uint8Array(ab);
+                    for (let i = 0; i < byteString.length; i++) {
+                        ia[i] = byteString.charCodeAt(i);
+                    }
+                    const blob = new Blob([ab], { type: mimeString });
+                    const blobUrl = URL.createObjectURL(blob);
+
+                    buttonsHTML += `
+                        <a
+                            href="${blobUrl}"
+                            download="${escapeHTML(fileName)}"
+                            class="btn-shine inline-flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold"
+                        >
+                            <i class="ph ph-download-simple"></i>
+                            Download: ${escapeHTML(item.name || 'Product')} (${escapeHTML(fileName)})
+                        </a>
+                    `;
+                } catch (e) {
+                    // If blob creation fails, try direct link
+                    if (item.deliveryFile.data) {
+                        buttonsHTML += `
+                            <a
+                                href="${escapeHTML(item.deliveryFile.data)}"
+                                download="${escapeHTML(item.deliveryFile.name || 'download')}"
+                                class="btn-shine inline-flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold"
+                            >
+                                <i class="ph ph-download-simple"></i>
+                                Download: ${escapeHTML(item.name || 'Product')}
+                            </a>
+                        `;
+                    }
+                }
+            }
+        });
+
+        if (!buttonsHTML) {
+            container.innerHTML = `
+                <div class="rounded-xl border border-dashed border-white/10 p-4 text-center">
+                    <p class="text-xs text-zinc-500">
+                        Download link is not available yet.
+                        Please contact support with your Order ID.
+                    </p>
+                    <a href="contact.html"
+                       class="mt-3 inline-block text-xs text-zinc-400 underline underline-offset-4 hover:text-white">
+                        Contact Support
+                    </a>
+                </div>
+            `;
+            return;
+        }
+
+        container.innerHTML = buttonsHTML;
+    }
+
+
+    /* ==========================================
+       THEME SYNC
+    ========================================== */
+
+    window.addEventListener(
+        'storage',
+        event => {
+
+            if (
+                event.key === STORAGE.products
+            ) {
+
+                products =
+                    getStorage(
+                        STORAGE.products,
+                        []
+                    );
+
+                if (orderData) {
+                    renderItems();
+                    renderDownloadButtons();
+                }
+            }
+
+        }
+    );
+
+
+    /* ==========================================
+       INIT
+    ========================================== */
+
+    renderOrder();
+</script>
+
+</body>
+</html>

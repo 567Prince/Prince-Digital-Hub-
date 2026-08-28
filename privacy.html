@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Privacy Policy — Prince Digital Hub</title>
+    <meta name="description" content="Privacy Policy of Prince Digital Hub. Learn how we collect, use, protect and manage your information.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web@2.1.1/src/index.js"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace']
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background: #0a0a0a;
+            color: #f5f5f7;
+        }
+
+        html:not(.dark) body {
+            background: #f5f5f7;
+            color: #1d1d1f;
+        }
+
+        .glass {
+            background: rgba(17, 17, 17, .6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,255,255,.05);
+        }
+
+        html:not(.dark) .glass {
+            background: rgba(255,255,255,.7);
+            border-color: rgba(0,0,0,.05);
+        }
+
+        .btn-shine {
+            position: relative;
+            overflow: hidden;
+            background: #f5f5f7;
+            color: #1d1d1f;
+            transition: transform .2s ease;
+        }
+
+        .btn-shine::after {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -60%;
+            width: 40%;
+            height: 200%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255,255,255,.25),
+                transparent
+            );
+            transform: rotate(25deg);
+            transition: left .5s ease;
+        }
+
+        .btn-shine:hover::after {
+            left: 120%;
+        }
+
+        .btn-shine:hover {
+            transform: scale(1.02);
+        }
+
+        .card-shadow {
+            box-shadow: 0 2px 16px rgba(0,0,0,.3);
+        }
+
+        html:not(.dark) .card-shadow {
+            box-shadow: 0 2px 16px rgba(0,0,0,.04);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeInUp .6s ease both;
+        }
+
+        .legal-content h2 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            margin-top: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .legal-content h3 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-top: 1.5rem;
+            margin-bottom: .6rem;
+        }
+
+        .legal-content p {
+            color: #a1a1a6;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        html:not(.dark) .legal-content p {
+            color: #6e6e73;
+        }
+
+        .legal-content ul,
+        .legal-content ol {
+            margin: 1rem 0 1.25rem 1.5rem;
+            color: #a1a1a6;
+        }
+
+        html:not(.dark) .legal-content ul,
+        html:not(.dark) .legal-content ol {
+            color: #6e6e73;
+        }
+
+        .legal-content ul {
+            list-style: disc;
+        }
+
+        .legal-content ol {
+            list-style: decimal;
+        }
+
+        .legal-content li {
+            margin-bottom: .65rem;
+            line-height: 1.7;
+        }
+
+        .mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .mobile-menu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height .35s ease;
+        }
+
+        .mobile-menu.open {
+            max-height: 500px;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<header class="sticky top-0 z-50">
+
+    <nav class="glass">
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="h-16 flex items-center justify-between">
+
+                <!-- Logo -->
+
+                <a href="index.html"
+                   class="flex items-center gap-3">
+
+                    <div class="w-9 h-9 rounded-xl
+                                bg-white text-black
+                                flex items-center justify-center">
+
+                        <i class="ph ph-lightning text-xl"></i>
+
+                    </div>
+
+                    <div>
+
+                        <div class="font-bold tracking-tight">
+                            Prince Digital Hub
+                        </div>
+
+                        <div class="text-[10px] text-gray-400
+                                    uppercase tracking-widest">
+                            Digital Store
+                        </div>
+
+                    </div>
+
+                </a>
+
+
+                <!-- Desktop Navigation -->
+
+                <div class="hidden lg:flex items-center gap-7 text-sm">
+
+                    <a href="index.html"
+                       class="text-gray-400 hover:text-white transition">
+                        Home
+                    </a>
+
+                    <a href="products.html"
+                       class="text-gray-400 hover:text-white transition">
+                        Products
+                    </a>
+
+                    <a href="about.html"
+                       class="text-gray-400 hover:text-white transition">
+                        About
+                    </a>
+
+                    <a href="faq.html"
+                       class="text-gray-400 hover:text-white transition">
+                        FAQ
+                    </a>
+
+                    <a href="contact.html"
+                       class="text-gray-400 hover:text-white transition">
+                        Contact
+                    </a>
+
+                </div>
+
+
+                <!-- Actions -->
+
+                <div class="flex items-center gap-2">
+
+                    <a href="cart.html"
+                       class="w-10 h-10 rounded-xl
+                              flex items-center justify-center
+                              hover:bg-white/5 transition">
+
+                        <i class="ph ph-shopping-cart text-xl"></i>
+
+                    </a>
+
+
+                    <button id="themeToggle"
+                            class="w-10 h-10 rounded-xl
+                                   flex items-center justify-center
+                                   hover:bg-white/5 transition">
+
+                        <i id="themeIcon"
+                           class="ph ph-sun text-xl"></i>
+
+                    </button>
+
+
+                    <button id="mobileMenuBtn"
+                            class="lg:hidden w-10 h-10 rounded-xl
+                                   flex items-center justify-center
+                                   hover:bg-white/5 transition">
+
+                        <i id="mobileMenuIcon"
+                           class="ph ph-list text-xl"></i>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- Mobile Menu -->
+
+            <div id="mobileMenu"
+                 class="mobile-menu lg:hidden">
+
+                <div class="py-4 border-t border-white/5 space-y-1">
+
+                    <a href="index.html"
+                       class="block px-4 py-3 rounded-xl hover:bg-white/5">
+                        Home
+                    </a>
+
+                    <a href="products.html"
+                       class="block px-4 py-3 rounded-xl hover:bg-white/5">
+                        Products
+                    </a>
+
+                    <a href="about.html"
+                       class="block px-4 py-3 rounded-xl hover:bg-white/5">
+                        About
+                    </a>
+
+                    <a href="faq.html"
+                       class="block px-4 py-3 rounded-xl hover:bg-white/5">
+                        FAQ
+                    </a>
+
+                    <a href="contact.html"
+                       class="block px-4 py-3 rounded-xl hover:bg-white/5">
+                        Contact
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+</header>
+
+
+<!-- ================= HERO ================= -->
+
+<section class="max-w-5xl mx-auto
+                px-4 sm:px-6 lg:px-8
+                pt-20 pb-12 text-center">
+
+    <div class="fade-in">
+
+        <div class="inline-flex items-center gap-2
+                    px-4 py-2 rounded-full glass
+                    text-xs text-gray-400 mb-6">
+
+            <i class="ph ph-shield-check"></i>
+
+            Your Privacy Matters
+
+        </div>
+
+
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl
+                   font-extrabold tracking-tight">
+
+            Privacy Policy
+
+        </h1>
+
+
+        <p class="max-w-2xl mx-auto mt-5
+                  text-gray-400 leading-7">
+
+            This Privacy Policy explains how Prince Digital Hub
+            collects, uses, stores, and protects information when
+            you use our website and purchase our digital products.
+
+        </p>
+
+
+        <div class="mt-6 text-xs text-gray-500 mono">
+
+            Last Updated: August 2026
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= CONTENT ================= -->
+
+<main class="max-w-5xl mx-auto
+             px-4 sm:px-6 lg:px-8 pb-24">
+
+    <article class="glass card-shadow rounded-3xl
+                    p-6 sm:p-10 lg:p-14
+                    legal-content fade-in">
+
+
+        <h2>1. Introduction</h2>
+
+        <p>
+            Welcome to Prince Digital Hub. We respect your privacy
+            and are committed to protecting the information you share
+            with us while using our website and digital products.
+        </p>
+
+        <p>
+            This Privacy Policy describes what information may be
+            collected, why it may be collected, how it is used, and
+            the choices available to you.
+        </p>
+
+
+        <h2>2. Information We Collect</h2>
+
+        <p>
+            Depending on how you use our website, we may collect
+            information such as:
+        </p>
+
+        <ul>
+
+            <li>
+                Your name and email address.
+            </li>
+
+            <li>
+                Phone number and billing information when required
+                to process an order.
+            </li>
+
+            <li>
+                Address or other information provided during checkout.
+            </li>
+
+            <li>
+                Order IDs, product information, transaction references,
+                and purchase history.
+            </li>
+
+            <li>
+                Messages and information submitted through our
+                contact form.
+            </li>
+
+            <li>
+                Website preferences such as theme settings,
+                shopping cart items, and wishlist information.
+            </li>
+
+        </ul>
+
+
+        <h2>3. Information Stored in Your Browser</h2>
+
+        <p>
+            Prince Digital Hub uses browser localStorage for certain
+            website functions.
+        </p>
+
+        <p>
+            This may include shopping cart information, wishlist
+            information, theme preferences, locally stored product
+            information, and other website settings.
+        </p>
+
+        <p>
+            localStorage data is stored directly in your browser and
+            can normally be cleared through your browser settings.
+        </p>
+
+
+        <h2>4. How We Use Information</h2>
+
+        <p>
+            Information may be used for legitimate business purposes,
+            including:
+        </p>
+
+        <ul>
+
+            <li>
+                Processing and fulfilling digital product orders.
+            </li>
+
+            <li>
+                Sending purchase confirmations and important
+                transaction information.
+            </li>
+
+            <li>
+                Responding to customer support requests.
+            </li>
+
+            <li>
+                Providing download or product-access information.
+            </li>
+
+            <li>
+                Improving our website and digital products.
+            </li>
+
+            <li>
+                Preventing fraud, abuse, or unauthorized activity.
+            </li>
+
+            <li>
+                Maintaining website security.
+            </li>
+
+        </ul>
+
+
+        <h2>5. Payment Information</h2>
+
+        <p>
+            Payments may be processed through third-party payment
+            providers such as Razorpay.
+        </p>
+
+        <p>
+            Prince Digital Hub does not intentionally store complete
+            card numbers, CVV numbers, UPI PINs, passwords, or other
+            sensitive payment credentials on our website's
+            localStorage.
+        </p>
+
+        <p>
+            Payment information is handled according to the policies
+            and security practices of the applicable payment provider.
+        </p>
+
+
+        <h2>6. Email Communication</h2>
+
+        <p>
+            We may use EmailJS or similar communication services to
+            send transactional and support-related emails.
+        </p>
+
+        <p>
+            These communications may include contact-form replies,
+            order confirmations, support responses, and administrative
+            notifications.
+        </p>
+
+
+        <h2>7. Third-Party Services</h2>
+
+        <p>
+            Our website may use third-party services to provide
+            essential functionality.
+        </p>
+
+        <ul>
+
+            <li>
+                Razorpay for payment processing.
+            </li>
+
+            <li>
+                EmailJS for email communication.
+            </li>
+
+            <li>
+                Google Fonts for typography.
+            </li>
+
+            <li>
+                Content delivery networks for website libraries
+                and icons.
+            </li>
+
+        </ul>
+
+        <p>
+            These third-party services may process information according
+            to their own privacy policies and terms.
+        </p>
+
+
+        <h2>8. Cookies and Similar Technologies</h2>
+
+        <p>
+            Prince Digital Hub may use browser technologies such as
+            localStorage and cookies where required for website
+            functionality.
+        </p>
+
+        <p>
+            These technologies may be used to remember preferences,
+            maintain shopping functionality, and improve the user
+            experience.
+        </p>
+
+
+        <h2>9. Data Security</h2>
+
+        <p>
+            We take reasonable technical and organizational measures
+            to protect information from unauthorized access,
+            alteration, misuse, or disclosure.
+        </p>
+
+        <p>
+            However, no internet transmission or electronic storage
+            system can be guaranteed to be completely secure.
+        </p>
+
+
+        <h2>10. Data Sharing</h2>
+
+        <p>
+            We do not sell your personal information as a normal
+            business practice.
+        </p>
+
+        <p>
+            Information may be shared with service providers when
+            reasonably necessary to provide services such as payment
+            processing, email delivery, website functionality, or
+            customer support.
+        </p>
+
+        <p>
+            Information may also be disclosed where required by law,
+            legal process, fraud prevention, or protection of our
+            rights and users.
+        </p>
+
+
+        <h2>11. Data Retention</h2>
+
+        <p>
+            We retain information only for as long as reasonably
+            necessary for the purposes described in this policy,
+            including order processing, customer support, accounting,
+            dispute resolution, security, and legal requirements.
+        </p>
+
+
+        <h2>12. Your Choices</h2>
+
+        <p>
+            Depending on applicable law, you may have rights regarding
+            your personal information.
+        </p>
+
+        <p>
+            You may contact us to request information about data
+            associated with your interactions with Prince Digital Hub,
+            subject to reasonable verification and legal requirements.
+        </p>
+
+
+        <h2>13. Clearing Local Data</h2>
+
+        <p>
+            You can remove locally stored website information by
+            clearing your browser's site data or localStorage.
+        </p>
+
+        <p>
+            Clearing localStorage may remove shopping cart items,
+            wishlist data, theme preferences, and other locally stored
+            website settings.
+        </p>
+
+
+        <h2>14. Children's Privacy</h2>
+
+        <p>
+            Our website is not intentionally designed to collect
+            personal information from children for independent
+            commercial transactions.
+        </p>
+
+        <p>
+            If you believe that a child has provided personal
+            information to us without appropriate permission, please
+            contact us so that the situation can be reviewed.
+        </p>
+
+
+        <h2>15. External Links</h2>
+
+        <p>
+            Our website may contain links to third-party websites,
+            services, applications, or platforms.
+        </p>
+
+        <p>
+            We are not responsible for the privacy practices or
+            content of external websites. We recommend reviewing
+            their privacy policies before providing personal
+            information.
+        </p>
+
+
+        <h2>16. Changes to This Privacy Policy</h2>
+
+        <p>
+            We may update this Privacy Policy from time to time to
+            reflect changes in our services, technology, legal
+            requirements, or business practices.
+        </p>
+
+        <p>
+            The updated version will be published on this page with
+            a revised "Last Updated" date.
+        </p>
+
+
+        <h2>17. Contact Us</h2>
+
+        <p>
+            If you have questions about this Privacy Policy or how
+            your information is handled, please contact Prince
+            Digital Hub.
+        </p>
+
+
+        <!-- Contact Card -->
+
+        <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+            <a href="contact.html"
+               class="glass rounded-2xl p-5
+                      hover:bg-white/5 transition group">
+
+                <div class="flex items-center gap-4">
+
+                    <div class="w-11 h-11 rounded-xl
+                                bg-white text-black
+                                flex items-center justify-center">
+
+                        <i class="ph ph-envelope text-xl"></i>
+
+                    </div>
+
+                    <div>
+
+                        <div class="font-semibold">
+                            Contact Support
+                        </div>
+
+                        <div class="text-sm text-gray-500 mt-1">
+                            Send us a message
+                        </div>
+
+                    </div>
+
+                    <i class="ph ph-arrow-up-right ml-auto
+                              text-gray-500
+                              group-hover:text-white transition">
+                    </i>
+
+                </div>
+
+            </a>
+
+
+            <a href="faq.html"
+               class="glass rounded-2xl p-5
+                      hover:bg-white/5 transition group">
+
+                <div class="flex items-center gap-4">
+
+                    <div class="w-11 h-11 rounded-xl
+                                bg-white text-black
+                                flex items-center justify-center">
+
+                        <i class="ph ph-question text-xl"></i>
+
+                    </div>
+
+                    <div>
+
+                        <div class="font-semibold">
+                            Frequently Asked Questions
+                        </div>
+
+                        <div class="text-sm text-gray-500 mt-1">
+                            Find quick answers
+                        </div>
+
+                    </div>
+
+                    <i class="ph ph-arrow-up-right ml-auto
+                              text-gray-500
+                              group-hover:text-white transition">
+                    </i>
+
+                </div>
+
+            </a>
+
+        </div>
+
+    </article>
+
+</main>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer class="border-t border-white/5">
+
+    <div class="max-w-7xl mx-auto
+                px-4 sm:px-6 lg:px-8 py-12">
+
+        <div class="grid grid-cols-1
+                    sm:grid-cols-2 lg:grid-cols-4 gap-10">
+
+            <!-- Brand -->
+
+            <div>
+
+                <a href="index.html"
+                   class="flex items-center gap-3 mb-5">
+
+                    <div class="w-9 h-9 rounded-xl
+                                bg-white text-black
+                                flex items-center justify-center">
+
+                        <i class="ph ph-lightning text-xl"></i>
+
+                    </div>
+
+                    <span class="font-bold">
+                        Prince Digital Hub
+                    </span>
+
+                </a>
+
+                <p class="text-sm text-gray-500 leading-6">
+                    Premium digital products for creators,
+                    learners, and digital professionals.
+                </p>
+
+            </div>
+
+
+            <!-- Store -->
+
+            <div>
+
+                <h3 class="font-semibold mb-4">
+                    Store
+                </h3>
+
+                <div class="space-y-3 text-sm text-gray-500">
+
+                    <a href="products.html"
+                       class="block hover:text-white transition">
+                        All Products
+                    </a>
+
+                    <a href="cart.html"
+                       class="block hover:text-white transition">
+                        Shopping Cart
+                    </a>
+
+                    <a href="faq.html"
+                       class="block hover:text-white transition">
+                        FAQ
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- Company -->
+
+            <div>
+
+                <h3 class="font-semibold mb-4">
+                    Company
+                </h3>
+
+                <div class="space-y-3 text-sm text-gray-500">
+
+                    <a href="about.html"
+                       class="block hover:text-white transition">
+                        About Us
+                    </a>
+
+                    <a href="contact.html"
+                       class="block hover:text-white transition">
+                        Contact
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- Legal -->
+
+            <div>
+
+                <h3 class="font-semibold mb-4">
+                    Legal
+                </h3>
+
+                <div class="space-y-3 text-sm">
+
+                    <a href="privacy.html"
+                       class="block text-white">
+                        Privacy Policy
+                    </a>
+
+                    <a href="terms.html"
+                       class="block text-gray-500
+                              hover:text-white transition">
+                        Terms of Service
+                    </a>
+
+                    <a href="refund.html"
+                       class="block text-gray-500
+                              hover:text-white transition">
+                        Refund Policy
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="mt-12 pt-6
+                    border-t border-white/5
+                    flex flex-col sm:flex-row
+                    justify-between gap-3
+                    text-xs text-gray-600">
+
+            <span>
+                © <span id="year"></span>
+                Prince Digital Hub.
+                All rights reserved.
+            </span>
+
+            <span class="mono">
+                DIGITAL • SIMPLE • TRUSTED
+            </span>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script>
+
+(function () {
+
+    const savedTheme =
+        localStorage.getItem("pdh_theme");
+
+    if (savedTheme === "light") {
+        document.documentElement.classList.remove("dark");
+    } else {
+        document.documentElement.classList.add("dark");
+    }
+
+})();
+
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    updateThemeIcon();
+
+    document.getElementById("year").textContent =
+        new Date().getFullYear();
+
+
+    /* Theme */
+
+    const themeToggle =
+        document.getElementById("themeToggle");
+
+    themeToggle.addEventListener("click", function () {
+
+        document.documentElement.classList.toggle("dark");
+
+        const isDark =
+            document.documentElement.classList.contains("dark");
+
+        localStorage.setItem(
+            "pdh_theme",
+            isDark ? "dark" : "light"
+        );
+
+        updateThemeIcon();
+
+    });
+
+
+    /* Mobile Menu */
+
+    const mobileButton =
+        document.getElementById("mobileMenuBtn");
+
+    const mobileMenu =
+        document.getElementById("mobileMenu");
+
+    const mobileIcon =
+        document.getElementById("mobileMenuIcon");
+
+
+    mobileButton.addEventListener("click", function () {
+
+        mobileMenu.classList.toggle("open");
+
+        const isOpen =
+            mobileMenu.classList.contains("open");
+
+        mobileIcon.className =
+            isOpen
+                ? "ph ph-x text-xl"
+                : "ph ph-list text-xl";
+
+    });
+
+
+    mobileMenu.querySelectorAll("a")
+        .forEach(function (link) {
+
+            link.addEventListener("click", function () {
+
+                mobileMenu.classList.remove("open");
+
+                mobileIcon.className =
+                    "ph ph-list text-xl";
+
+            });
+
+        });
+
+});
+
+
+function updateThemeIcon() {
+
+    const icon =
+        document.getElementById("themeIcon");
+
+    if (!icon) return;
+
+    const isDark =
+        document.documentElement.classList.contains("dark");
+
+    icon.className =
+        isDark
+            ? "ph ph-sun text-xl"
+            : "ph ph-moon text-xl";
+
+}
+
+</script>
+
+</body>
+</html>

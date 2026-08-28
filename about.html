@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0a0a0a">
+    <meta name="description" content="Learn more about Prince Digital Hub — premium digital products with instant access.">
+    <title>About Us — Prince Digital Hub</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/@phosphor-icons/web@2.1.1/src/index.js"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace']
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: Inter, sans-serif;
+            background: #0a0a0a;
+            color: #f5f5f7;
+            transition: background .3s ease, color .3s ease;
+        }
+
+        html:not(.dark) body {
+            background: #f5f5f7;
+            color: #1d1d1f;
+        }
+
+        .font-mono {
+            font-family: 'JetBrains Mono', monospace !important;
+        }
+
+        .glass {
+            background: rgba(17,17,17,.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,255,255,.05);
+        }
+
+        html:not(.dark) .glass {
+            background: rgba(255,255,255,.72);
+            border-color: rgba(0,0,0,.05);
+        }
+
+        .btn-shine {
+            position: relative;
+            overflow: hidden;
+            background: #f5f5f7;
+            color: #1d1d1f;
+            transition: transform .2s ease;
+        }
+
+        .btn-shine::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -60%;
+            width: 40%;
+            height: 200%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255,255,255,.55),
+                transparent
+            );
+            transform: rotate(25deg);
+            transition: left .5s ease;
+        }
+
+        .btn-shine:hover::after {
+            left: 120%;
+        }
+
+        .btn-shine:hover {
+            transform: scale(1.02);
+        }
+
+        .secondary-btn {
+            transition: all .2s ease;
+        }
+
+        .secondary-btn:hover {
+            background: rgba(255,255,255,.06);
+            transform: translateY(-1px);
+        }
+
+        html:not(.dark) .secondary-btn:hover {
+            background: rgba(0,0,0,.05);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes popIn {
+            from {
+                opacity: 0;
+                transform: scale(.92);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp .6s ease both;
+        }
+
+        .pop-in {
+            animation: popIn .5s ease both;
+        }
+
+        .delay-1 { animation-delay: .08s; }
+        .delay-2 { animation-delay: .16s; }
+        .delay-3 { animation-delay: .24s; }
+        .delay-4 { animation-delay: .32s; }
+
+        .mobile-menu {
+            max-height: 0;
+            overflow: hidden;
+            opacity: 0;
+            transition:
+                max-height .3s ease,
+                opacity .25s ease;
+        }
+
+        .mobile-menu.open {
+            max-height: 500px;
+            opacity: 1;
+        }
+
+        .value-card,
+        .team-card,
+        .stat-card {
+            transition:
+                transform .25s ease,
+                box-shadow .25s ease,
+                border-color .25s ease;
+        }
+
+        .value-card:hover,
+        .team-card:hover,
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow:
+                0 8px 32px rgba(0,0,0,.3);
+        }
+
+        html:not(.dark) .value-card:hover,
+        html:not(.dark) .team-card:hover,
+        html:not(.dark) .stat-card:hover {
+            box-shadow:
+                0 8px 32px rgba(0,0,0,.08);
+        }
+
+        .hero-grid {
+            background-image:
+                linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+            background-size: 42px 42px;
+        }
+
+        html:not(.dark) .hero-grid {
+            background-image:
+                linear-gradient(rgba(0,0,0,.035) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0,0,0,.035) 1px, transparent 1px);
+        }
+
+        .number {
+            font-variant-numeric: tabular-nums;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: .01ms !important;
+                transition-duration: .01ms !important;
+            }
+        }
+    </style>
+
+    <script>
+        (() => {
+            try {
+                const theme = localStorage.getItem('pdh_theme');
+
+                if (theme === 'light') {
+                    document.documentElement.classList.remove('dark');
+                } else {
+                    document.documentElement.classList.add('dark');
+                }
+            } catch {
+                document.documentElement.classList.add('dark');
+            }
+        })();
+    </script>
+</head>
+
+<body class="min-h-screen antialiased">
+
+<!-- NAVBAR -->
+<header class="sticky top-0 z-50 border-b border-black/5 bg-[#f5f5f7]/80 backdrop-blur-xl dark:border-white/5 dark:bg-[#0a0a0a]/80">
+
+    <div class="mx-auto flex h-16 max-w-[1440px] items-center justify-between px-4 sm:px-6 lg:px-8">
+
+        <!-- Logo -->
+        <a href="index.html" class="flex items-center gap-3">
+
+            <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-[#1d1d1f] text-white dark:bg-white dark:text-black">
+                <i class="ph ph-cube text-xl"></i>
+            </div>
+
+            <div>
+                <div class="text-sm font-bold tracking-tight">
+                    Prince Digital Hub
+                </div>
+
+                <div class="font-mono text-[8px] uppercase tracking-[.2em] text-zinc-500">
+                    Digital Store
+                </div>
+            </div>
+
+        </a>
+
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden items-center gap-1 md:flex">
+
+            <a href="index.html"
+               class="rounded-lg px-3 py-2 text-xs text-zinc-500 transition hover:bg-black/5 hover:text-current dark:hover:bg-white/5">
+                Home
+            </a>
+
+            <a href="products.html"
+               class="rounded-lg px-3 py-2 text-xs text-zinc-500 transition hover:bg-black/5 hover:text-current dark:hover:bg-white/5">
+                Products
+            </a>
+
+            <a href="about.html"
+               class="rounded-lg bg-black/5 px-3 py-2 text-xs font-semibold dark:bg-white/5">
+                About
+            </a>
+
+            <a href="contact.html"
+               class="rounded-lg px-3 py-2 text-xs text-zinc-500 transition hover:bg-black/5 hover:text-current dark:hover:bg-white/5">
+                Contact
+            </a>
+
+            <a href="faq.html"
+               class="rounded-lg px-3 py-2 text-xs text-zinc-500 transition hover:bg-black/5 hover:text-current dark:hover:bg-white/5">
+                FAQ
+            </a>
+
+        </nav>
+
+
+        <!-- Actions -->
+        <div class="flex items-center gap-2">
+
+            <a href="cart.html"
+               aria-label="Shopping Cart"
+               class="relative flex h-10 w-10 items-center justify-center rounded-xl text-zinc-500 transition hover:bg-black/5 hover:text-current dark:hover:bg-white/5">
+
+                <i class="ph ph-shopping-cart text-lg"></i>
+
+                <span id="cartBadge"
+                      class="absolute -right-0.5 -top-0.5 hidden min-w-4 rounded-full bg-white px-1 text-center font-mono text-[8px] leading-4 text-black">
+                    0
+                </span>
+
+            </a>
+
+
+            <button id="themeToggle"
+                    type="button"
+                    aria-label="Toggle theme"
+                    class="flex h-10 w-10 items-center justify-center rounded-xl text-zinc-500 transition hover:bg-black/5 hover:text-current dark:hover:bg-white/5">
+
+                <i id="themeIcon" class="ph ph-sun text-lg"></i>
+
+            </button>
+
+
+            <button id="menuToggle"
+                    type="button"
+                    aria-label="Open menu"
+                    class="flex h-10 w-10 items-center justify-center rounded-xl text-zinc-500 transition hover:bg-black/5 md:hidden dark:hover:bg-white/5">
+
+                <i id="menuIcon" class="ph ph-list text-xl"></i>
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="mobile-menu border-t border-black/5 md:hidden dark:border-white/5">
+
+        <nav class="mx-auto max-w-[1440px] space-y-1 px-4 py-3">
+
+            <a href="index.html"
+               class="block rounded-xl px-4 py-3 text-sm text-zinc-500 hover:bg-black/5 dark:hover:bg-white/5">
+                Home
+            </a>
+
+            <a href="products.html"
+               class="block rounded-xl px-4 py-3 text-sm text-zinc-500 hover:bg-black/5 dark:hover:bg-white/5">
+                Products
+            </a>
+
+            <a href="about.html"
+               class="block rounded-xl bg-black/5 px-4 py-3 text-sm font-semibold dark:bg-white/5">
+                About
+            </a>
+
+            <a href="contact.html"
+               class="block rounded-xl px-4 py-3 text-sm text-zinc-500 hover:bg-black/5 dark:hover:bg-white/5">
+                Contact
+            </a>
+
+            <a href="faq.html"
+               class="block rounded-xl px-4 py-3 text-sm text-zinc-500 hover:bg-black/5 dark:hover:bg-white/5">
+                FAQ
+            </a>
+
+        </nav>
+
+    </div>
+
+</header>
+
+
+<main>
+
+    <!-- HERO -->
+    <section class="hero-grid relative overflow-hidden border-b border-black/5 dark:border-white/5">
+
+        <div class="mx-auto max-w-[1200px] px-4 py-20 text-center sm:px-6 sm:py-28 lg:px-8">
+
+            <div class="fade-in-up inline-flex items-center gap-2 rounded-full border border-black/5 bg-white/60 px-3 py-1.5 dark:border-white/5 dark:bg-white/[.04]">
+
+                <span class="h-1.5 w-1.5 rounded-full bg-current"></span>
+
+                <span class="font-mono text-[9px] uppercase tracking-[.2em] text-zinc-500">
+                    About Prince Digital Hub
+                </span>
+
+            </div>
+
+
+            <h1 class="fade-in-up delay-1 mx-auto mt-7 max-w-4xl text-4xl font-extrabold tracking-[-.055em] sm:text-6xl lg:text-7xl">
+                Digital products,
+                <span class="text-zinc-500">
+                    made simple.
+                </span>
+            </h1>
+
+
+            <p class="fade-in-up delay-2 mx-auto mt-6 max-w-2xl text-sm leading-7 text-zinc-500 sm:text-base">
+                Prince Digital Hub is a modern digital marketplace built to
+                make discovering, purchasing, and accessing useful digital
+                products simple, fast, and transparent.
+            </p>
+
+
+            <div class="fade-in-up delay-3 mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+
+                <a href="products.html"
+                   class="btn-shine inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-sm font-semibold">
+                    Explore Products
+                    <i class="ph ph-arrow-right"></i>
+                </a>
+
+                <a href="contact.html"
+                   class="secondary-btn inline-flex items-center justify-center gap-2 rounded-xl border border-black/5 px-5 py-3.5 text-sm font-semibold dark:border-white/5">
+                    Talk to Us
+                    <i class="ph ph-chat-circle"></i>
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- STORY -->
+    <section class="mx-auto max-w-[1200px] px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+
+        <div class="grid items-center gap-10 lg:grid-cols-[.85fr_1.15fr] lg:gap-16">
+
+            <div class="fade-in-up">
+
+                <p class="font-mono text-[9px] uppercase tracking-[.22em] text-zinc-500">
+                    Our Story
+                </p>
+
+                <h2 class="mt-3 text-3xl font-bold tracking-[-.04em] sm:text-4xl">
+                    Built around useful digital experiences.
+                </h2>
+
+            </div>
+
+
+            <div class="fade-in-up delay-1 space-y-5 text-sm leading-7 text-zinc-500 sm:text-base">
+
+                <p>
+                    The idea behind Prince Digital Hub is straightforward:
+                    create a reliable place where people can discover useful
+                    digital products without unnecessary complexity.
+                </p>
+
+                <p>
+                    From templates and e-books to courses and design assets,
+                    every product can be presented with clear information,
+                    simple pricing, and an easy purchase experience.
+                </p>
+
+                <p>
+                    We believe a digital store should feel modern and
+                    trustworthy while keeping the experience focused on what
+                    actually matters — the product.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- VALUES -->
+    <section class="border-y border-black/5 dark:border-white/5">
+
+        <div class="mx-auto max-w-[1200px] px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+
+            <div class="max-w-2xl">
+
+                <p class="font-mono text-[9px] uppercase tracking-[.22em] text-zinc-500">
+                    What We Stand For
+                </p>
+
+                <h2 class="mt-3 text-3xl font-bold tracking-[-.04em] sm:text-4xl">
+                    Simple principles.
+                    <span class="text-zinc-500">
+                        Better products.
+                    </span>
+                </h2>
+
+            </div>
+
+
+            <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+
+                <!-- Value -->
+                <article class="value-card glass rounded-3xl p-6">
+
+                    <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-black/5 dark:bg-white/5">
+                        <i class="ph ph-medal text-xl"></i>
+                    </div>
+
+                    <h3 class="mt-5 text-base font-bold">
+                        Quality First
+                    </h3>
+
+                    <p class="mt-2 text-xs leading-6 text-zinc-500">
+                        We focus on useful, practical, and well-presented
+                        digital products.
+                    </p>
+
+                </article>
+
+
+                <!-- Value -->
+                <article class="value-card glass rounded-3xl p-6">
+
+                    <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-black/5 dark:bg-white/5">
+                        <i class="ph ph-lightning text-xl"></i>
+                    </div>
+
+                    <h3 class="mt-5 text-base font-bold">
+                        Instant Access
+                    </h3>
+
+                    <p class="mt-2 text-xs leading-6 text-zinc-500">
+                        A streamlined purchase flow helps customers get their
+                        digital products quickly.
+                    </p>
+
+                </article>
+
+
+                <!-- Value -->
+                <article class="value-card glass rounded-3xl p-6">
+
+                    <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-black/5 dark:bg-white/5">
+                        <i class="ph ph-shield-check text-xl"></i>
+                    </div>
+
+                    <h3 class="mt-5 text-base font-bold">
+                        Trust & Transparency
+                    </h3>
+
+                    <p class="mt-2 text-xs leading-6 text-zinc-500">
+                        Clear product information, pricing, policies, and
+                        support are part of the experience.
+                    </p>
+
+                </article>
+
+
+                <!-- Value -->
+                <article class="value-card glass rounded-3xl p-6">
+
+                    <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-black/5 dark:bg-white/5">
+                        <i class="ph ph-users-three text-xl"></i>
+                    </div>
+
+                    <h3 class="mt-5 text-base font-bold">
+                        Community First
+                    </h3>
+
+                    <p class="mt-2 text-xs leading-6 text-zinc-500">
+                        We want to build a digital store that grows through
+                        useful products and customer feedback.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- STATS -->
+    <section class="mx-auto max-w-[1200px] px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+
+        <div class="text-center">
+
+            <p class="font-mono text-[9px] uppercase tracking-[.22em] text-zinc-500">
+                Prince Digital Hub
+            </p>
+
+            <h2 class="mt-3 text-3xl font-bold tracking-[-.04em] sm:text-4xl">
+                Growing one digital product at a time.
+            </h2>
+
+        </div>
+
+
+        <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+
+            <div class="stat-card glass rounded-3xl p-6 text-center">
+
+                <i class="ph ph-package text-2xl text-zinc-500"></i>
+
+                <div id="statProducts"
+                     class="number mt-4 font-mono text-3xl font-medium">
+                    0
+                </div>
+
+                <p class="mt-2 text-xs text-zinc-500">
+                    Products
+                </p>
+
+            </div>
+
+
+            <div class="stat-card glass rounded-3xl p-6 text-center">
+
+                <i class="ph ph-users text-2xl text-zinc-500"></i>
+
+                <div id="statCustomers"
+                     class="number mt-4 font-mono text-3xl font-medium">
+                    0
+                </div>
+
+                <p class="mt-2 text-xs text-zinc-500">
+                    Customers
+                </p>
+
+            </div>
+
+
+            <div class="stat-card glass rounded-3xl p-6 text-center">
+
+                <i class="ph ph-shopping-bag-open text-2xl text-zinc-500"></i>
+
+                <div id="statOrders"
+                     class="number mt-4 font-mono text-3xl font-medium">
+                    0
+                </div>
+
+                <p class="mt-2 text-xs text-zinc-500">
+                    Orders
+                </p>
+
+            </div>
+
+
+            <div class="stat-card glass rounded-3xl p-6 text-center">
+
+                <i class="ph ph-star text-2xl text-zinc-500"></i>
+
+                <div id="statRating"
+                     class="number mt-4 font-mono text-3xl font-medium">
+                    0.0
+                </div>
+
+                <p class="mt-2 text-xs text-zinc-500">
+                    Average Rating
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- TEAM -->
+    <section class="border-y border-black/5 dark:border-white/5">
+
+        <div class="mx-auto max-w-[1200px] px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+
+            <div class="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+
+                <div>
+
+                    <p class="font-mono text-[9px] uppercase tracking-[.22em] text-zinc-500">
+                        The People
+                    </p>
+
+                    <h2 class="mt-3 text-3xl font-bold tracking-[-.04em] sm:text-4xl">
+                        Meet the team.
+                    </h2>
+
+                </div>
+
+                <p class="max-w-md text-xs leading-6 text-zinc-500">
+                    A focused team working to create a simple and useful
+                    digital shopping experience.
+                </p>
+
+            </div>
+
+
+            <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+
+                <!-- Team 1 -->
+                <article class="team-card glass rounded-3xl p-6">
+
+                    <div class="flex items-center gap-4">
+
+                        <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-white text-black">
+                            <i class="ph ph-user text-2xl"></i>
+                        </div>
+
+                        <div>
+
+                            <h3 class="text-sm font-bold">
+                                Prince Kumar
+                            </h3>
+
+                            <p class="mt-1 font-mono text-[9px] uppercase tracking-wider text-zinc-500">
+                                Founder
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <p class="mt-5 text-xs leading-6 text-zinc-500">
+                        Focused on building the vision, product experience,
+                        and digital ecosystem behind Prince Digital Hub.
+                    </p>
+
+                </article>
+
+
+                <!-- Team 2 -->
+                <article class="team-card glass rounded-3xl p-6">
+
+                    <div class="flex items-center gap-4">
+
+                        <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-white text-black">
+                            <i class="ph ph-code text-2xl"></i>
+                        </div>
+
+                        <div>
+
+                            <h3 class="text-sm font-bold">
+                                Product & Technology
+                            </h3>
+
+                            <p class="mt-1 font-mono text-[9px] uppercase tracking-wider text-zinc-500">
+                                Digital Systems
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <p class="mt-5 text-xs leading-6 text-zinc-500">
+                        Responsible for creating reliable digital experiences,
+                        product systems, and improvements across the store.
+                    </p>
+
+                </article>
+
+
+                <!-- Team 3 -->
+                <article class="team-card glass rounded-3xl p-6">
+
+                    <div class="flex items-center gap-4">
+
+                        <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-white text-black">
+                            <i class="ph ph-headset text-2xl"></i>
+                        </div>
+
+                        <div>
+
+                            <h3 class="text-sm font-bold">
+                                Customer Support
+                            </h3>
+
+                            <p class="mt-1 font-mono text-[9px] uppercase tracking-wider text-zinc-500">
+                                Customer Experience
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <p class="mt-5 text-xs leading-6 text-zinc-500">
+                        Here to help customers with product access, orders,
+                        payments, and general questions.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CTA -->
+    <section class="mx-auto max-w-[1200px] px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+
+        <div class="relative overflow-hidden rounded-[2rem] border border-black/5 bg-black/[.025] p-8 dark:border-white/5 dark:bg-white/[.025] sm:p-12 lg:p-16">
+
+            <div class="absolute -right-20 -top-20 h-56 w-56 rounded-full border border-black/5 dark:border-white/5"></div>
+
+            <div class="absolute -bottom-32 -left-20 h-72 w-72 rounded-full border border-black/5 dark:border-white/5"></div>
+
+
+            <div class="relative z-10 max-w-2xl">
+
+                <p class="font-mono text-[9px] uppercase tracking-[.22em] text-zinc-500">
+                    Start Exploring
+                </p>
+
+                <h2 class="mt-4 text-3xl font-bold tracking-[-.04em] sm:text-5xl">
+                    Find something useful
+                    <span class="text-zinc-500">
+                        today.
+                    </span>
+                </h2>
+
+                <p class="mt-5 text-sm leading-7 text-zinc-500">
+                    Explore the collection of digital products available at
+                    Prince Digital Hub and discover something made for you.
+                </p>
+
+
+                <div class="mt-7 flex flex-col gap-3 sm:flex-row">
+
+                    <a href="products.html"
+                       class="btn-shine inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-sm font-semibold">
+                        Explore Products
+                        <i class="ph ph-arrow-right"></i>
+                    </a>
+
+                    <a href="contact.html"
+                       class="secondary-btn inline-flex items-center justify-center gap-2 rounded-xl border border-black/5 px-5 py-3.5 text-sm font-semibold dark:border-white/5">
+                        Contact Us
+                        <i class="ph ph-envelope"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- FOOTER -->
+<footer class="border-t border-black/5 dark:border-white/5">
+
+    <div class="mx-auto max-w-[1440px] px-4 py-12 sm:px-6 lg:px-8">
+
+        <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+
+            <div class="lg:col-span-2">
+
+                <a href="index.html" class="inline-flex items-center gap-3">
+
+                    <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-[#1d1d1f] text-white dark:bg-white dark:text-black">
+                        <i class="ph ph-cube text-xl"></i>
+                    </div>
+
+                    <span class="text-sm font-bold">
+                        Prince Digital Hub
+                    </span>
+
+                </a>
+
+                <p class="mt-4 max-w-md text-xs leading-6 text-zinc-500">
+                    A modern digital marketplace for useful templates,
+                    e-books, courses, design assets, and more.
+                </p>
+
+            </div>
+
+
+            <div>
+
+                <p class="font-mono text-[9px] uppercase tracking-[.2em] text-zinc-500">
+                    Store
+                </p>
+
+                <div class="mt-4 space-y-3">
+
+                    <a href="products.html"
+                       class="block text-xs text-zinc-500 hover:text-current">
+                        All Products
+                    </a>
+
+                    <a href="cart.html"
+                       class="block text-xs text-zinc-500 hover:text-current">
+                        Shopping Cart
+                    </a>
+
+                    <a href="faq.html"
+                       class="block text-xs text-zinc-500 hover:text-current">
+                        FAQ
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <div>
+
+                <p class="font-mono text-[9px] uppercase tracking-[.2em] text-zinc-500">
+                    Company
+                </p>
+
+                <div class="mt-4 space-y-3">
+
+                    <a href="about.html"
+                       class="block text-xs text-zinc-500 hover:text-current">
+                        About
+                    </a>
+
+                    <a href="contact.html"
+                       class="block text-xs text-zinc-500 hover:text-current">
+                        Contact
+                    </a>
+
+                    <a href="privacy.html"
+                       class="block text-xs text-zinc-500 hover:text-current">
+                        Privacy
+                    </a>
+
+                    <a href="terms.html"
+                       class="block text-xs text-zinc-500 hover:text-current">
+                        Terms
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="mt-10 flex flex-col gap-3 border-t border-black/5 pt-6 dark:border-white/5 sm:flex-row sm:items-center sm:justify-between">
+
+            <p class="text-[10px] text-zinc-500">
+                © <span id="currentYear"></span> Prince Digital Hub.
+                All rights reserved.
+            </p>
+
+            <div class="flex items-center gap-2">
+
+                <span class="h-1.5 w-1.5 rounded-full bg-current"></span>
+
+                <span class="font-mono text-[9px] uppercase tracking-wider text-zinc-500">
+                    Digital. Simple. Reliable.
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+<script>
+    /* ==========================================
+       PRINCE DIGITAL HUB — ABOUT PAGE
+    ========================================== */
+
+    const STORAGE = {
+        products: 'pdh_products',
+        orders: 'pdh_orders',
+        cart: 'pdh_cart',
+        ratings: 'pdh_ratings',
+        theme: 'pdh_theme'
+    };
+
+
+    function getStorage(key, fallback) {
+        try {
+            const value = localStorage.getItem(key);
+            return value ? JSON.parse(value) : fallback;
+        } catch {
+            return fallback;
+        }
+    }
+
+
+    /* ==========================================
+       THEME
+    ========================================== */
+
+    const themeToggle =
+        document.getElementById('themeToggle');
+
+    const themeIcon =
+        document.getElementById('themeIcon');
+
+
+    function updateThemeIcon() {
+
+        const isDark =
+            document.documentElement.classList.contains('dark');
+
+        themeIcon.className =
+            isDark
+                ? 'ph ph-sun text-lg'
+                : 'ph ph-moon text-lg';
+    }
+
+
+    themeToggle.addEventListener(
+        'click',
+        () => {
+
+            const html =
+                document.documentElement;
+
+            const isDark =
+                html.classList.contains('dark');
+
+
+            if (isDark) {
+
+                html.classList.remove('dark');
+
+                localStorage.setItem(
+                    STORAGE.theme,
+                    'light'
+                );
+
+            } else {
+
+                html.classList.add('dark');
+
+                localStorage.setItem(
+                    STORAGE.theme,
+                    'dark'
+                );
+            }
+
+
+            updateThemeIcon();
+        }
+    );
+
+
+    updateThemeIcon();
+
+
+    /* ==========================================
+       MOBILE MENU
+    ========================================== */
+
+    const menuToggle =
+        document.getElementById('menuToggle');
+
+    const mobileMenu =
+        document.getElementById('mobileMenu');
+
+    const menuIcon =
+        document.getElementById('menuIcon');
+
+
+    menuToggle.addEventListener(
+        'click',
+        () => {
+
+            mobileMenu.classList.toggle('open');
+
+            const isOpen =
+                mobileMenu.classList.contains('open');
+
+            menuIcon.className =
+                isOpen
+                    ? 'ph ph-x text-xl'
+                    : 'ph ph-list text-xl';
+        }
+    );
+
+
+    document
+        .querySelectorAll('#mobileMenu a')
+        .forEach(link => {
+
+            link.addEventListener(
+                'click',
+                () => {
+
+                    mobileMenu.classList.remove('open');
+
+                    menuIcon.className =
+                        'ph ph-list text-xl';
+                }
+            );
+        });
+
+
+    /* ==========================================
+       CART BADGE
+    ========================================== */
+
+    function updateCartBadge() {
+
+        const cart =
+            getStorage(
+                STORAGE.cart,
+                []
+            );
+
+        const quantity =
+            cart.reduce(
+                (total, item) =>
+                    total + Number(item.quantity || 1),
+                0
+            );
+
+
+        const badge =
+            document.getElementById(
+                'cartBadge'
+            );
+
+
+        if (quantity > 0) {
+
+            badge.textContent =
+                quantity > 99
+                    ? '99+'
+                    : quantity;
+
+            badge.classList.remove('hidden');
+
+        } else {
+
+            badge.classList.add('hidden');
+        }
+    }
+
+
+    updateCartBadge();
+
+
+    /* ==========================================
+       LIVE STORE STATS
+    ========================================== */
+
+    function updateStats() {
+
+        const products =
+            getStorage(
+                STORAGE.products,
+                []
+            );
+
+        const orders =
+            getStorage(
+                STORAGE.orders,
+                []
+            );
+
+        const ratings =
+            getStorage(
+                STORAGE.ratings,
+                {}
+            );
+
+
+        document.getElementById(
+            'statProducts'
+        ).textContent =
+            products.length;
+
+
+        document.getElementById(
+            'statOrders'
+        ).textContent =
+            orders.length;
+
+
+        const customerEmails =
+            new Set(
+                orders
+                    .map(order =>
+                        String(
+                            order.customerEmail || ''
+                        ).trim().toLowerCase()
+                    )
+                    .filter(Boolean)
+            );
+
+
+        document.getElementById(
+            'statCustomers'
+        ).textContent =
+            customerEmails.size;
+
+
+        const allRatings = [];
+
+
+        if (
+            ratings &&
+            typeof ratings === 'object'
+        ) {
+
+            Object.values(ratings)
+                .forEach(values => {
+
+                    if (Array.isArray(values)) {
+
+                        values.forEach(value => {
+
+                            const number =
+                                Number(value);
+
+                            if (
+                                number >= 1 &&
+                                number <= 5
+                            ) {
+                                allRatings.push(number);
+                            }
+
+                        });
+                    }
+
+                });
+        }
+
+
+        const average =
+            allRatings.length
+                ? allRatings.reduce(
+                    (sum, value) =>
+                        sum + value,
+                    0
+                ) / allRatings.length
+                : 0;
+
+
+        document.getElementById(
+            'statRating'
+        ).textContent =
+            average
+                ? average.toFixed(1)
+                : '0.0';
+    }
+
+
+    updateStats();
+
+
+    /* ==========================================
+       YEAR
+    ========================================== */
+
+    document.getElementById(
+        'currentYear'
+    ).textContent =
+        new Date().getFullYear();
+
+
+    /* ==========================================
+       STORAGE SYNC
+    ========================================== */
+
+    window.addEventListener(
+        'storage',
+        event => {
+
+            if (
+                [
+                    STORAGE.products,
+                    STORAGE.orders,
+                    STORAGE.cart,
+                    STORAGE.ratings
+                ].includes(event.key)
+            ) {
+
+                updateStats();
+
+                updateCartBadge();
+            }
+
+
+            if (
+                event.key === STORAGE.theme
+            ) {
+
+                const theme =
+                    event.newValue;
+
+                if (theme === 'light') {
+
+                    document.documentElement.classList.remove('dark');
+
+                } else {
+
+                    document.documentElement.classList.add('dark');
+                }
+
+                updateThemeIcon();
+            }
+        }
+    );
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1547 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0a0a0a">
+    <meta name="description" content="Product details — Prince Digital Hub">
+    <title>Product Details — Prince Digital Hub</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/@phosphor-icons/web@2.1.1/src/index.js"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace']
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: Inter, sans-serif;
+            background: #0a0a0a;
+            color: #f5f5f7;
+            transition: background .3s ease, color .3s ease;
+        }
+
+        html:not(.dark) body {
+            background: #f5f5f7;
+            color: #1d1d1f;
+        }
+
+        .font-mono {
+            font-family: 'JetBrains Mono', monospace !important;
+        }
+
+        .glass {
+            background: rgba(17,17,17,.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,255,255,.05);
+        }
+
+        html:not(.dark) .glass {
+            background: rgba(255,255,255,.72);
+            border-color: rgba(0,0,0,.05);
+        }
+
+        .btn-shine {
+            position: relative;
+            overflow: hidden;
+            background: #f5f5f7;
+            color: #1d1d1f;
+            transition: transform .2s ease;
+        }
+
+        .btn-shine::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -60%;
+            width: 40%;
+            height: 200%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255,255,255,.5),
+                transparent
+            );
+            transform: rotate(25deg);
+            transition: left .5s ease;
+        }
+
+        .btn-shine:hover::after {
+            left: 120%;
+        }
+
+        .btn-shine:hover {
+            transform: scale(1.02);
+        }
+
+        .secondary-btn {
+            background: rgba(255,255,255,.05);
+            border: 1px solid rgba(255,255,255,.08);
+            transition: all .2s ease;
+        }
+
+        html:not(.dark) .secondary-btn {
+            background: rgba(0,0,0,.04);
+            border-color: rgba(0,0,0,.08);
+        }
+
+        .secondary-btn:hover {
+            background: rgba(255,255,255,.09);
+        }
+
+        html:not(.dark) .secondary-btn:hover {
+            background: rgba(0,0,0,.07);
+        }
+
+        .fade-in-up {
+            animation: fadeInUp .55s ease both;
+        }
+
+        .pop-in {
+            animation: popIn .3s ease both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes popIn {
+            from {
+                opacity: 0;
+                transform: scale(.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .product-image {
+            aspect-ratio: 16 / 9;
+            object-fit: cover;
+            background: #111113;
+        }
+
+        html:not(.dark) .product-image {
+            background: #e5e5e7;
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height .35s ease, padding .35s ease;
+        }
+
+        .accordion-item.open .accordion-content {
+            max-height: 500px;
+            padding-bottom: 18px;
+        }
+
+        .accordion-item.open .accordion-icon {
+            transform: rotate(180deg);
+        }
+
+        .accordion-icon {
+            transition: transform .25s ease;
+        }
+
+        .star-button {
+            transition: transform .15s ease;
+        }
+
+        .star-button:hover {
+            transform: scale(1.15);
+        }
+
+        .modal-backdrop {
+            background: rgba(0,0,0,.75);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+
+        .mobile-menu {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transition: max-height .3s ease, opacity .25s ease;
+        }
+
+        .mobile-menu.open {
+            max-height: 500px;
+            opacity: 1;
+        }
+
+        .wishlist-active {
+            background: #f5f5f7 !important;
+            color: #1d1d1f !important;
+        }
+
+        .description-content {
+            color: #a1a1a6;
+            font-size: .9rem;
+            line-height: 1.8;
+        }
+
+        html:not(.dark) .description-content {
+            color: #66666b;
+        }
+
+        .description-content h1,
+        .description-content h2,
+        .description-content h3 {
+            color: #f5f5f7;
+            font-weight: 700;
+            margin: 1.5rem 0 .75rem;
+        }
+
+        html:not(.dark) .description-content h1,
+        html:not(.dark) .description-content h2,
+        html:not(.dark) .description-content h3 {
+            color: #1d1d1f;
+        }
+
+        .description-content p {
+            margin: .75rem 0;
+        }
+
+        .description-content ul,
+        .description-content ol {
+            padding-left: 1.5rem;
+            margin: .75rem 0;
+        }
+
+        .description-content li {
+            margin: .35rem 0;
+        }
+
+        .description-content strong {
+            color: inherit;
+            font-weight: 700;
+        }
+
+        .description-content a {
+            color: inherit;
+            text-decoration: underline;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: .01ms !important;
+                transition-duration: .01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+    </style>
+
+    <script>
+        (() => {
+            try {
+                const theme = localStorage.getItem('pdh_theme');
+
+                if (theme === 'light') {
+                    document.documentElement.classList.remove('dark');
+                } else {
+                    document.documentElement.classList.add('dark');
+                }
+            } catch {
+                document.documentElement.classList.add('dark');
+            }
+        })();
+    </script>
+</head>
+
+<body class="min-h-screen antialiased">
+
+<header class="fixed inset-x-0 top-0 z-50">
+    <div class="glass border-x-0 border-t-0">
+        <nav class="mx-auto flex h-16 max-w-[1600px] items-center justify-between px-4 sm:px-6 lg:px-8">
+
+            <a href="index.html" class="flex shrink-0 items-center gap-3">
+                <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-white text-black">
+                    <i class="ph ph-cube text-xl"></i>
+                </div>
+
+                <div class="hidden sm:block">
+                    <div class="text-sm font-bold">Prince Digital Hub</div>
+                    <div class="font-mono text-[9px] uppercase tracking-[.18em] text-zinc-500">
+                        Digital Store
+                    </div>
+                </div>
+            </a>
+
+            <div class="hidden items-center gap-1 lg:flex">
+                <a href="index.html"
+                   class="rounded-lg px-3 py-2 text-sm text-zinc-500 transition hover:bg-white/5 hover:text-white">
+                    Home
+                </a>
+
+                <a href="products.html"
+                   class="rounded-lg px-3 py-2 text-sm text-zinc-500 transition hover:bg-white/5 hover:text-white">
+                    Products
+                </a>
+
+                <a href="about.html"
+                   class="rounded-lg px-3 py-2 text-sm text-zinc-500 transition hover:bg-white/5 hover:text-white">
+                    About
+                </a>
+
+                <a href="contact.html"
+                   class="rounded-lg px-3 py-2 text-sm text-zinc-500 transition hover:bg-white/5 hover:text-white">
+                    Contact
+                </a>
+
+                <a href="faq.html"
+                   class="rounded-lg px-3 py-2 text-sm text-zinc-500 transition hover:bg-white/5 hover:text-white">
+                    FAQ
+                </a>
+            </div>
+
+            <div class="flex items-center gap-2">
+
+                <a href="admin/login.html"
+                   class="hidden rounded-lg p-2 text-zinc-500 transition hover:bg-white/5 hover:text-white sm:block"
+                   title="Admin">
+                    <i class="ph ph-shield-check text-xl"></i>
+                </a>
+
+                <button id="wishlistBtn"
+                        class="relative hidden rounded-lg p-2 text-zinc-500 transition hover:bg-white/5 hover:text-white sm:block"
+                        title="Wishlist">
+                    <i class="ph ph-heart text-xl"></i>
+
+                    <span id="wishlistCount"
+                          class="absolute -right-1 -top-1 hidden min-w-4 rounded-full bg-white px-1 font-mono text-[9px] leading-4 text-black">
+                        0
+                    </span>
+                </button>
+
+                <a href="cart.html"
+                   class="relative rounded-lg p-2 text-zinc-500 transition hover:bg-white/5 hover:text-white">
+                    <i class="ph ph-shopping-cart-simple text-xl"></i>
+
+                    <span id="cartCount"
+                          class="absolute -right-1 -top-1 hidden min-w-4 rounded-full bg-white px-1 font-mono text-[9px] leading-4 text-black">
+                        0
+                    </span>
+                </a>
+
+                <button id="themeToggle"
+                        class="rounded-lg p-2 text-zinc-500 transition hover:bg-white/5 hover:text-white"
+                        title="Toggle theme">
+                    <i id="themeIcon" class="ph ph-sun text-xl"></i>
+                </button>
+
+                <button id="mobileMenuBtn"
+                        class="rounded-lg p-2 text-zinc-500 transition hover:bg-white/5 hover:text-white lg:hidden"
+                        aria-expanded="false">
+                    <i id="mobileMenuIcon" class="ph ph-list text-xl"></i>
+                </button>
+
+            </div>
+        </nav>
+
+        <div id="mobileMenu" class="mobile-menu border-t border-white/5 lg:hidden">
+            <div class="mx-auto max-w-[1600px] space-y-1 px-4 py-3 sm:px-6">
+
+                <a href="index.html"
+                   class="flex items-center gap-3 rounded-xl px-3 py-3 text-sm hover:bg-white/5">
+                    <i class="ph ph-house text-lg"></i>
+                    Home
+                </a>
+
+                <a href="products.html"
+                   class="flex items-center gap-3 rounded-xl px-3 py-3 text-sm hover:bg-white/5">
+                    <i class="ph ph-squares-four text-lg"></i>
+                    Products
+                </a>
+
+                <a href="about.html"
+                   class="flex items-center gap-3 rounded-xl px-3 py-3 text-sm hover:bg-white/5">
+                    <i class="ph ph-info text-lg"></i>
+                    About
+                </a>
+
+                <a href="contact.html"
+                   class="flex items-center gap-3 rounded-xl px-3 py-3 text-sm hover:bg-white/5">
+                    <i class="ph ph-envelope text-lg"></i>
+                    Contact
+                </a>
+
+                <a href="faq.html"
+                   class="flex items-center gap-3 rounded-xl px-3 py-3 text-sm hover:bg-white/5">
+                    <i class="ph ph-question text-lg"></i>
+                    FAQ
+                </a>
+
+                <a href="admin/login.html"
+                   class="flex items-center gap-3 rounded-xl px-3 py-3 text-sm hover:bg-white/5">
+                    <i class="ph ph-shield-check text-lg"></i>
+                    Admin
+                </a>
+
+            </div>
+        </div>
+    </div>
+</header>
+
+
+<main class="mx-auto max-w-[1600px] px-4 pb-24 pt-28 sm:px-6 lg:px-8">
+
+    <!-- Breadcrumb -->
+    <div class="mb-7 flex items-center gap-2 text-xs text-zinc-500">
+        <a href="products.html" class="transition hover:text-white dark:hover:text-white">
+            Products
+        </a>
+
+        <i class="ph ph-caret-right text-xs"></i>
+
+        <span id="breadcrumbName" class="truncate">
+            Product Details
+        </span>
+    </div>
+
+
+    <!-- Product Hero -->
+    <section id="productHero" class="fade-in-up">
+        <!-- Filled by JavaScript -->
+    </section>
+
+
+    <!-- Product Content -->
+    <section id="productContent" class="mt-16">
+        <!-- Filled by JavaScript -->
+    </section>
+
+</main>
+
+
+<!-- Rating Modal -->
+<div id="ratingModal"
+     class="modal-backdrop fixed inset-0 z-[100] hidden items-center justify-center p-4">
+
+    <div class="glass pop-in w-full max-w-md rounded-3xl p-6 shadow-2xl">
+
+        <div class="flex items-center justify-between">
+            <div>
+                <p class="font-mono text-[9px] uppercase tracking-[.2em] text-zinc-500">
+                    Your Review
+                </p>
+
+                <h2 class="mt-1 text-lg font-bold">
+                    Rate this product
+                </h2>
+            </div>
+
+            <button id="closeRatingModal"
+                    class="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 text-zinc-500 hover:bg-white/5">
+                <i class="ph ph-x text-lg"></i>
+            </button>
+        </div>
+
+        <div class="mt-7 flex justify-center gap-2">
+
+            <button class="star-button rating-star text-3xl text-zinc-500"
+                    data-rating="1">
+                <i class="ph ph-star"></i>
+            </button>
+
+            <button class="star-button rating-star text-3xl text-zinc-500"
+                    data-rating="2">
+                <i class="ph ph-star"></i>
+            </button>
+
+            <button class="star-button rating-star text-3xl text-zinc-500"
+                    data-rating="3">
+                <i class="ph ph-star"></i>
+            </button>
+
+            <button class="star-button rating-star text-3xl text-zinc-500"
+                    data-rating="4">
+                <i class="ph ph-star"></i>
+            </button>
+
+            <button class="star-button rating-star text-3xl text-zinc-500"
+                    data-rating="5">
+                <i class="ph ph-star"></i>
+            </button>
+
+        </div>
+
+        <p id="ratingText"
+           class="mt-3 text-center font-mono text-[10px] text-zinc-500">
+            Select a rating
+        </p>
+
+        <button id="submitRating"
+                disabled
+                class="btn-shine mt-6 w-full rounded-xl px-4 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-40">
+            Submit Rating
+        </button>
+
+    </div>
+</div>
+
+
+<!-- Toast -->
+<div id="toastContainer"
+     class="pointer-events-none fixed bottom-5 left-1/2 z-[200] flex w-[calc(100%-2rem)] max-w-sm -translate-x-1/2 flex-col gap-2 sm:left-auto sm:right-5 sm:translate-x-0">
+</div>
+
+
+<script>
+    const STORAGE = {
+        products: 'pdh_products',
+        cart: 'pdh_cart',
+        wishlist: 'pdh_wishlist',
+        orders: 'pdh_orders',
+        ratings: 'pdh_ratings',
+        theme: 'pdh_theme'
+    };
+
+    function getStorage(key, fallback) {
+        try {
+            const value = localStorage.getItem(key);
+            return value ? JSON.parse(value) : fallback;
+        } catch {
+            return fallback;
+        }
+    }
+
+    function setStorage(key, value) {
+        localStorage.setItem(key, JSON.stringify(value));
+    }
+
+    let products = getStorage(STORAGE.products, []);
+    let cart = getStorage(STORAGE.cart, []);
+    let wishlist = getStorage(STORAGE.wishlist, []);
+    let ratings = getStorage(STORAGE.ratings, {});
+
+    let currentProduct = null;
+    let selectedRating = 0;
+
+
+    /* ==============================
+       THEME
+    ============================== */
+
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+
+    function updateThemeIcon() {
+        const dark = document.documentElement.classList.contains('dark');
+
+        themeIcon.className = dark
+            ? 'ph ph-sun text-xl'
+            : 'ph ph-moon text-xl';
+    }
+
+    themeToggle.addEventListener('click', () => {
+        const dark = document.documentElement.classList.contains('dark');
+
+        if (dark) {
+            document.documentElement.classList.remove('dark');
+            localStorage.setItem(STORAGE.theme, 'light');
+        } else {
+            document.documentElement.classList.add('dark');
+            localStorage.setItem(STORAGE.theme, 'dark');
+        }
+
+        updateThemeIcon();
+    });
+
+    updateThemeIcon();
+
+
+    /* ==============================
+       MOBILE MENU
+    ============================== */
+
+    const mobileMenu = document.getElementById('mobileMenu');
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenuIcon = document.getElementById('mobileMenuIcon');
+
+    mobileMenuBtn.addEventListener('click', () => {
+        const open = mobileMenu.classList.toggle('open');
+
+        mobileMenuBtn.setAttribute('aria-expanded', open);
+
+        mobileMenuIcon.className = open
+            ? 'ph ph-x text-xl'
+            : 'ph ph-list text-xl';
+    });
+
+
+    /* ==============================
+       HELPERS
+    ============================== */
+
+    function escapeHTML(value) {
+        return String(value ?? '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#039;');
+    }
+
+    function formatPrice(value) {
+        return new Intl.NumberFormat('en-IN', {
+            style: 'currency',
+            currency: 'INR',
+            maximumFractionDigits: 0
+        }).format(Number(value) || 0);
+    }
+
+    function getProductId() {
+        const params = new URLSearchParams(window.location.search);
+        const id = params.get('id');
+
+        if (id !== null && id !== '') {
+            return id;
+        }
+
+        const hash = window.location.hash.replace('#', '').trim();
+
+        return hash || null;
+    }
+
+    function averageRating(productId) {
+        const list = Array.isArray(ratings[productId])
+            ? ratings[productId]
+            : [];
+
+        if (!list.length) return 0;
+
+        return list.reduce(
+            (sum, value) => sum + Number(value || 0),
+            0
+        ) / list.length;
+    }
+
+    function ratingCount(productId) {
+        return Array.isArray(ratings[productId])
+            ? ratings[productId].length
+            : 0;
+    }
+
+    function starsHTML(rating, size = 'text-sm') {
+        return Array.from({length: 5}, (_, i) => `
+            <i class="ph ${
+                i < Math.round(Number(rating || 0))
+                    ? 'ph-star-fill'
+                    : 'ph-star'
+            } ${size}"></i>
+        `).join('');
+    }
+
+    function fallbackImage() {
+        return `
+            <div class="flex aspect-video w-full items-center justify-center bg-[#111113] dark:bg-[#111113]">
+                <div class="text-center">
+                    <i class="ph ph-image text-4xl text-zinc-500"></i>
+                    <p class="mt-2 font-mono text-[9px] uppercase tracking-[.2em] text-zinc-600">
+                        No Preview
+                    </p>
+                </div>
+            </div>
+        `;
+    }
+
+    function productImage(product) {
+        if (!product.image) {
+            return fallbackImage();
+        }
+
+        return `
+            <img
+                src="${escapeHTML(product.image)}"
+                alt="${escapeHTML(product.name)}"
+                class="product-image w-full"
+                onerror="this.outerHTML=\`${fallbackImage().replace(/`/g, '\\`')}\`"
+            >
+        `;
+    }
+
+
+    /* ==============================
+       BADGES
+    ============================== */
+
+    function updateBadges() {
+        const cartCount = cart.reduce(
+            (sum, item) => sum + Number(item.quantity || 1),
+            0
+        );
+
+        const wishlistCount = wishlist.length;
+
+        const cartBadge = document.getElementById('cartCount');
+        const wishlistBadge = document.getElementById('wishlistCount');
+
+        cartBadge.textContent = cartCount > 99 ? '99+' : cartCount;
+        wishlistBadge.textContent =
+            wishlistCount > 99 ? '99+' : wishlistCount;
+
+        cartBadge.classList.toggle('hidden', cartCount === 0);
+        wishlistBadge.classList.toggle('hidden', wishlistCount === 0);
+    }
+
+
+    /* ==============================
+       LOAD PRODUCT
+    ============================== */
+
+    function loadProduct() {
+        const id = getProductId();
+
+        if (id === null) {
+            showNotFound('No product was selected.');
+            return;
+        }
+
+        currentProduct = products.find(
+            product => String(product.id) === String(id)
+        );
+
+        if (!currentProduct) {
+            showNotFound('The requested product could not be found.');
+            return;
+        }
+
+        document.title =
+            `${currentProduct.name} — Prince Digital Hub`;
+
+        document.getElementById('breadcrumbName').textContent =
+            currentProduct.name;
+
+        renderProduct();
+    }
+
+
+    function showNotFound(message) {
+        document.getElementById('productHero').innerHTML = `
+            <div class="glass rounded-3xl p-10 text-center sm:p-16">
+
+                <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-white/5">
+                    <i class="ph ph-package text-3xl text-zinc-500"></i>
+                </div>
+
+                <h1 class="mt-6 text-2xl font-bold">
+                    Product Not Found
+                </h1>
+
+                <p class="mx-auto mt-3 max-w-md text-sm leading-6 text-zinc-500">
+                    ${escapeHTML(message)}
+                </p>
+
+                <a href="products.html"
+                   class="btn-shine mt-7 inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold">
+                    <i class="ph ph-arrow-left"></i>
+                    Browse Products
+                </a>
+
+            </div>
+        `;
+
+        document.getElementById('productContent').innerHTML = '';
+    }
+
+
+    /* ==============================
+       RENDER PRODUCT
+    ============================== */
+
+    function renderProduct() {
+        const product = currentProduct;
+
+        const rating = averageRating(product.id);
+        const reviews = ratingCount(product.id);
+        const wished = wishlist.includes(Number(product.id));
+
+        const productOrders = getProductOrderCount(product.id);
+
+        const hero = document.getElementById('productHero');
+
+        hero.innerHTML = `
+            <div class="grid gap-8 lg:grid-cols-[1.15fr_.85fr] lg:items-start">
+
+                <!-- Media -->
+                <div class="space-y-4">
+
+                    <div class="glass overflow-hidden rounded-3xl">
+
+                        <div class="relative">
+
+                            ${productImage(product)}
+
+                            ${product.isFeatured ? `
+                                <span class="absolute left-4 top-4 rounded-full bg-black px-3 py-1.5 font-mono text-[9px] uppercase tracking-wider text-white dark:bg-white dark:text-black">
+                                    Featured
+                                </span>
+                            ` : ''}
+
+                        </div>
+
+                    </div>
+
+                    ${product.video ? `
+                        <div class="glass overflow-hidden rounded-3xl p-2">
+                            <video
+                                src="${escapeHTML(product.video)}"
+                                controls
+                                preload="metadata"
+                                class="aspect-video w-full rounded-2xl bg-black object-cover">
+                            </video>
+                        </div>
+                    ` : ''}
+
+                </div>
+
+
+                <!-- Product Info -->
+                <div class="lg:sticky lg:top-24">
+
+                    <div class="flex flex-wrap items-center gap-2">
+
+                        <span class="rounded-full border border-black/10 bg-black/[.03] px-3 py-1.5 font-mono text-[9px] uppercase tracking-[.15em] text-zinc-500 dark:border-white/10 dark:bg-white/[.04]">
+                            ${escapeHTML(product.category || 'Digital')}
+                        </span>
+
+                        ${product.isFeatured ? `
+                            <span class="rounded-full border border-black/10 bg-black/[.03] px-3 py-1.5 font-mono text-[9px] uppercase tracking-[.15em] text-zinc-500 dark:border-white/10 dark:bg-white/[.04]">
+                                Featured
+                            </span>
+                        ` : ''}
+
+                    </div>
+
+                    <h1 class="mt-4 text-3xl font-extrabold tracking-[-.04em] sm:text-4xl">
+                        ${escapeHTML(product.name || 'Untitled Product')}
+                    </h1>
+
+                    <p class="mt-4 text-sm leading-7 text-zinc-500 sm:text-base">
+                        ${escapeHTML(product.shortDesc || 'Premium digital product from Prince Digital Hub.')}
+                    </p>
+
+
+                    <!-- Rating -->
+                    <div class="mt-5 flex flex-wrap items-center gap-3">
+
+                        <div class="flex gap-1 text-zinc-500">
+                            ${starsHTML(rating, 'text-base')}
+                        </div>
+
+                        <span class="font-mono text-xs">
+                            ${rating ? rating.toFixed(1) : 'New'}
+                        </span>
+
+                        <span class="text-zinc-600">•</span>
+
+                        <span class="font-mono text-[10px] text-zinc-500">
+                            ${reviews} review${reviews === 1 ? '' : 's'}
+                        </span>
+
+                        <span class="text-zinc-600">•</span>
+
+                        <span class="font-mono text-[10px] text-zinc-500">
+                            ${productOrders} order${productOrders === 1 ? '' : 's'}
+                        </span>
+
+                    </div>
+
+
+                    <!-- Price -->
+                    <div class="mt-7">
+                        <span class="font-mono text-3xl font-medium">
+                            ${formatPrice(product.price)}
+                        </span>
+                    </div>
+
+
+                    <!-- Actions -->
+                    <div class="mt-7 grid grid-cols-1 gap-3 sm:grid-cols-2">
+
+                        <button
+                            id="buyNowBtn"
+                            class="btn-shine inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-sm font-semibold"
+                        >
+                            <i class="ph ph-lightning"></i>
+                            Buy Now
+                        </button>
+
+                        <button
+                            id="addCartBtn"
+                            class="secondary-btn inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-sm font-semibold"
+                        >
+                            <i class="ph ph-shopping-cart-simple"></i>
+                            Add to Cart
+                        </button>
+
+                    </div>
+
+                    <button
+                        id="wishlistProductBtn"
+                        class="${wished ? 'wishlist-active' : 'secondary-btn'} mt-3 flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-sm font-semibold"
+                    >
+                        <i class="ph ${wished ? 'ph-heart-fill' : 'ph-heart'}"></i>
+                        ${wished ? 'Remove from Wishlist' : 'Add to Wishlist'}
+                    </button>
+
+
+                    <!-- Trust -->
+                    <div class="mt-7 grid grid-cols-2 gap-2 sm:grid-cols-4">
+
+                        <div class="rounded-xl border border-black/5 bg-black/[.02] p-3 text-center dark:border-white/5 dark:bg-white/[.03]">
+                            <i class="ph ph-lightning text-lg text-zinc-500"></i>
+                            <p class="mt-2 font-mono text-[8px] uppercase tracking-wider text-zinc-500">
+                                Instant
+                            </p>
+                        </div>
+
+                        <div class="rounded-xl border border-black/5 bg-black/[.02] p-3 text-center dark:border-white/5 dark:bg-white/[.03]">
+                            <i class="ph ph-download-simple text-lg text-zinc-500"></i>
+                            <p class="mt-2 font-mono text-[8px] uppercase tracking-wider text-zinc-500">
+                                Digital
+                            </p>
+                        </div>
+
+                        <div class="rounded-xl border border-black/5 bg-black/[.02] p-3 text-center dark:border-white/5 dark:bg-white/[.03]">
+                            <i class="ph ph-shield-check text-lg text-zinc-500"></i>
+                            <p class="mt-2 font-mono text-[8px] uppercase tracking-wider text-zinc-500">
+                                Secure
+                            </p>
+                        </div>
+
+                        <div class="rounded-xl border border-black/5 bg-black/[.02] p-3 text-center dark:border-white/5 dark:bg-white/[.03]">
+                            <i class="ph ph-headset text-lg text-zinc-500"></i>
+                            <p class="mt-2 font-mono text-[8px] uppercase tracking-wider text-zinc-500">
+                                Support
+                            </p>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+        `;
+
+
+        renderProductContent();
+
+        document.getElementById('buyNowBtn').addEventListener(
+            'click',
+            buyNow
+        );
+
+        document.getElementById('addCartBtn').addEventListener(
+            'click',
+            () => addToCart(product.id)
+        );
+
+        document.getElementById('wishlistProductBtn').addEventListener(
+            'click',
+            () => toggleWishlist(product.id)
+        );
+    }
+
+
+    /* ==============================
+       PRODUCT CONTENT
+    ============================== */
+
+    function renderProductContent() {
+        const product = currentProduct;
+
+        const content = document.getElementById('productContent');
+
+        const description = product.desc ||
+            `<p>${escapeHTML(product.shortDesc || 'No detailed description available.')}</p>`;
+
+        const faqs = Array.isArray(product.faqs)
+            ? product.faqs
+            : [];
+
+        const testimonials = Array.isArray(product.testimonials)
+            ? product.testimonials
+            : [];
+
+        content.innerHTML = `
+
+            <div class="grid gap-8 lg:grid-cols-[1.15fr_.85fr]">
+
+                <!-- Left -->
+                <div class="space-y-8">
+
+                    <!-- Description -->
+                    <section class="glass rounded-3xl p-6 sm:p-8">
+
+                        <div class="flex items-center gap-3">
+                            <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-white/5">
+                                <i class="ph ph-text-align-left text-lg"></i>
+                            </div>
+
+                            <div>
+                                <p class="font-mono text-[9px] uppercase tracking-[.2em] text-zinc-500">
+                                    Product Information
+                                </p>
+
+                                <h2 class="mt-1 text-lg font-bold">
+                                    About this product
+                                </h2>
+                            </div>
+                        </div>
+
+                        <div class="description-content mt-7">
+                            ${description}
+                        </div>
+
+                    </section>
+
+
+                    <!-- FAQs -->
+                    <section class="glass rounded-3xl p-6 sm:p-8">
+
+                        <div class="flex items-center gap-3">
+                            <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-white/5">
+                                <i class="ph ph-question text-lg"></i>
+                            </div>
+
+                            <div>
+                                <p class="font-mono text-[9px] uppercase tracking-[.2em] text-zinc-500">
+                                    Questions
+                                </p>
+
+                                <h2 class="mt-1 text-lg font-bold">
+                                    Product FAQs
+                                </h2>
+                            </div>
+                        </div>
+
+                        <div class="mt-6">
+                            ${
+                                faqs.length
+                                    ? faqs.map((faq, index) => `
+                                        <div class="accordion-item border-b border-black/5 last:border-0 dark:border-white/5">
+
+                                            <button
+                                                class="accordion-trigger flex w-full items-center justify-between gap-4 py-5 text-left"
+                                                data-index="${index}"
+                                            >
+                                                <span class="text-sm font-medium">
+                                                    ${escapeHTML(faq.question || 'Question')}
+                                                </span>
+
+                                                <i class="accordion-icon ph ph-caret-down shrink-0 text-zinc-500"></i>
+                                            </button>
+
+                                            <div class="accordion-content">
+                                                <p class="text-sm leading-6 text-zinc-500">
+                                                    ${escapeHTML(faq.answer || 'No answer available.')}
+                                                </p>
+                                            </div>
+
+                                        </div>
+                                    `).join('')
+                                    : `
+                                        <div class="rounded-2xl border border-dashed border-white/10 p-6 text-center">
+                                            <p class="text-sm text-zinc-500">
+                                                No product-specific FAQs have been added yet.
+                                            </p>
+                                        </div>
+                                    `
+                            }
+                        </div>
+
+                    </section>
+
+                </div>
+
+
+                <!-- Right -->
+                <div class="space-y-8">
+
+                    <!-- Rating -->
+                    <section class="glass rounded-3xl p-6 sm:p-8">
+
+                        <div class="flex items-start justify-between gap-4">
+
+                            <div>
+                                <p class="font-mono text-[9px] uppercase tracking-[.2em] text-zinc-500">
+                                    Customer Ratings
+                                </p>
+
+                                <div class="mt-2 flex items-end gap-3">
+                                    <span class="font-mono text-4xl font-medium">
+                                        ${averageRating(product.id) ? averageRating(product.id).toFixed(1) : '—'}
+                                    </span>
+
+                                    <div class="pb-1">
+                                        <div class="flex gap-1 text-zinc-500">
+                                            ${starsHTML(averageRating(product.id))}
+                                        </div>
+
+                                        <p class="mt-1 font-mono text-[9px] text-zinc-500">
+                                            ${ratingCount(product.id)} review${ratingCount(product.id) === 1 ? '' : 's'}
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button
+                                id="rateProductBtn"
+                                class="secondary-btn inline-flex items-center gap-2 rounded-xl px-3 py-2 text-xs font-semibold"
+                            >
+                                <i class="ph ph-star"></i>
+                                Rate
+                            </button>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- Testimonials -->
+                    <section class="glass rounded-3xl p-6 sm:p-8">
+
+                        <div>
+                            <p class="font-mono text-[9px] uppercase tracking-[.2em] text-zinc-500">
+                                Customer Feedback
+                            </p>
+
+                            <h2 class="mt-1 text-lg font-bold">
+                                What customers say
+                            </h2>
+                        </div>
+
+                        <div class="mt-6 space-y-4">
+
+                            ${
+                                testimonials.length
+                                    ? testimonials.map(testimonial => `
+                                        <article class="rounded-2xl border border-black/5 bg-black/[.02] p-4 dark:border-white/5 dark:bg-white/[.03]">
+
+                                            <div class="flex items-start gap-3">
+
+                                                ${
+                                                    testimonial.avatar
+                                                        ? `
+                                                            <img
+                                                                src="${escapeHTML(testimonial.avatar)}"
+                                                                alt="${escapeHTML(testimonial.name || 'Customer')}"
+                                                                class="h-10 w-10 rounded-full object-cover"
+                                                            >
+                                                        `
+                                                        : `
+                                                            <div class="flex h-10 w-10 items-center justify-center rounded-full bg-white/10">
+                                                                <i class="ph ph-user text-zinc-500"></i>
+                                                            </div>
+                                                        `
+                                                }
+
+                                                <div class="min-w-0 flex-1">
+
+                                                    <div class="flex items-center justify-between gap-3">
+                                                        <h3 class="truncate text-sm font-semibold">
+                                                            ${escapeHTML(testimonial.name || 'Customer')}
+                                                        </h3>
+
+                                                        <div class="flex shrink-0 gap-0.5 text-zinc-500">
+                                                            ${starsHTML(testimonial.rating || 5, 'text-[11px]')}
+                                                        </div>
+                                                    </div>
+
+                                                    <p class="mt-2 text-xs leading-5 text-zinc-500">
+                                                        ${escapeHTML(testimonial.text || '')}
+                                                    </p>
+
+                                                </div>
+
+                                            </div>
+
+                                        </article>
+                                    `).join('')
+                                    : `
+                                        <div class="rounded-2xl border border-dashed border-white/10 p-6 text-center">
+                                            <i class="ph ph-chat-circle text-2xl text-zinc-500"></i>
+
+                                            <p class="mt-3 text-sm text-zinc-500">
+                                                Be the first customer to review this product.
+                                            </p>
+                                        </div>
+                                    `
+                            }
+
+                        </div>
+
+                    </section>
+
+                </div>
+
+            </div>
+        `;
+
+
+        document.querySelectorAll('.accordion-trigger').forEach(trigger => {
+            trigger.addEventListener('click', () => {
+                const item = trigger.closest('.accordion-item');
+
+                document.querySelectorAll('.accordion-item').forEach(other => {
+                    if (other !== item) {
+                        other.classList.remove('open');
+                    }
+                });
+
+                item.classList.toggle('open');
+            });
+        });
+
+        document.getElementById('rateProductBtn').addEventListener(
+            'click',
+            openRatingModal
+        );
+    }
+
+
+    /* ==============================
+       ORDER COUNT
+    ============================== */
+
+    function getProductOrderCount(productId) {
+        const orders = getStorage(STORAGE.orders, []);
+
+        return orders.filter(
+            order => String(order.productId) === String(productId)
+        ).length;
+    }
+
+
+    /* ==============================
+       CART
+    ============================== */
+
+    function addToCart(productId) {
+        const product = products.find(
+            item => Number(item.id) === Number(productId)
+        );
+
+        if (!product) {
+            showToast('Product not found.', 'error');
+            return;
+        }
+
+        const existing = cart.find(
+            item => Number(item.id) === Number(product.id)
+        );
+
+        if (existing) {
+            existing.quantity =
+                Number(existing.quantity || 1) + 1;
+        } else {
+            cart.push({
+                id: Number(product.id),
+                quantity: 1,
+                name: product.name,
+                price: Number(product.price) || 0
+            });
+        }
+
+        setStorage(STORAGE.cart, cart);
+        updateBadges();
+
+        showToast('Product added to cart.');
+    }
+
+
+    /* ==============================
+       BUY NOW
+    ============================== */
+
+    function buyNow() {
+        if (!currentProduct) return;
+
+        const existing = cart.find(
+            item => Number(item.id) === Number(currentProduct.id)
+        );
+
+        if (!existing) {
+            cart.push({
+                id: Number(currentProduct.id),
+                quantity: 1,
+                name: currentProduct.name,
+                price: Number(currentProduct.price) || 0
+            });
+
+            setStorage(STORAGE.cart, cart);
+        }
+
+        updateBadges();
+
+        window.location.href =
+            `checkout.html?productId=${encodeURIComponent(currentProduct.id)}`;
+    }
+
+
+    /* ==============================
+       WISHLIST
+    ============================== */
+
+    function toggleWishlist(productId) {
+        const id = Number(productId);
+        const index = wishlist.indexOf(id);
+
+        if (index === -1) {
+            wishlist.push(id);
+            showToast('Added to wishlist.');
+        } else {
+            wishlist.splice(index, 1);
+            showToast('Removed from wishlist.');
+        }
+
+        setStorage(STORAGE.wishlist, wishlist);
+        updateBadges();
+
+        if (currentProduct) {
+            renderProduct();
+        }
+    }
+
+
+    /* ==============================
+       RATING MODAL
+    ============================== */
+
+    const ratingModal = document.getElementById('ratingModal');
+    const ratingStars = document.querySelectorAll('.rating-star');
+    const ratingText = document.getElementById('ratingText');
+    const submitRating = document.getElementById('submitRating');
+
+    function openRatingModal() {
+        selectedRating = 0;
+
+        ratingStars.forEach(button => {
+            button.innerHTML = '<i class="ph ph-star"></i>';
+            button.classList.remove('text-white');
+            button.classList.add('text-zinc-500');
+        });
+
+        ratingText.textContent = 'Select a rating';
+        submitRating.disabled = true;
+
+        ratingModal.classList.remove('hidden');
+        ratingModal.classList.add('flex');
+        document.body.classList.add('overflow-hidden');
+    }
+
+    function closeRatingModal() {
+        ratingModal.classList.add('hidden');
+        ratingModal.classList.remove('flex');
+        document.body.classList.remove('overflow-hidden');
+    }
+
+    ratingStars.forEach(button => {
+        button.addEventListener('click', () => {
+            selectedRating = Number(button.dataset.rating);
+
+            ratingStars.forEach(star => {
+                const value = Number(star.dataset.rating);
+
+                star.innerHTML = value <= selectedRating
+                    ? '<i class="ph ph-star-fill"></i>'
+                    : '<i class="ph ph-star"></i>';
+
+                star.classList.toggle(
+                    'text-white',
+                    value <= selectedRating
+                );
+
+                star.classList.toggle(
+                    'text-zinc-500',
+                    value > selectedRating
+                );
+            });
+
+            const labels = {
+                1: 'Poor',
+                2: 'Fair',
+                3: 'Good',
+                4: 'Very Good',
+                5: 'Excellent'
+            };
+
+            ratingText.textContent =
+                `${selectedRating}/5 — ${labels[selectedRating]}`;
+
+            submitRating.disabled = false;
+        });
+    });
+
+    submitRating.addEventListener('click', () => {
+        if (!currentProduct || !selectedRating) return;
+
+        if (!Array.isArray(ratings[currentProduct.id])) {
+            ratings[currentProduct.id] = [];
+        }
+
+        ratings[currentProduct.id].push(selectedRating);
+
+        setStorage(STORAGE.ratings, ratings);
+
+        closeRatingModal();
+        renderProduct();
+
+        showToast('Thank you for your rating.');
+    });
+
+    document.getElementById('closeRatingModal')
+        .addEventListener('click', closeRatingModal);
+
+    ratingModal.addEventListener('click', event => {
+        if (event.target === ratingModal) {
+            closeRatingModal();
+        }
+    });
+
+
+    /* ==============================
+       TOAST
+    ============================== */
+
+    function showToast(message, type = 'success') {
+        const container =
+            document.getElementById('toastContainer');
+
+        const toast = document.createElement('div');
+
+        toast.className =
+            'pointer-events-auto flex items-center gap-3 rounded-2xl border border-black/10 bg-white px-4 py-3 text-sm shadow-2xl dark:border-white/10 dark:bg-[#1c1c1e]';
+
+        toast.innerHTML = `
+            <i class="ph ${
+                type === 'error'
+                    ? 'ph-warning-circle'
+                    : 'ph-check-circle'
+            } text-lg text-zinc-500"></i>
+
+            <span class="flex-1 text-xs font-medium">
+                ${escapeHTML(message)}
+            </span>
+
+            <button class="text-zinc-500 hover:text-black dark:hover:text-white">
+                <i class="ph ph-x"></i>
+            </button>
+        `;
+
+        toast.querySelector('button').onclick =
+            () => toast.remove();
+
+        container.appendChild(toast);
+
+        setTimeout(() => toast.remove(), 3500);
+    }
+
+
+    /* ==============================
+       WISHLIST NAV
+    ============================== */
+
+    document.getElementById('wishlistBtn').addEventListener('click', () => {
+        if (!wishlist.length) {
+            showToast('Your wishlist is empty.');
+            return;
+        }
+
+        showToast(
+            `${wishlist.length} product${wishlist.length === 1 ? '' : 's'} in wishlist.`
+        );
+    });
+
+
+    /* ==============================
+       KEYBOARD
+    ============================== */
+
+    document.addEventListener('keydown', event => {
+        if (event.key === 'Escape') {
+            closeRatingModal();
+        }
+    });
+
+
+    /* ==============================
+       STORAGE SYNC
+    ============================== */
+
+    window.addEventListener('storage', event => {
+
+        if (event.key === STORAGE.products) {
+            products = getStorage(STORAGE.products, []);
+            loadProduct();
+        }
+
+        if (event.key === STORAGE.cart) {
+            cart = getStorage(STORAGE.cart, []);
+            updateBadges();
+        }
+
+        if (event.key === STORAGE.wishlist) {
+            wishlist = getStorage(STORAGE.wishlist, []);
+
+            updateBadges();
+
+            if (currentProduct) {
+                renderProduct();
+            }
+        }
+
+        if (event.key === STORAGE.ratings) {
+            ratings = getStorage(STORAGE.ratings, {});
+
+            if (currentProduct) {
+                renderProduct();
+            }
+        }
+    });
+
+
+    /* ==============================
+       INIT
+    ============================== */
+
+    updateBadges();
+    loadProduct();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0a0a0a">
+
+    <title>Terms of Service — Prince Digital Hub</title>
+    <meta name="description" content="Terms of Service for Prince Digital Hub.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web@2.1.1/src/index.js"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace']
+                    },
+                    colors: {
+                        pdh: {
+                            bg: '#0a0a0a',
+                            card: '#1c1c1e',
+                            border: '#2c2c2e',
+                            text: '#f5f5f7',
+                            muted: '#a1a1a6'
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0a0a;
+            color: #f5f5f7;
+            overflow-x: hidden;
+        }
+
+        .glass {
+            background: rgba(17, 17, 17, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        html:not(.dark) body {
+            background: #f5f5f7;
+            color: #1d1d1f;
+        }
+
+        html:not(.dark) .glass {
+            background: rgba(255, 255, 255, 0.7);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .card-shadow {
+            box-shadow: 0 2px 16px rgba(0, 0, 0, 0.3);
+        }
+
+        html:not(.dark) .card-shadow {
+            box-shadow: 0 2px 16px rgba(0, 0, 0, 0.04);
+        }
+
+        .btn-shine {
+            position: relative;
+            overflow: hidden;
+            background: #f5f5f7;
+            color: #1d1d1f;
+            transition: transform .2s ease;
+        }
+
+        .btn-shine::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -60%;
+            width: 40%;
+            height: 200%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255,255,255,.2),
+                transparent
+            );
+            transform: rotate(25deg);
+            transition: left .5s ease;
+        }
+
+        .btn-shine:hover::after {
+            left: 120%;
+        }
+
+        .btn-shine:hover {
+            transform: scale(1.02);
+        }
+
+        .animate-fade {
+            animation: fadeInUp .6s ease both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes popIn {
+            from {
+                opacity: 0;
+                transform: scale(.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .pop-in {
+            animation: popIn .35s ease both;
+        }
+
+        ::selection {
+            background: #f5f5f7;
+            color: #0a0a0a;
+        }
+
+        .legal-content h2 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            margin-top: 2.5rem;
+            margin-bottom: 1rem;
+            color: inherit;
+        }
+
+        .legal-content h3 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-top: 1.5rem;
+            margin-bottom: .6rem;
+        }
+
+        .legal-content p {
+            color: #a1a1a6;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        html:not(.dark) .legal-content p {
+            color: #6e6e73;
+        }
+
+        .legal-content ul {
+            margin: 1rem 0 1.25rem 1.5rem;
+            list-style: disc;
+            color: #a1a1a6;
+        }
+
+        html:not(.dark) .legal-content ul {
+            color: #6e6e73;
+        }
+
+        .legal-content li {
+            margin-bottom: .65rem;
+            line-height: 1.7;
+        }
+
+        .legal-content strong {
+            color: inherit;
+            font-weight: 600;
+        }
+
+        .mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .toast {
+            transform: translateY(120px);
+            opacity: 0;
+            transition: all .3s ease;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .mobile-menu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height .35s ease;
+        }
+
+        .mobile-menu.open {
+            max-height: 500px;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<header class="sticky top-0 z-50">
+    <nav class="glass">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="h-16 flex items-center justify-between">
+
+                <!-- Logo -->
+                <a href="index.html"
+                   class="flex items-center gap-3 group">
+                    <div class="w-9 h-9 rounded-xl bg-white text-black
+                                flex items-center justify-center
+                                transition-transform group-hover:scale-105">
+                        <i class="ph ph-lightning text-xl"></i>
+                    </div>
+
+                    <div>
+                        <div class="font-bold tracking-tight">
+                            Prince Digital Hub
+                        </div>
+                        <div class="text-[10px] text-gray-400 uppercase tracking-widest">
+                            Digital Store
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <div class="hidden lg:flex items-center gap-7 text-sm">
+                    <a href="index.html"
+                       class="text-gray-400 hover:text-white transition">
+                        Home
+                    </a>
+
+                    <a href="products.html"
+                       class="text-gray-400 hover:text-white transition">
+                        Products
+                    </a>
+
+                    <a href="about.html"
+                       class="text-gray-400 hover:text-white transition">
+                        About
+                    </a>
+
+                    <a href="faq.html"
+                       class="text-gray-400 hover:text-white transition">
+                        FAQ
+                    </a>
+
+                    <a href="contact.html"
+                       class="text-gray-400 hover:text-white transition">
+                        Contact
+                    </a>
+                </div>
+
+                <!-- Actions -->
+                <div class="flex items-center gap-2">
+
+                    <a href="cart.html"
+                       class="relative w-10 h-10 rounded-xl
+                              flex items-center justify-center
+                              hover:bg-white/5 transition"
+                       aria-label="Shopping Cart">
+                        <i class="ph ph-shopping-cart text-xl"></i>
+                        <span id="cartCount"
+                              class="hidden absolute -top-1 -right-1
+                                     min-w-5 h-5 px-1 rounded-full
+                                     bg-white text-black text-[10px]
+                                     font-bold items-center justify-center">
+                        </span>
+                    </a>
+
+                    <button id="themeToggle"
+                            class="w-10 h-10 rounded-xl
+                                   flex items-center justify-center
+                                   hover:bg-white/5 transition"
+                            aria-label="Toggle theme">
+                        <i id="themeIcon"
+                           class="ph ph-sun text-xl"></i>
+                    </button>
+
+                    <button id="mobileMenuBtn"
+                            class="lg:hidden w-10 h-10 rounded-xl
+                                   flex items-center justify-center
+                                   hover:bg-white/5 transition"
+                            aria-label="Open menu">
+                        <i id="mobileMenuIcon"
+                           class="ph ph-list text-xl"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div id="mobileMenu" class="mobile-menu lg:hidden">
+                <div class="py-4 border-t border-white/5 space-y-1">
+                    <a href="index.html"
+                       class="block px-4 py-3 rounded-xl hover:bg-white/5">
+                        Home
+                    </a>
+
+                    <a href="products.html"
+                       class="block px-4 py-3 rounded-xl hover:bg-white/5">
+                        Products
+                    </a>
+
+                    <a href="about.html"
+                       class="block px-4 py-3 rounded-xl hover:bg-white/5">
+                        About
+                    </a>
+
+                    <a href="faq.html"
+                       class="block px-4 py-3 rounded-xl hover:bg-white/5">
+                        FAQ
+                    </a>
+
+                    <a href="contact.html"
+                       class="block px-4 py-3 rounded-xl hover:bg-white/5">
+                        Contact
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+</header>
+
+
+<!-- ================= HERO ================= -->
+<section class="relative overflow-hidden">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8
+                pt-20 pb-12 text-center animate-fade">
+
+        <div class="inline-flex items-center gap-2
+                    px-4 py-2 rounded-full glass text-xs
+                    text-gray-400 mb-6">
+            <i class="ph ph-file-text"></i>
+            Legal Information
+        </div>
+
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl
+                   font-extrabold tracking-tight">
+            Terms of Service
+        </h1>
+
+        <p class="mt-5 max-w-2xl mx-auto
+                  text-gray-400 leading-7">
+            Please read these terms carefully before using
+            Prince Digital Hub or purchasing any digital product.
+        </p>
+
+        <div class="mt-6 text-xs text-gray-500 mono">
+            Last Updated: August 2026
+        </div>
+    </div>
+</section>
+
+
+<!-- ================= CONTENT ================= -->
+<main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-24">
+
+    <article class="glass card-shadow rounded-3xl
+                    p-6 sm:p-10 lg:p-14 legal-content animate-fade">
+
+        <div class="p-5 rounded-2xl border border-white/5
+                    bg-white/[0.02] mb-10">
+            <div class="flex gap-4">
+                <i class="ph ph-info text-2xl shrink-0"></i>
+                <p class="!mb-0 text-sm">
+                    By accessing or using Prince Digital Hub,
+                    you acknowledge that you have read, understood,
+                    and agree to be bound by these Terms of Service.
+                </p>
+            </div>
+        </div>
+
+
+        <h2>1. Introduction</h2>
+
+        <p>
+            Welcome to Prince Digital Hub. These Terms of Service
+            govern your access to and use of the Prince Digital Hub
+            website, digital products, services, and related features.
+        </p>
+
+        <p>
+            In these Terms, "Prince Digital Hub", "we", "us", or
+            "our" refers to the operator of the website, while
+            "you" or "your" refers to any person accessing the
+            website or purchasing our products.
+        </p>
+
+        <p>
+            By using this website or purchasing a product, you agree
+            to comply with these Terms. If you do not agree with
+            any part of these Terms, please do not use the website.
+        </p>
+
+
+        <h2>2. Eligibility</h2>
+
+        <p>
+            You must be legally capable of entering into a binding
+            agreement under the laws applicable to you in order to
+            purchase products from Prince Digital Hub.
+        </p>
+
+        <p>
+            If you are under the applicable legal age, you should
+            use the website only with the involvement and permission
+            of a parent or legal guardian.
+        </p>
+
+
+        <h2>3. Our Digital Products</h2>
+
+        <p>
+            Prince Digital Hub primarily provides digital products,
+            which may include but are not limited to:
+        </p>
+
+        <ul>
+            <li>Digital templates</li>
+            <li>E-books and digital documents</li>
+            <li>Online courses and educational materials</li>
+            <li>Design resources</li>
+            <li>Other downloadable digital assets</li>
+        </ul>
+
+        <p>
+            Product descriptions, features, screenshots, previews,
+            specifications, and availability may change from time
+            to time without prior notice.
+        </p>
+
+
+        <h2>4. Digital Delivery</h2>
+
+        <p>
+            Products purchased through Prince Digital Hub are
+            generally delivered electronically.
+        </p>
+
+        <p>
+            Depending on the product, delivery may occur through
+            a download link, product access page, email, or another
+            digital delivery method specified during purchase.
+        </p>
+
+        <p>
+            You are responsible for providing accurate contact
+            information during checkout. We are not responsible
+            for delivery issues caused by incorrect or inaccessible
+            information supplied by the customer.
+        </p>
+
+
+        <h2>5. Account and Customer Information</h2>
+
+        <p>
+            When purchasing a product, you may be required to provide
+            information such as your name, email address, phone number,
+            and billing information.
+        </p>
+
+        <p>
+            You agree that the information you provide is accurate,
+            current, and complete.
+        </p>
+
+        <p>
+            You must not knowingly provide false information or
+            attempt to impersonate another individual.
+        </p>
+
+
+        <h2>6. Pricing and Payments</h2>
+
+        <p>
+            Product prices are displayed on the website in the
+            applicable currency shown during checkout.
+        </p>
+
+        <p>
+            Prices may be changed at any time. A price change will
+            not affect an order that has already been successfully
+            completed and confirmed.
+        </p>
+
+        <p>
+            Payments may be processed through third-party payment
+            providers such as Razorpay. Payment processing may be
+            subject to the payment provider's own terms and policies.
+        </p>
+
+        <p>
+            We do not store complete payment-card information on
+            our website.
+        </p>
+
+
+        <h2>7. Taxes and Additional Charges</h2>
+
+        <p>
+            Applicable taxes or transaction-related charges may be
+            included in the checkout calculation where applicable.
+        </p>
+
+        <p>
+            The final amount displayed before payment is the amount
+            you authorize for the applicable order.
+        </p>
+
+
+        <h2>8. License and Permitted Use</h2>
+
+        <p>
+            Unless a product explicitly states otherwise, purchasing
+            a digital product grants you a limited, personal,
+            non-exclusive, non-transferable license to use the
+            purchased product for its intended purpose.
+        </p>
+
+        <h3>You may generally:</h3>
+
+        <ul>
+            <li>Download the purchased product.</li>
+            <li>Use the product for your personal or permitted professional purposes.</li>
+            <li>Use included resources according to the product's stated license.</li>
+        </ul>
+
+        <h3>You may not:</h3>
+
+        <ul>
+            <li>Resell the original digital product as your own product.</li>
+            <li>Redistribute or publicly share paid download links.</li>
+            <li>Upload purchased files to unauthorized file-sharing websites.</li>
+            <li>Claim another person's work as your own.</li>
+            <li>Use our products for unlawful activities.</li>
+            <li>Attempt to bypass access controls or payment mechanisms.</li>
+        </ul>
+
+
+        <h2>9. Intellectual Property</h2>
+
+        <p>
+            Unless otherwise stated, the website design, branding,
+            logos, text, graphics, interface elements, and original
+            content associated with Prince Digital Hub are protected
+            by applicable intellectual-property laws.
+        </p>
+
+        <p>
+            Purchasing a digital product does not automatically
+            transfer ownership of the intellectual property contained
+            in that product to the purchaser.
+        </p>
+
+
+        <h2>10. Prohibited Activities</h2>
+
+        <p>
+            You agree not to use the website to:
+        </p>
+
+        <ul>
+            <li>Break or violate applicable laws.</li>
+            <li>Attempt unauthorized access to website systems.</li>
+            <li>Interfere with website functionality.</li>
+            <li>Distribute malware or harmful code.</li>
+            <li>Fraudulently obtain products or services.</li>
+            <li>Abuse payment systems.</li>
+            <li>Copy or reproduce website content without permission.</li>
+            <li>Misuse customer or business information.</li>
+        </ul>
+
+
+        <h2>11. Product Availability</h2>
+
+        <p>
+            We may add, remove, modify, suspend, or discontinue
+            products or features at any time.
+        </p>
+
+        <p>
+            We do not guarantee that every product will remain
+            permanently available.
+        </p>
+
+
+        <h2>12. Third-Party Services</h2>
+
+        <p>
+            Certain features of the website may rely on third-party
+            services, including payment processors, email providers,
+            hosting providers, analytics services, or external
+            download platforms.
+        </p>
+
+        <p>
+            Third-party services may operate under their own terms
+            and privacy policies. Prince Digital Hub is not responsible
+            for independent changes, interruptions, or policies of
+            third-party services.
+        </p>
+
+
+        <h2>13. Refunds</h2>
+
+        <p>
+            Refund requests are handled according to our Refund
+            Policy.
+        </p>
+
+        <p>
+            Please review the separate
+            <a href="refund.html"
+               class="underline underline-offset-4 hover:opacity-60 transition">
+                Refund Policy
+            </a>
+            before purchasing.
+        </p>
+
+
+        <h2>14. Errors and Corrections</h2>
+
+        <p>
+            We make reasonable efforts to keep product information,
+            pricing, descriptions, and other website content accurate.
+        </p>
+
+        <p>
+            However, errors may occasionally occur. We reserve the
+            right to correct errors, update information, or cancel
+            affected transactions where appropriate.
+        </p>
+
+
+        <h2>15. Website Availability</h2>
+
+        <p>
+            We aim to keep Prince Digital Hub available and
+            functioning properly, but continuous or uninterrupted
+            availability cannot be guaranteed.
+        </p>
+
+        <p>
+            Website access may occasionally be interrupted due to
+            maintenance, technical issues, hosting problems, network
+            failures, or circumstances beyond our reasonable control.
+        </p>
+
+
+        <h2>16. Disclaimer</h2>
+
+        <p>
+            The website and its services are provided on an
+            "as available" basis to the maximum extent permitted
+            by applicable law.
+        </p>
+
+        <p>
+            We do not guarantee that the website will always be
+            error-free, uninterrupted, secure, or compatible with
+            every device or software environment.
+        </p>
+
+
+        <h2>17. Limitation of Liability</h2>
+
+        <p>
+            To the maximum extent permitted by applicable law,
+            Prince Digital Hub shall not be liable for indirect,
+            incidental, special, consequential, or unforeseeable
+            losses arising from your use of the website or products.
+        </p>
+
+        <p>
+            Nothing in these Terms is intended to exclude or limit
+            liability where such exclusion or limitation is prohibited
+            by applicable law.
+        </p>
+
+
+        <h2>18. Indemnification</h2>
+
+        <p>
+            You agree to be responsible for losses, claims, damages,
+            or reasonable expenses arising from your unlawful use of
+            the website, violation of these Terms, or infringement
+            of another party's rights, to the extent permitted by law.
+        </p>
+
+
+        <h2>19. Termination</h2>
+
+        <p>
+            We may restrict or terminate access to certain website
+            features where we reasonably believe that a user has
+            violated these Terms, engaged in fraudulent activity,
+            abused the service, or acted unlawfully.
+        </p>
+
+        <p>
+            Termination does not remove rights or obligations that
+            accrued before termination.
+        </p>
+
+
+        <h2>20. Privacy</h2>
+
+        <p>
+            Your use of the website may involve the collection and
+            processing of information as described in our Privacy Policy.
+        </p>
+
+        <p>
+            Please review our
+            <a href="privacy.html"
+               class="underline underline-offset-4 hover:opacity-60 transition">
+                Privacy Policy
+            </a>
+            for additional information.
+        </p>
+
+
+        <h2>21. Changes to These Terms</h2>
+
+        <p>
+            We may update these Terms from time to time to reflect
+            changes to our services, business practices, legal
+            requirements, or website functionality.
+        </p>
+
+        <p>
+            The updated version will be published on this page with
+            an updated revision date.
+        </p>
+
+
+        <h2>22. Governing Law</h2>
+
+        <p>
+            These Terms shall be interpreted and applied in accordance
+            with applicable laws and regulations.
+        </p>
+
+        <p>
+            Any dispute arising from the use of Prince Digital Hub
+            or these Terms shall be subject to the jurisdiction of
+            the appropriate courts having authority over the matter.
+        </p>
+
+
+        <h2>23. Severability</h2>
+
+        <p>
+            If any provision of these Terms is found to be invalid,
+            unlawful, or unenforceable, that provision shall be
+            interpreted or modified to the extent necessary while
+            the remaining provisions shall continue to apply.
+        </p>
+
+
+        <h2>24. Entire Agreement</h2>
+
+        <p>
+            These Terms, together with the Privacy Policy,
+            Refund Policy, and other applicable policies referenced
+            on this website, constitute the general terms governing
+            your use of Prince Digital Hub.
+        </p>
+
+
+        <h2>25. Contact Us</h2>
+
+        <p>
+            If you have questions about these Terms of Service,
+            please contact us through our Contact page.
+        </p>
+
+        <div class="mt-8 flex flex-col sm:flex-row gap-3">
+            <a href="contact.html"
+               class="btn-shine rounded-xl px-6 py-3
+                      font-semibold text-sm inline-flex
+                      items-center justify-center gap-2">
+                <i class="ph ph-envelope"></i>
+                Contact Us
+            </a>
+
+            <a href="products.html"
+               class="rounded-xl px-6 py-3
+                      border border-white/10
+                      hover:bg-white/5 transition
+                      font-semibold text-sm
+                      inline-flex items-center
+                      justify-center gap-2">
+                <i class="ph ph-storefront"></i>
+                Browse Products
+            </a>
+        </div>
+
+    </article>
+</main>
+
+
+<!-- ================= FOOTER ================= -->
+<footer class="border-t border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+        <div class="grid grid-cols-1 sm:grid-cols-2
+                    lg:grid-cols-4 gap-10">
+
+            <!-- Brand -->
+            <div>
+                <a href="index.html"
+                   class="flex items-center gap-3 mb-5">
+                    <div class="w-9 h-9 rounded-xl
+                                bg-white text-black
+                                flex items-center justify-center">
+                        <i class="ph ph-lightning text-xl"></i>
+                    </div>
+
+                    <span class="font-bold">
+                        Prince Digital Hub
+                    </span>
+                </a>
+
+                <p class="text-sm text-gray-500 leading-6">
+                    Premium digital products designed to help
+                    creators, learners, and digital professionals.
+                </p>
+            </div>
+
+            <!-- Store -->
+            <div>
+                <h3 class="font-semibold mb-4">Store</h3>
+
+                <div class="space-y-3 text-sm text-gray-500">
+                    <a href="products.html"
+                       class="block hover:text-white transition">
+                        All Products
+                    </a>
+
+                    <a href="cart.html"
+                       class="block hover:text-white transition">
+                        Shopping Cart
+                    </a>
+
+                    <a href="faq.html"
+                       class="block hover:text-white transition">
+                        FAQ
+                    </a>
+                </div>
+            </div>
+
+            <!-- Company -->
+            <div>
+                <h3 class="font-semibold mb-4">Company</h3>
+
+                <div class="space-y-3 text-sm text-gray-500">
+                    <a href="about.html"
+                       class="block hover:text-white transition">
+                        About Us
+                    </a>
+
+                    <a href="contact.html"
+                       class="block hover:text-white transition">
+                        Contact
+                    </a>
+                </div>
+            </div>
+
+            <!-- Legal -->
+            <div>
+                <h3 class="font-semibold mb-4">Legal</h3>
+
+                <div class="space-y-3 text-sm text-gray-500">
+                    <a href="privacy.html"
+                       class="block hover:text-white transition">
+                        Privacy Policy
+                    </a>
+
+                    <a href="terms.html"
+                       class="block text-white">
+                        Terms of Service
+                    </a>
+
+                    <a href="refund.html"
+                       class="block hover:text-white transition">
+                        Refund Policy
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-12 pt-6 border-t border-white/5
+                    flex flex-col sm:flex-row
+                    justify-between gap-3
+                    text-xs text-gray-600">
+
+            <span>
+                © <span id="year"></span> Prince Digital Hub.
+                All rights reserved.
+            </span>
+
+            <span class="mono">
+                DIGITAL • SIMPLE • TRUSTED
+            </span>
+        </div>
+    </div>
+</footer>
+
+
+<!-- ================= TOAST ================= -->
+<div id="toast"
+     class="toast fixed bottom-5 left-1/2
+            -translate-x-1/2 z-[100]
+            px-5 py-3 rounded-xl
+            glass shadow-2xl
+            flex items-center gap-3
+            text-sm">
+    <i id="toastIcon" class="ph ph-check-circle"></i>
+    <span id="toastMessage">Done</span>
+</div>
+
+
+<script>
+/* ============================================
+   THEME SYSTEM
+============================================ */
+
+(function () {
+    const savedTheme = localStorage.getItem('pdh_theme');
+
+    if (savedTheme === 'light') {
+        document.documentElement.classList.remove('dark');
+    } else {
+        document.documentElement.classList.add('dark');
+    }
+})();
+
+
+/* ============================================
+   DOM READY
+============================================ */
+
+document.addEventListener('DOMContentLoaded', function () {
+
+    updateThemeIcon();
+    updateCartCount();
+
+    document.getElementById('year').textContent =
+        new Date().getFullYear();
+
+    setupThemeToggle();
+    setupMobileMenu();
+});
+
+
+/* ============================================
+   THEME TOGGLE
+============================================ */
+
+function setupThemeToggle() {
+
+    const button = document.getElementById('themeToggle');
+
+    if (!button) return;
+
+    button.addEventListener('click', function () {
+
+        const html = document.documentElement;
+
+        html.classList.toggle('dark');
+
+        const isDark = html.classList.contains('dark');
+
+        localStorage.setItem(
+            'pdh_theme',
+            isDark ? 'dark' : 'light'
+        );
+
+        updateThemeIcon();
+    });
+}
+
+
+function updateThemeIcon() {
+
+    const icon = document.getElementById('themeIcon');
+
+    if (!icon) return;
+
+    const isDark =
+        document.documentElement.classList.contains('dark');
+
+    icon.className =
+        isDark
+            ? 'ph ph-sun text-xl'
+            : 'ph ph-moon text-xl';
+}
+
+
+/* ============================================
+   MOBILE MENU
+============================================ */
+
+function setupMobileMenu() {
+
+    const button =
+        document.getElementById('mobileMenuBtn');
+
+    const menu =
+        document.getElementById('mobileMenu');
+
+    const icon =
+        document.getElementById('mobileMenuIcon');
+
+    if (!button || !menu) return;
+
+    button.addEventListener('click', function () {
+
+        menu.classList.toggle('open');
+
+        const isOpen =
+            menu.classList.contains('open');
+
+        icon.className =
+            isOpen
+                ? 'ph ph-x text-xl'
+                : 'ph ph-list text-xl';
+    });
+}
+
+
+/* ============================================
+   CART COUNT
+============================================ */
+
+function updateCartCount() {
+
+    const badge =
+        document.getElementById('cartCount');
+
+    if (!badge) return;
+
+    let cart = [];
+
+    try {
+        cart =
+            JSON.parse(
+                localStorage.getItem('pdh_cart')
+            ) || [];
+    } catch (error) {
+        cart = [];
+    }
+
+    const count =
+        cart.reduce(
+            (total, item) =>
+                total + Number(item.quantity || 1),
+            0
+        );
+
+    if (count > 0) {
+
+        badge.textContent =
+            count > 99 ? '99+' : count;
+
+        badge.classList.remove('hidden');
+        badge.classList.add('flex');
+
+    } else {
+
+        badge.classList.add('hidden');
+        badge.classList.remove('flex');
+    }
+}
+
+
+/* ============================================
+   TOAST
+============================================ */
+
+function showToast(message, type = 'success') {
+
+    const toast =
+        document.getElementById('toast');
+
+    const messageEl =
+        document.getElementById('toastMessage');
+
+    const icon =
+        document.getElementById('toastIcon');
+
+    if (!toast) return;
+
+    messageEl.textContent = message;
+
+    icon.className =
+        type === 'error'
+            ? 'ph ph-warning-circle text-xl'
+            : 'ph ph-check-circle text-xl';
+
+    toast.classList.add('show');
+
+    clearTimeout(window.pdhToastTimer);
+
+    window.pdhToastTimer =
+        setTimeout(function () {
+            toast.classList.remove('show');
+        }, 3000);
+}
+
+
+/* ============================================
+   CLOSE MOBILE MENU ON LINK CLICK
+============================================ */
+
+document.querySelectorAll('#mobileMenu a')
+    .forEach(function (link) {
+
+        link.addEventListener('click', function () {
+
+            const menu =
+                document.getElementById('mobileMenu');
+
+            if (menu) {
+                menu.classList.remove('open');
+            }
+
+            const icon =
+                document.getElementById('mobileMenuIcon');
+
+            if (icon) {
+                icon.className =
+                    'ph ph-list text-xl';
+            }
+        });
+    });
+</script>
+
+</body>
+</html>

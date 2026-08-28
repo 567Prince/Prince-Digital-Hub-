@@ -1,0 +1,1617 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0a0a0a">
+    <meta name="description" content="Secure checkout — Prince Digital Hub">
+    <title>Checkout — Prince Digital Hub</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/@phosphor-icons/web@2.1.1/src/index.js"></script>
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace']
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background: #0a0a0a;
+            color: #f5f5f7;
+            font-family: Inter, sans-serif;
+            transition: background .3s ease, color .3s ease;
+        }
+
+        html:not(.dark) body {
+            background: #f5f5f7;
+            color: #1d1d1f;
+        }
+
+        .font-mono {
+            font-family: 'JetBrains Mono', monospace !important;
+        }
+
+        .glass {
+            background: rgba(17, 17, 17, .6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, .05);
+        }
+
+        html:not(.dark) .glass {
+            background: rgba(255, 255, 255, .72);
+            border-color: rgba(0, 0, 0, .05);
+        }
+
+        .btn-shine {
+            position: relative;
+            overflow: hidden;
+            background: #f5f5f7;
+            color: #1d1d1f;
+            transition: transform .2s ease;
+        }
+
+        .btn-shine::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -60%;
+            width: 40%;
+            height: 200%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255,255,255,.55),
+                transparent
+            );
+            transform: rotate(25deg);
+            transition: left .5s ease;
+        }
+
+        .btn-shine:hover::after {
+            left: 120%;
+        }
+
+        .btn-shine:hover {
+            transform: scale(1.02);
+        }
+
+        .secondary-btn {
+            background: rgba(255,255,255,.05);
+            border: 1px solid rgba(255,255,255,.08);
+            transition: all .2s ease;
+        }
+
+        html:not(.dark) .secondary-btn {
+            background: rgba(0,0,0,.035);
+            border-color: rgba(0,0,0,.08);
+        }
+
+        .secondary-btn:hover {
+            background: rgba(255,255,255,.09);
+        }
+
+        html:not(.dark) .secondary-btn:hover {
+            background: rgba(0,0,0,.07);
+        }
+
+        .input-field {
+            width: 100%;
+            border-radius: .875rem;
+            border: 1px solid rgba(255,255,255,.09);
+            background: rgba(255,255,255,.035);
+            padding: .8rem .9rem;
+            font-size: .875rem;
+            outline: none;
+            transition: border-color .2s ease, background .2s ease;
+        }
+
+        html:not(.dark) .input-field {
+            background: rgba(0,0,0,.025);
+            border-color: rgba(0,0,0,.09);
+        }
+
+        .input-field:focus {
+            border-color: rgba(255,255,255,.28);
+            background: rgba(255,255,255,.055);
+        }
+
+        html:not(.dark) .input-field:focus {
+            border-color: rgba(0,0,0,.25);
+            background: rgba(0,0,0,.035);
+        }
+
+        .input-field.invalid {
+            border-color: #555;
+        }
+
+        .input-error {
+            display: none;
+            margin-top: .35rem;
+            font-size: .7rem;
+            color: #888;
+        }
+
+        .input-error.show {
+            display: block;
+        }
+
+        .checkout-step {
+            display: flex;
+            align-items: center;
+            gap: .55rem;
+            color: #777;
+        }
+
+        .checkout-step.active {
+            color: inherit;
+        }
+
+        .step-number {
+            display: flex;
+            height: 1.65rem;
+            width: 1.65rem;
+            align-items: center;
+            justify-content: center;
+            border-radius: 999px;
+            border: 1px solid rgba(255,255,255,.1);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: .65rem;
+        }
+
+        .checkout-step.active .step-number {
+            background: #f5f5f7;
+            color: #1d1d1f;
+            border-color: #f5f5f7;
+        }
+
+        .fade-in-up {
+            animation: fadeInUp .55s ease both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .loader {
+            height: 1rem;
+            width: 1rem;
+            border-radius: 999px;
+            border: 2px solid rgba(0,0,0,.2);
+            border-top-color: #000;
+            animation: spin .7s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: .01ms !important;
+                transition-duration: .01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+    </style>
+
+    <script>
+        (() => {
+            try {
+                const theme = localStorage.getItem('pdh_theme');
+
+                if (theme === 'light') {
+                    document.documentElement.classList.remove('dark');
+                } else {
+                    document.documentElement.classList.add('dark');
+                }
+            } catch {
+                document.documentElement.classList.add('dark');
+            }
+        })();
+    </script>
+</head>
+
+<body class="min-h-screen antialiased">
+
+<header class="border-b border-black/5 dark:border-white/5">
+    <div class="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
+
+        <div class="flex h-16 items-center justify-between">
+
+            <a href="index.html" class="flex items-center gap-3">
+                <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-white text-black">
+                    <i class="ph ph-cube text-xl"></i>
+                </div>
+
+                <div>
+                    <div class="text-sm font-bold">
+                        Prince Digital Hub
+                    </div>
+
+                    <div class="font-mono text-[9px] uppercase tracking-[.18em] text-zinc-500">
+                        Secure Checkout
+                    </div>
+                </div>
+            </a>
+
+            <div class="flex items-center gap-2">
+
+                <div class="checkout-step active">
+                    <span class="step-number">1</span>
+                    <span class="hidden text-xs sm:inline">Details</span>
+                </div>
+
+                <i class="ph ph-caret-right text-xs text-zinc-700"></i>
+
+                <div class="checkout-step">
+                    <span class="step-number">2</span>
+                    <span class="hidden text-xs sm:inline">Payment</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</header>
+
+
+<main class="mx-auto max-w-[1400px] px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
+
+    <div class="mb-8">
+
+        <a href="products.html"
+           class="inline-flex items-center gap-2 text-xs text-zinc-500 transition hover:text-white dark:hover:text-white">
+            <i class="ph ph-arrow-left"></i>
+            Continue Shopping
+        </a>
+
+        <h1 class="mt-5 text-3xl font-extrabold tracking-[-.04em] sm:text-4xl">
+            Complete your purchase
+        </h1>
+
+        <p class="mt-2 max-w-xl text-sm leading-6 text-zinc-500">
+            Enter your details and continue to secure payment.
+        </p>
+
+    </div>
+
+
+    <div id="emptyState" class="hidden">
+
+        <div class="glass rounded-3xl p-10 text-center sm:p-16">
+
+            <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-white/5">
+                <i class="ph ph-shopping-cart-simple text-3xl text-zinc-500"></i>
+            </div>
+
+            <h2 class="mt-6 text-2xl font-bold">
+                Your cart is empty
+            </h2>
+
+            <p class="mx-auto mt-3 max-w-md text-sm leading-6 text-zinc-500">
+                Add a digital product to your cart before continuing to checkout.
+            </p>
+
+            <a href="products.html"
+               class="btn-shine mt-7 inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold">
+                <i class="ph ph-squares-four"></i>
+                Browse Products
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <div id="checkoutLayout"
+         class="grid gap-7 lg:grid-cols-[1fr_420px]">
+
+        <!-- Billing -->
+        <section class="glass rounded-3xl p-5 sm:p-7 lg:p-8 fade-in-up">
+
+            <div class="flex items-start gap-3">
+
+                <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/5">
+                    <i class="ph ph-user text-lg"></i>
+                </div>
+
+                <div>
+                    <p class="font-mono text-[9px] uppercase tracking-[.2em] text-zinc-500">
+                        Billing Information
+                    </p>
+
+                    <h2 class="mt-1 text-lg font-bold">
+                        Customer details
+                    </h2>
+                </div>
+
+            </div>
+
+
+            <form id="checkoutForm" class="mt-7 space-y-5" novalidate>
+
+                <div>
+
+                    <label for="customerName"
+                           class="mb-2 block text-xs font-medium">
+                        Full Name
+                    </label>
+
+                    <input
+                        id="customerName"
+                        name="customerName"
+                        type="text"
+                        autocomplete="name"
+                        class="input-field"
+                        placeholder="Enter your full name"
+                        maxlength="100"
+                        required
+                    >
+
+                    <p id="customerNameError" class="input-error">
+                        Please enter your full name.
+                    </p>
+
+                </div>
+
+
+                <div class="grid gap-5 sm:grid-cols-2">
+
+                    <div>
+
+                        <label for="customerEmail"
+                               class="mb-2 block text-xs font-medium">
+                            Email Address
+                        </label>
+
+                        <input
+                            id="customerEmail"
+                            name="customerEmail"
+                            type="email"
+                            autocomplete="email"
+                            class="input-field"
+                            placeholder="you@example.com"
+                            maxlength="150"
+                            required
+                        >
+
+                        <p id="customerEmailError" class="input-error">
+                            Please enter a valid email address.
+                        </p>
+
+                    </div>
+
+
+                    <div>
+
+                        <label for="customerPhone"
+                               class="mb-2 block text-xs font-medium">
+                            Phone Number
+                        </label>
+
+                        <input
+                            id="customerPhone"
+                            name="customerPhone"
+                            type="tel"
+                            autocomplete="tel"
+                            inputmode="numeric"
+                            class="input-field"
+                            placeholder="10-digit mobile number"
+                            maxlength="10"
+                            required
+                        >
+
+                        <p id="customerPhoneError" class="input-error">
+                            Please enter a valid 10-digit phone number.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div>
+
+                    <label for="customerAddress"
+                           class="mb-2 block text-xs font-medium">
+                        Address
+                    </label>
+
+                    <textarea
+                        id="customerAddress"
+                        name="customerAddress"
+                        rows="4"
+                        autocomplete="street-address"
+                        class="input-field resize-none"
+                        placeholder="Enter your billing address"
+                        maxlength="500"
+                        required
+                    ></textarea>
+
+                    <p id="customerAddressError" class="input-error">
+                        Please enter your address.
+                    </p>
+
+                </div>
+
+
+                <div class="rounded-2xl border border-black/5 bg-black/[.02] p-4 dark:border-white/5 dark:bg-white/[.025]">
+
+                    <div class="flex gap-3">
+
+                        <i class="ph ph-info mt-0.5 text-lg text-zinc-500"></i>
+
+                        <p class="text-xs leading-5 text-zinc-500">
+                            Your information is used to process your order and send
+                            your digital delivery details. Payment is processed through
+                            Razorpay Checkout.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <button
+                    id="payButton"
+                    type="submit"
+                    class="btn-shine flex w-full items-center justify-center gap-2 rounded-xl px-5 py-4 text-sm font-semibold"
+                >
+                    <i class="ph ph-lock-key"></i>
+                    Continue to Secure Payment
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- Summary -->
+        <aside class="lg:sticky lg:top-6 lg:self-start">
+
+            <section class="glass rounded-3xl p-5 sm:p-7">
+
+                <div class="flex items-center justify-between">
+
+                    <div>
+                        <p class="font-mono text-[9px] uppercase tracking-[.2em] text-zinc-500">
+                            Order Summary
+                        </p>
+
+                        <h2 class="mt-1 text-lg font-bold">
+                            Your order
+                        </h2>
+                    </div>
+
+                    <a href="cart.html"
+                       class="text-xs text-zinc-500 underline underline-offset-4 hover:text-white">
+                        Edit
+                    </a>
+
+                </div>
+
+
+                <div id="summaryItems" class="mt-6 space-y-4">
+                    <!-- Generated -->
+                </div>
+
+
+                <div class="my-6 h-px bg-black/5 dark:bg-white/5"></div>
+
+
+                <div class="space-y-3 text-sm">
+
+                    <div class="flex items-center justify-between">
+                        <span class="text-zinc-500">
+                            Subtotal
+                        </span>
+
+                        <span id="subtotal"
+                              class="font-mono text-xs">
+                            ₹0
+                        </span>
+                    </div>
+
+
+                    <div class="flex items-center justify-between">
+                        <span class="text-zinc-500">
+                            Tax <span class="font-mono text-[9px]">(18%)</span>
+                        </span>
+
+                        <span id="tax"
+                              class="font-mono text-xs">
+                            ₹0
+                        </span>
+                    </div>
+
+
+                    <div class="flex items-center justify-between">
+                        <span class="text-zinc-500">
+                            Processing Fee <span class="font-mono text-[9px]">(2%)</span>
+                        </span>
+
+                        <span id="fee"
+                              class="font-mono text-xs">
+                            ₹0
+                        </span>
+                    </div>
+
+                </div>
+
+
+                <div class="my-5 h-px bg-black/5 dark:bg-white/5"></div>
+
+
+                <div class="flex items-end justify-between gap-4">
+
+                    <div>
+                        <p class="text-sm font-semibold">
+                            Total
+                        </p>
+
+                        <p class="mt-1 font-mono text-[9px] text-zinc-500">
+                            Inclusive checkout amount
+                        </p>
+                    </div>
+
+                    <span id="total"
+                          class="font-mono text-2xl font-medium">
+                        ₹0
+                    </span>
+
+                </div>
+
+
+                <div class="mt-6 grid grid-cols-3 gap-2">
+
+                    <div class="rounded-xl border border-black/5 bg-black/[.02] p-3 text-center dark:border-white/5 dark:bg-white/[.025]">
+                        <i class="ph ph-lock-key text-lg text-zinc-500"></i>
+                        <p class="mt-1 font-mono text-[8px] uppercase tracking-wider text-zinc-500">
+                            Secure
+                        </p>
+                    </div>
+
+                    <div class="rounded-xl border border-black/5 bg-black/[.02] p-3 text-center dark:border-white/5 dark:bg-white/[.025]">
+                        <i class="ph ph-lightning text-lg text-zinc-500"></i>
+                        <p class="mt-1 font-mono text-[8px] uppercase tracking-wider text-zinc-500">
+                            Fast
+                        </p>
+                    </div>
+
+                    <div class="rounded-xl border border-black/5 bg-black/[.02] p-3 text-center dark:border-white/5 dark:bg-white/[.025]">
+                        <i class="ph ph-download-simple text-lg text-zinc-500"></i>
+                        <p class="mt-1 font-mono text-[8px] uppercase tracking-wider text-zinc-500">
+                            Digital
+                        </p>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </aside>
+
+    </div>
+
+</main>
+
+
+<!-- Toast -->
+<div id="toastContainer"
+     class="pointer-events-none fixed bottom-5 left-1/2 z-[200] flex w-[calc(100%-2rem)] max-w-sm -translate-x-1/2 flex-col gap-2 sm:left-auto sm:right-5 sm:translate-x-0">
+</div>
+
+
+<script>
+    /* ==========================================
+       PRINCE DIGITAL HUB — CHECKOUT
+    ========================================== */
+
+    const STORAGE = {
+        products: 'pdh_products',
+        cart: 'pdh_cart',
+        orders: 'pdh_orders',
+        lastOrder: 'pdh_last_order'
+    };
+
+    /*
+     * Replace this with your Razorpay Key ID.
+     *
+     * IMPORTANT:
+     * Never place your Razorpay Key Secret in this file.
+     */
+    const RAZORPAY_KEY_ID = 'YOUR_RAZORPAY_KEY_ID';
+
+
+    /* ==========================================
+       STORAGE HELPERS
+    ========================================== */
+
+    function getStorage(key, fallback) {
+        try {
+            const value = localStorage.getItem(key);
+            return value ? JSON.parse(value) : fallback;
+        } catch {
+            return fallback;
+        }
+    }
+
+    function setStorage(key, value) {
+        localStorage.setItem(key, JSON.stringify(value));
+    }
+
+
+    let products = getStorage(STORAGE.products, []);
+    let cart = getStorage(STORAGE.cart, []);
+
+    let checkoutTotal = 0;
+    let currentItems = [];
+
+
+    /* ==========================================
+       HELPERS
+    ========================================== */
+
+    function escapeHTML(value) {
+        return String(value ?? '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#039;');
+    }
+
+    function formatPrice(value) {
+        return new Intl.NumberFormat('en-IN', {
+            style: 'currency',
+            currency: 'INR',
+            maximumFractionDigits: 0
+        }).format(Number(value) || 0);
+    }
+
+    function generateOrderId() {
+        const part1 = Date.now()
+            .toString(36)
+            .toUpperCase()
+            .slice(-5);
+
+        const part2 = Math.random()
+            .toString(36)
+            .substring(2, 6)
+            .toUpperCase();
+
+        return `ORD-${part1}-${part2}`;
+    }
+
+    function getUrlProductId() {
+        const params =
+            new URLSearchParams(window.location.search);
+
+        return params.get('productId');
+    }
+
+
+    /* ==========================================
+       CHECKOUT ITEMS
+    ========================================== */
+
+    function prepareCheckoutItems() {
+
+        const urlProductId = getUrlProductId();
+
+        /*
+         * If productId is provided from product-detail.html,
+         * checkout only that product.
+         */
+        if (urlProductId) {
+
+            const product = products.find(
+                item => String(item.id) === String(urlProductId)
+            );
+
+            if (product) {
+
+                const cartItem = cart.find(
+                    item => String(item.id) === String(product.id)
+                );
+
+                return [{
+                    id: Number(product.id),
+                    quantity: cartItem
+                        ? Number(cartItem.quantity || 1)
+                        : 1,
+                    name: product.name,
+                    price: Number(product.price) || 0
+                }];
+            }
+        }
+
+
+        /*
+         * Otherwise checkout the entire cart.
+         */
+        return cart
+            .map(item => {
+
+                const product = products.find(
+                    productItem =>
+                        String(productItem.id) === String(item.id)
+                );
+
+                if (!product) return null;
+
+                return {
+                    id: Number(product.id),
+                    quantity: Number(item.quantity || 1),
+                    name: product.name,
+                    price: Number(product.price) || 0
+                };
+
+            })
+            .filter(Boolean);
+    }
+
+
+    /* ==========================================
+       CALCULATE TOTALS
+    ========================================== */
+
+    function calculateTotals(items) {
+
+        const subtotal = items.reduce(
+            (sum, item) =>
+                sum +
+                (Number(item.price) * Number(item.quantity || 1)),
+            0
+        );
+
+        const tax = subtotal * 0.18;
+        const fee = subtotal * 0.02;
+
+        const total = subtotal + tax + fee;
+
+        return {
+            subtotal,
+            tax,
+            fee,
+            total
+        };
+    }
+
+
+    /* ==========================================
+       RENDER SUMMARY
+    ========================================== */
+
+    function renderSummary() {
+
+        currentItems = prepareCheckoutItems();
+
+        const emptyState =
+            document.getElementById('emptyState');
+
+        const checkoutLayout =
+            document.getElementById('checkoutLayout');
+
+        if (!currentItems.length) {
+
+            emptyState.classList.remove('hidden');
+            checkoutLayout.classList.add('hidden');
+
+            return;
+        }
+
+        emptyState.classList.add('hidden');
+        checkoutLayout.classList.remove('hidden');
+
+
+        const summaryItems =
+            document.getElementById('summaryItems');
+
+        summaryItems.innerHTML = currentItems.map(item => {
+
+            const quantity = Number(item.quantity || 1);
+            const lineTotal =
+                Number(item.price) * quantity;
+
+            return `
+                <div class="flex items-start gap-3">
+
+                    <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/5">
+                        <i class="ph ph-package text-lg text-zinc-500"></i>
+                    </div>
+
+                    <div class="min-w-0 flex-1">
+
+                        <h3 class="truncate text-sm font-semibold">
+                            ${escapeHTML(item.name)}
+                        </h3>
+
+                        <p class="mt-1 font-mono text-[9px] text-zinc-500">
+                            Qty ${quantity}
+                        </p>
+
+                    </div>
+
+                    <span class="shrink-0 font-mono text-xs">
+                        ${formatPrice(lineTotal)}
+                    </span>
+
+                </div>
+            `;
+
+        }).join('');
+
+
+        const totals = calculateTotals(currentItems);
+
+        checkoutTotal = totals.total;
+
+        document.getElementById('subtotal').textContent =
+            formatPrice(totals.subtotal);
+
+        document.getElementById('tax').textContent =
+            formatPrice(totals.tax);
+
+        document.getElementById('fee').textContent =
+            formatPrice(totals.fee);
+
+        document.getElementById('total').textContent =
+            formatPrice(totals.total);
+    }
+
+
+    /* ==========================================
+       FORM VALIDATION
+    ========================================== */
+
+    function showFieldError(inputId, errorId, message) {
+
+        const input =
+            document.getElementById(inputId);
+
+        const error =
+            document.getElementById(errorId);
+
+        input.classList.add('invalid');
+
+        if (message) {
+            error.textContent = message;
+        }
+
+        error.classList.add('show');
+    }
+
+
+    function clearFieldError(inputId, errorId) {
+
+        const input =
+            document.getElementById(inputId);
+
+        const error =
+            document.getElementById(errorId);
+
+        input.classList.remove('invalid');
+        error.classList.remove('show');
+    }
+
+
+    function validateForm() {
+
+        let valid = true;
+
+
+        /* Name */
+        const name =
+            document.getElementById('customerName').value.trim();
+
+        if (name.length < 2) {
+
+            showFieldError(
+                'customerName',
+                'customerNameError',
+                'Please enter your full name.'
+            );
+
+            valid = false;
+
+        } else {
+
+            clearFieldError(
+                'customerName',
+                'customerNameError'
+            );
+        }
+
+
+        /* Email */
+        const email =
+            document.getElementById('customerEmail').value.trim();
+
+        const emailRegex =
+            /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (!emailRegex.test(email)) {
+
+            showFieldError(
+                'customerEmail',
+                'customerEmailError',
+                'Please enter a valid email address.'
+            );
+
+            valid = false;
+
+        } else {
+
+            clearFieldError(
+                'customerEmail',
+                'customerEmailError'
+            );
+        }
+
+
+        /* Phone */
+        const phone =
+            document.getElementById('customerPhone').value
+                .replace(/\D/g, '');
+
+        if (!/^[6-9]\d{9}$/.test(phone)) {
+
+            showFieldError(
+                'customerPhone',
+                'customerPhoneError',
+                'Please enter a valid 10-digit Indian mobile number.'
+            );
+
+            valid = false;
+
+        } else {
+
+            document.getElementById('customerPhone').value =
+                phone;
+
+            clearFieldError(
+                'customerPhone',
+                'customerPhoneError'
+            );
+        }
+
+
+        /* Address */
+        const address =
+            document.getElementById('customerAddress')
+                .value.trim();
+
+        if (address.length < 5) {
+
+            showFieldError(
+                'customerAddress',
+                'customerAddressError',
+                'Please enter your address.'
+            );
+
+            valid = false;
+
+        } else {
+
+            clearFieldError(
+                'customerAddress',
+                'customerAddressError'
+            );
+        }
+
+
+        return valid;
+    }
+
+
+    /* ==========================================
+       FORM DATA
+    ========================================== */
+
+    function getCustomerData() {
+
+        return {
+            name:
+                document.getElementById('customerName')
+                    .value.trim(),
+
+            email:
+                document.getElementById('customerEmail')
+                    .value.trim(),
+
+            phone:
+                document.getElementById('customerPhone')
+                    .value.replace(/\D/g, ''),
+
+            address:
+                document.getElementById('customerAddress')
+                    .value.trim()
+        };
+    }
+
+
+    /* ==========================================
+       RAZORPAY
+    ========================================== */
+
+    function openRazorpay(customer) {
+
+        if (!currentItems.length) {
+            showToast(
+                'Your cart is empty.',
+                'error'
+            );
+            return;
+        }
+
+
+        if (
+            !RAZORPAY_KEY_ID ||
+            RAZORPAY_KEY_ID === 'YOUR_RAZORPAY_KEY_ID'
+        ) {
+
+            showToast(
+                'Razorpay Key ID is not configured yet.',
+                'error'
+            );
+
+            return;
+        }
+
+
+        if (typeof Razorpay === 'undefined') {
+
+            showToast(
+                'Razorpay could not be loaded. Check your internet connection.',
+                'error'
+            );
+
+            return;
+        }
+
+
+        const orderId = generateOrderId();
+
+
+        const options = {
+
+            key: RAZORPAY_KEY_ID,
+
+            amount: Math.round(checkoutTotal * 100),
+
+            currency: 'INR',
+
+            name: 'Prince Digital Hub',
+
+            description:
+                currentItems.length === 1
+                    ? currentItems[0].name
+                    : `${currentItems.length} digital products`,
+
+            image: '',
+
+            prefill: {
+                name: customer.name,
+                email: customer.email,
+                contact: customer.phone
+            },
+
+            notes: {
+                local_order_id: orderId
+            },
+
+            theme: {
+                color: '#1d1d1f'
+            },
+
+            modal: {
+                escape: true,
+                backdropclose: false,
+                ondismiss: function() {
+                    setPayButtonLoading(false);
+
+                    showToast(
+                        'Payment window closed.',
+                        'error'
+                    );
+                }
+            },
+
+
+            handler: function(response) {
+
+                handlePaymentSuccess(
+                    response,
+                    customer,
+                    orderId
+                );
+            }
+
+        };
+
+
+        try {
+
+            const razorpay =
+                new Razorpay(options);
+
+            razorpay.on(
+                'payment.failed',
+                function(response) {
+
+                    setPayButtonLoading(false);
+
+                    const description =
+                        response?.error?.description ||
+                        'Payment failed. Please try again.';
+
+                    showToast(
+                        description,
+                        'error'
+                    );
+                }
+            );
+
+            razorpay.open();
+
+        } catch (error) {
+
+            console.error(error);
+
+            setPayButtonLoading(false);
+
+            showToast(
+                'Unable to open Razorpay Checkout.',
+                'error'
+            );
+        }
+    }
+
+
+    /* ==========================================
+       PAYMENT SUCCESS
+    ========================================== */
+
+    function handlePaymentSuccess(
+        response,
+        customer,
+        localOrderId
+    ) {
+
+        const paymentId =
+            response?.razorpay_payment_id ||
+            'PAYMENT_PENDING';
+
+
+        /*
+         * For this frontend-only architecture,
+         * each purchased cart item is recorded as an order.
+         */
+        const existingOrders =
+            getStorage(STORAGE.orders, []);
+
+
+        const date =
+            new Date().toISOString();
+
+
+        const totals =
+            calculateTotals(currentItems);
+
+
+        const createdOrders =
+            currentItems.map((item, index) => {
+
+                const lineSubtotal =
+                    Number(item.price) *
+                    Number(item.quantity || 1);
+
+                /*
+                 * Tax and fee are allocated proportionally
+                 * when multiple products are purchased.
+                 */
+                const ratio =
+                    totals.subtotal > 0
+                        ? lineSubtotal / totals.subtotal
+                        : 0;
+
+                const lineTax =
+                    totals.tax * ratio;
+
+                const lineFee =
+                    totals.fee * ratio;
+
+                const lineTotal =
+                    lineSubtotal +
+                    lineTax +
+                    lineFee;
+
+
+                return {
+
+                    id:
+                        index === 0
+                            ? localOrderId
+                            : generateOrderId(),
+
+                    productId:
+                        Number(item.id),
+
+                    productName:
+                        item.name,
+
+                    price:
+                        Number(item.price),
+
+                    quantity:
+                        Number(item.quantity || 1),
+
+                    subtotal:
+                        Number(lineSubtotal.toFixed(2)),
+
+                    tax:
+                        Number(lineTax.toFixed(2)),
+
+                    fee:
+                        Number(lineFee.toFixed(2)),
+
+                    total:
+                        Number(lineTotal.toFixed(2)),
+
+                    customerName:
+                        customer.name,
+
+                    customerEmail:
+                        customer.email,
+
+                    customerPhone:
+                        customer.phone,
+
+                    address:
+                        customer.address,
+
+                    paymentId:
+                        paymentId,
+
+                    status:
+                        'completed',
+
+                    date:
+                        date,
+
+                    items:
+                        currentItems.map(cartItem => ({
+                            id: Number(cartItem.id),
+                            name: cartItem.name,
+                            price: Number(cartItem.price),
+                            quantity:
+                                Number(cartItem.quantity || 1)
+                        }))
+                };
+            });
+
+
+        const updatedOrders = [
+            ...existingOrders,
+            ...createdOrders
+        ];
+
+
+        setStorage(
+            STORAGE.orders,
+            updatedOrders
+        );
+
+
+        /*
+         * Save the complete transaction locally
+         * so success.html can display it.
+         */
+        const successData = {
+
+            orderId:
+                createdOrders[0]?.id ||
+                localOrderId,
+
+            paymentId:
+
+                paymentId,
+
+            productId:
+                createdOrders[0]?.productId,
+
+            productName:
+                currentItems.length === 1
+                    ? currentItems[0].name
+                    : `${currentItems.length} Digital Products`,
+
+            items:
+                currentItems,
+
+            customerName:
+                customer.name,
+
+            customerEmail:
+                customer.email,
+
+            customerPhone:
+                customer.phone,
+
+            address:
+                customer.address,
+
+            subtotal:
+                totals.subtotal,
+
+            tax:
+                totals.tax,
+
+            fee:
+                totals.fee,
+
+            total:
+                totals.total,
+
+            status:
+                'completed',
+
+            date:
+                date
+        };
+
+
+        setStorage(
+            STORAGE.lastOrder,
+            successData
+        );
+
+
+        /*
+         * Remove purchased items from cart.
+         */
+        const purchasedIds =
+            currentItems.map(
+                item => Number(item.id)
+            );
+
+
+        cart = cart.filter(
+            item =>
+                !purchasedIds.includes(
+                    Number(item.id)
+                )
+        );
+
+
+        setStorage(
+            STORAGE.cart,
+            cart
+        );
+
+
+        /*
+         * Redirect to success page.
+         */
+        window.location.href =
+            `success.html?orderId=${encodeURIComponent(
+                successData.orderId
+            )}`;
+    }
+
+
+    /* ==========================================
+       BUTTON LOADING
+    ========================================== */
+
+    function setPayButtonLoading(loading) {
+
+        const button =
+            document.getElementById('payButton');
+
+        if (loading) {
+
+            button.disabled = true;
+
+            button.innerHTML = `
+                <span class="loader"></span>
+                Opening secure payment...
+            `;
+
+        } else {
+
+            button.disabled = false;
+
+            button.innerHTML = `
+                <i class="ph ph-lock-key"></i>
+                Continue to Secure Payment
+            `;
+        }
+    }
+
+
+    /* ==========================================
+       FORM SUBMIT
+    ========================================== */
+
+    document
+        .getElementById('checkoutForm')
+        .addEventListener('submit', function(event) {
+
+            event.preventDefault();
+
+            if (!validateForm()) {
+
+                showToast(
+                    'Please correct the highlighted fields.',
+                    'error'
+                );
+
+                const firstInvalid =
+                    document.querySelector(
+                        '.input-field.invalid'
+                    );
+
+                firstInvalid?.focus();
+
+                return;
+            }
+
+
+            if (!currentItems.length) {
+
+                showToast(
+                    'Your cart is empty.',
+                    'error'
+                );
+
+                return;
+            }
+
+
+            if (checkoutTotal <= 0) {
+
+                showToast(
+                    'Invalid order amount.',
+                    'error'
+                );
+
+                return;
+            }
+
+
+            const customer =
+                getCustomerData();
+
+
+            setPayButtonLoading(true);
+
+
+            /*
+             * Small delay gives the UI time to show
+             * the loading state before Razorpay opens.
+             */
+            setTimeout(() => {
+
+                openRazorpay(customer);
+
+            }, 250);
+        });
+
+
+    /* ==========================================
+       PHONE INPUT
+    ========================================== */
+
+    document
+        .getElementById('customerPhone')
+        .addEventListener('input', event => {
+
+            event.target.value =
+                event.target.value
+                    .replace(/\D/g, '')
+                    .slice(0, 10);
+        });
+
+
+    /* ==========================================
+       LIVE VALIDATION CLEANUP
+    ========================================== */
+
+    [
+        ['customerName', 'customerNameError'],
+        ['customerEmail', 'customerEmailError'],
+        ['customerPhone', 'customerPhoneError'],
+        ['customerAddress', 'customerAddressError']
+    ].forEach(([inputId, errorId]) => {
+
+        document
+            .getElementById(inputId)
+            .addEventListener('input', () => {
+
+                clearFieldError(
+                    inputId,
+                    errorId
+                );
+            });
+    });
+
+
+    /* ==========================================
+       THEME SYNC
+    ========================================== */
+
+    window.addEventListener('storage', event => {
+
+        if (event.key === STORAGE.products) {
+
+            products =
+                getStorage(
+                    STORAGE.products,
+                    []
+                );
+
+            renderSummary();
+        }
+
+
+        if (event.key === STORAGE.cart) {
+
+            cart =
+                getStorage(
+                    STORAGE.cart,
+                    []
+                );
+
+            renderSummary();
+        }
+
+    });
+
+
+    /* ==========================================
+       INIT
+    ========================================== */
+
+    renderSummary();
+</script>
+
+</body>
+</html>

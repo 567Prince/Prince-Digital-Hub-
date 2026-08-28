@@ -1,0 +1,2239 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0a0a0a">
+    <meta name="description" content="Contact Prince Digital Hub for support, product questions, orders, and general inquiries.">
+    <title>Contact — Prince Digital Hub</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web@2.1.1/src/index.js"></script>
+
+    <!-- EmailJS -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace']
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: Inter, sans-serif;
+            background: #0a0a0a;
+            color: #f5f5f7;
+            transition: background .3s ease, color .3s ease;
+        }
+
+        html:not(.dark) body {
+            background: #f5f5f7;
+            color: #1d1d1f;
+        }
+
+        .font-mono {
+            font-family: 'JetBrains Mono', monospace !important;
+        }
+
+        .glass {
+            background: rgba(17, 17, 17, .6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, .05);
+        }
+
+        html:not(.dark) .glass {
+            background: rgba(255, 255, 255, .72);
+            border: 1px solid rgba(0, 0, 0, .05);
+        }
+
+        .btn-shine {
+            position: relative;
+            overflow: hidden;
+            background: #f5f5f7;
+            color: #1d1d1f;
+            transition: transform .2s ease;
+        }
+
+        .btn-shine::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -60%;
+            width: 40%;
+            height: 200%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255,255,255,.55),
+                transparent
+            );
+            transform: rotate(25deg);
+            transition: left .5s ease;
+        }
+
+        .btn-shine:hover::after {
+            left: 120%;
+        }
+
+        .btn-shine:hover {
+            transform: scale(1.02);
+        }
+
+        .secondary-btn {
+            transition: all .2s ease;
+        }
+
+        .secondary-btn:hover {
+            transform: translateY(-1px);
+            background: rgba(255,255,255,.06);
+        }
+
+        html:not(.dark) .secondary-btn:hover {
+            background: rgba(0,0,0,.05);
+        }
+
+        .input-field {
+            width: 100%;
+            border: 1px solid rgba(255,255,255,.07);
+            background: rgba(255,255,255,.035);
+            color: #f5f5f7;
+            outline: none;
+            transition:
+                border-color .2s ease,
+                background .2s ease,
+                box-shadow .2s ease;
+        }
+
+        html:not(.dark) .input-field {
+            border-color: rgba(0,0,0,.08);
+            background: rgba(0,0,0,.025);
+            color: #1d1d1f;
+        }
+
+        .input-field::placeholder {
+            color: #71717a;
+        }
+
+        .input-field:focus {
+            border-color: rgba(255,255,255,.25);
+            background: rgba(255,255,255,.05);
+            box-shadow: 0 0 0 3px rgba(255,255,255,.035);
+        }
+
+        html:not(.dark) .input-field:focus {
+            border-color: rgba(0,0,0,.2);
+            background: rgba(0,0,0,.035);
+            box-shadow: 0 0 0 3px rgba(0,0,0,.035);
+        }
+
+        textarea.input-field {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .contact-card {
+            transition:
+                transform .25s ease,
+                box-shadow .25s ease;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 32px rgba(0,0,0,.3);
+        }
+
+        html:not(.dark) .contact-card:hover {
+            box-shadow: 0 8px 32px rgba(0,0,0,.08);
+        }
+
+        .hero-grid {
+            background-image:
+                linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+            background-size: 42px 42px;
+        }
+
+        html:not(.dark) .hero-grid {
+            background-image:
+                linear-gradient(rgba(0,0,0,.035) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0,0,0,.035) 1px, transparent 1px);
+        }
+
+        .mobile-menu {
+            max-height: 0;
+            overflow: hidden;
+            opacity: 0;
+            transition:
+                max-height .3s ease,
+                opacity .25s ease;
+        }
+
+        .mobile-menu.open {
+            max-height: 500px;
+            opacity: 1;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes popIn {
+            from {
+                opacity: 0;
+                transform: scale(.92);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp .6s ease both;
+        }
+
+        .delay-1 {
+            animation-delay: .08s;
+        }
+
+        .delay-2 {
+            animation-delay: .16s;
+        }
+
+        .delay-3 {
+            animation-delay: .24s;
+        }
+
+        .delay-4 {
+            animation-delay: .32s;
+        }
+
+        .pop-in {
+            animation: popIn .3s ease both;
+        }
+
+        .toast {
+            transform: translateY(20px);
+            opacity: 0;
+            pointer-events: none;
+            transition:
+                opacity .25s ease,
+                transform .25s ease;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .spinner {
+            width: 18px;
+            height: 18px;
+            border: 2px solid rgba(0,0,0,.25);
+            border-top-color: #000;
+            border-radius: 50%;
+            animation: spin .7s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .map-grid {
+            background-image:
+                linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+            background-size: 28px 28px;
+        }
+
+        html:not(.dark) .map-grid {
+            background-image:
+                linear-gradient(rgba(0,0,0,.045) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0,0,0,.045) 1px, transparent 1px);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: .01ms !important;
+                transition-duration: .01ms !important;
+            }
+        }
+    </style>
+
+    <!-- Theme Initialization -->
+    <script>
+        (() => {
+            try {
+                const theme = localStorage.getItem('pdh_theme');
+
+                if (theme === 'light') {
+                    document.documentElement.classList.remove('dark');
+                } else {
+                    document.documentElement.classList.add('dark');
+                }
+            } catch {
+                document.documentElement.classList.add('dark');
+            }
+        })();
+    </script>
+</head>
+
+<body class="min-h-screen antialiased">
+
+<!-- =========================================================
+     NAVBAR
+========================================================= -->
+<header class="sticky top-0 z-50 border-b border-black/5 bg-[#f5f5f7]/80 backdrop-blur-xl dark:border-white/5 dark:bg-[#0a0a0a]/80">
+
+    <div class="mx-auto flex h-16 max-w-[1440px] items-center justify-between px-4 sm:px-6 lg:px-8">
+
+        <!-- Logo -->
+        <a href="index.html" class="flex items-center gap-3">
+
+            <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-[#1d1d1f] text-white dark:bg-white dark:text-black">
+                <i class="ph ph-cube text-xl"></i>
+            </div>
+
+            <div>
+                <div class="text-sm font-bold tracking-tight">
+                    Prince Digital Hub
+                </div>
+
+                <div class="font-mono text-[8px] uppercase tracking-[.2em] text-zinc-500">
+                    Digital Store
+                </div>
+            </div>
+
+        </a>
+
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden items-center gap-1 md:flex">
+
+            <a href="index.html"
+               class="rounded-lg px-3 py-2 text-xs text-zinc-500 transition hover:bg-black/5 hover:text-current dark:hover:bg-white/5">
+                Home
+            </a>
+
+            <a href="products.html"
+               class="rounded-lg px-3 py-2 text-xs text-zinc-500 transition hover:bg-black/5 hover:text-current dark:hover:bg-white/5">
+                Products
+            </a>
+
+            <a href="about.html"
+               class="rounded-lg px-3 py-2 text-xs text-zinc-500 transition hover:bg-black/5 hover:text-current dark:hover:bg-white/5">
+                About
+            </a>
+
+            <a href="contact.html"
+               class="rounded-lg bg-black/5 px-3 py-2 text-xs font-semibold dark:bg-white/5">
+                Contact
+            </a>
+
+            <a href="faq.html"
+               class="rounded-lg px-3 py-2 text-xs text-zinc-500 transition hover:bg-black/5 hover:text-current dark:hover:bg-white/5">
+                FAQ
+            </a>
+
+        </nav>
+
+
+        <!-- Actions -->
+        <div class="flex items-center gap-2">
+
+            <a href="cart.html"
+               aria-label="Shopping Cart"
+               class="relative flex h-10 w-10 items-center justify-center rounded-xl text-zinc-500 transition hover:bg-black/5 hover:text-current dark:hover:bg-white/5">
+
+                <i class="ph ph-shopping-cart text-lg"></i>
+
+                <span id="cartBadge"
+                      class="absolute -right-0.5 -top-0.5 hidden min-w-4 rounded-full bg-white px-1 text-center font-mono text-[8px] leading-4 text-black">
+                    0
+                </span>
+
+            </a>
+
+
+            <button id="themeToggle"
+                    type="button"
+                    aria-label="Toggle theme"
+                    class="flex h-10 w-10 items-center justify-center rounded-xl text-zinc-500 transition hover:bg-black/5 hover:text-current dark:hover:bg-white/5">
+
+                <i id="themeIcon" class="ph ph-sun text-lg"></i>
+
+            </button>
+
+
+            <button id="menuToggle"
+                    type="button"
+                    aria-label="Open menu"
+                    class="flex h-10 w-10 items-center justify-center rounded-xl text-zinc-500 transition hover:bg-black/5 md:hidden dark:hover:bg-white/5">
+
+                <i id="menuIcon" class="ph ph-list text-xl"></i>
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- Mobile Navigation -->
+    <div id="mobileMenu"
+         class="mobile-menu border-t border-black/5 md:hidden dark:border-white/5">
+
+        <nav class="mx-auto max-w-[1440px] space-y-1 px-4 py-3">
+
+            <a href="index.html"
+               class="block rounded-xl px-4 py-3 text-sm text-zinc-500 hover:bg-black/5 dark:hover:bg-white/5">
+                Home
+            </a>
+
+            <a href="products.html"
+               class="block rounded-xl px-4 py-3 text-sm text-zinc-500 hover:bg-black/5 dark:hover:bg-white/5">
+                Products
+            </a>
+
+            <a href="about.html"
+               class="block rounded-xl px-4 py-3 text-sm text-zinc-500 hover:bg-black/5 dark:hover:bg-white/5">
+                About
+            </a>
+
+            <a href="contact.html"
+               class="block rounded-xl bg-black/5 px-4 py-3 text-sm font-semibold dark:bg-white/5">
+                Contact
+            </a>
+
+            <a href="faq.html"
+               class="block rounded-xl px-4 py-3 text-sm text-zinc-500 hover:bg-black/5 dark:hover:bg-white/5">
+                FAQ
+            </a>
+
+        </nav>
+
+    </div>
+
+</header>
+
+
+<main>
+
+    <!-- =====================================================
+         HERO
+    ====================================================== -->
+    <section class="hero-grid border-b border-black/5 dark:border-white/5">
+
+        <div class="mx-auto max-w-[1200px] px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+
+            <div class="max-w-3xl">
+
+                <div class="fade-in-up inline-flex items-center gap-2 rounded-full border border-black/5 bg-white/60 px-3 py-1.5 dark:border-white/5 dark:bg-white/[.04]">
+
+                    <i class="ph ph-chat-circle-dots text-sm"></i>
+
+                    <span class="font-mono text-[9px] uppercase tracking-[.2em] text-zinc-500">
+                        We're here to help
+                    </span>
+
+                </div>
+
+
+                <h1 class="fade-in-up delay-1 mt-6 text-4xl font-extrabold tracking-[-.055em] sm:text-6xl">
+                    Let's talk.
+                </h1>
+
+
+                <p class="fade-in-up delay-2 mt-5 max-w-2xl text-sm leading-7 text-zinc-500 sm:text-base">
+                    Have a question about a product, payment, order, or
+                    download? Send us a message and our support team will
+                    get back to you.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         CONTACT CONTENT
+    ====================================================== -->
+    <section class="mx-auto max-w-[1200px] px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-24">
+
+        <div class="grid gap-6 lg:grid-cols-[1.15fr_.85fr]">
+
+            <!-- CONTACT FORM -->
+            <div class="glass rounded-[2rem] p-5 sm:p-8">
+
+                <div>
+
+                    <p class="font-mono text-[9px] uppercase tracking-[.22em] text-zinc-500">
+                        Send a Message
+                    </p>
+
+                    <h2 class="mt-3 text-2xl font-bold tracking-[-.035em] sm:text-3xl">
+                        How can we help?
+                    </h2>
+
+                    <p class="mt-3 text-xs leading-6 text-zinc-500">
+                        Fill in the form below. Your message will be sent
+                        securely through EmailJS.
+                    </p>
+
+                </div>
+
+
+                <form id="contactForm"
+                      class="mt-8 space-y-5"
+                      novalidate>
+
+                    <!-- Name -->
+                    <div>
+
+                        <label for="name"
+                               class="mb-2 block text-xs font-semibold">
+                            Name
+                        </label>
+
+                        <input
+                            id="name"
+                            name="name"
+                            type="text"
+                            autocomplete="name"
+                            maxlength="100"
+                            required
+                            class="input-field rounded-xl px-4 py-3.5 text-sm"
+                            placeholder="Your full name">
+
+                        <p id="nameError"
+                           class="mt-1.5 hidden text-[10px] text-zinc-500">
+                            Please enter your name.
+                        </p>
+
+                    </div>
+
+
+                    <!-- Email -->
+                    <div>
+
+                        <label for="email"
+                               class="mb-2 block text-xs font-semibold">
+                            Email
+                        </label>
+
+                        <input
+                            id="email"
+                            name="email"
+                            type="email"
+                            autocomplete="email"
+                            maxlength="150"
+                            required
+                            class="input-field rounded-xl px-4 py-3.5 text-sm"
+                            placeholder="you@example.com">
+
+                        <p id="emailError"
+                           class="mt-1.5 hidden text-[10px] text-zinc-500">
+                            Please enter a valid email address.
+                        </p>
+
+                    </div>
+
+
+                    <!-- Subject -->
+                    <div>
+
+                        <label for="subject"
+                               class="mb-2 block text-xs font-semibold">
+                            Subject
+                        </label>
+
+                        <select
+                            id="subject"
+                            name="subject"
+                            required
+                            class="input-field appearance-none rounded-xl px-4 py-3.5 text-sm">
+
+                            <option value="" class="bg-[#1c1c1e]">
+                                Select a subject
+                            </option>
+
+                            <option value="Product Question" class="bg-[#1c1c1e]">
+                                Product Question
+                            </option>
+
+                            <option value="Order Support" class="bg-[#1c1c1e]">
+                                Order Support
+                            </option>
+
+                            <option value="Payment Issue" class="bg-[#1c1c1e]">
+                                Payment Issue
+                            </option>
+
+                            <option value="Download Help" class="bg-[#1c1c1e]">
+                                Download Help
+                            </option>
+
+                            <option value="Refund Request" class="bg-[#1c1c1e]">
+                                Refund Request
+                            </option>
+
+                            <option value="General Inquiry" class="bg-[#1c1c1e]">
+                                General Inquiry
+                            </option>
+
+                        </select>
+
+                        <p id="subjectError"
+                           class="mt-1.5 hidden text-[10px] text-zinc-500">
+                            Please select a subject.
+                        </p>
+
+                    </div>
+
+
+                    <!-- Message -->
+                    <div>
+
+                        <div class="mb-2 flex items-center justify-between">
+
+                            <label for="message"
+                                   class="block text-xs font-semibold">
+                                Message
+                            </label>
+
+                            <span id="messageCount"
+                                  class="font-mono text-[9px] text-zinc-500">
+                                0 / 2000
+                            </span>
+
+                        </div>
+
+                        <textarea
+                            id="message"
+                            name="message"
+                            maxlength="2000"
+                            required
+                            class="input-field rounded-xl px-4 py-3.5 text-sm"
+                            placeholder="Tell us how we can help..."></textarea>
+
+                        <p id="messageError"
+                           class="mt-1.5 hidden text-[10px] text-zinc-500">
+                            Please enter your message.
+                        </p>
+
+                    </div>
+
+
+                    <!-- Submit -->
+                    <button
+                        id="submitButton"
+                        type="submit"
+                        class="btn-shine flex w-full items-center justify-center gap-2 rounded-xl px-5 py-4 text-sm font-semibold">
+
+                        <span id="submitText">
+                            Send Message
+                        </span>
+
+                        <i id="submitIcon"
+                           class="ph ph-paper-plane-tilt text-lg"></i>
+
+                        <span id="submitSpinner"
+                              class="spinner hidden"></span>
+
+                    </button>
+
+
+                    <p class="text-center text-[10px] leading-5 text-zinc-500">
+                        By submitting this form, you agree that we may use
+                        your information to respond to your inquiry.
+                    </p>
+
+                </form>
+
+            </div>
+
+
+            <!-- RIGHT COLUMN -->
+            <div class="space-y-6">
+
+                <!-- Contact Cards -->
+                <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
+
+                    <a href="mailto:princeadmin01@gmail.com"
+                       class="contact-card glass rounded-3xl p-6">
+
+                        <div class="flex items-start gap-4">
+
+                            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-black/5 dark:bg-white/5">
+                                <i class="ph ph-envelope-simple text-xl"></i>
+                            </div>
+
+                            <div class="min-w-0">
+
+                                <p class="font-mono text-[9px] uppercase tracking-[.18em] text-zinc-500">
+                                    Email
+                                </p>
+
+                                <p class="mt-2 break-all text-sm font-semibold">
+                                    princeadmin01@gmail.com
+                                </p>
+
+                                <p class="mt-1 text-xs text-zinc-500">
+                                    General support & inquiries
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </a>
+
+
+                    <div class="contact-card glass rounded-3xl p-6">
+
+                        <div class="flex items-start gap-4">
+
+                            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-black/5 dark:bg-white/5">
+                                <i class="ph ph-clock text-xl"></i>
+                            </div>
+
+                            <div>
+
+                                <p class="font-mono text-[9px] uppercase tracking-[.18em] text-zinc-500">
+                                    Response Time
+                                </p>
+
+                                <p class="mt-2 text-sm font-semibold">
+                                    Within 24–48 hours
+                                </p>
+
+                                <p class="mt-1 text-xs text-zinc-500">
+                                    We aim to respond as quickly as possible.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Help Card -->
+                <div class="glass rounded-3xl p-6 sm:p-7">
+
+                    <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-black/5 dark:bg-white/5">
+                        <i class="ph ph-question text-xl"></i>
+                    </div>
+
+                    <h3 class="mt-5 text-base font-bold">
+                        Looking for a quick answer?
+                    </h3>
+
+                    <p class="mt-2 text-xs leading-6 text-zinc-500">
+                        You may find the answer immediately in our frequently
+                        asked questions.
+                    </p>
+
+                    <a href="faq.html"
+                       class="secondary-btn mt-5 inline-flex items-center gap-2 rounded-xl border border-black/5 px-4 py-3 text-xs font-semibold dark:border-white/5">
+
+                        Visit FAQ
+
+                        <i class="ph ph-arrow-up-right"></i>
+
+                    </a>
+
+                </div>
+
+
+                <!-- Map Placeholder -->
+                <div class="map-grid relative min-h-[260px] overflow-hidden rounded-3xl border border-black/5 bg-black/[.025] dark:border-white/5 dark:bg-white/[.025]">
+
+                    <div class="absolute inset-0 flex items-center justify-center">
+
+                        <div class="text-center">
+
+                            <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-black/5 bg-white/60 dark:border-white/5 dark:bg-black/40">
+
+                                <i class="ph ph-map-pin text-2xl"></i>
+
+                            </div>
+
+                            <p class="mt-4 text-sm font-semibold">
+                                Digital Store
+                            </p>
+
+                            <p class="mt-1 max-w-xs text-[10px] leading-5 text-zinc-500">
+                                Prince Digital Hub operates primarily online,
+                                so support and product delivery are handled
+                                digitally.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         SUPPORT CTA
+    ====================================================== -->
+    <section class="mx-auto max-w-[1200px] px-4 pb-16 sm:px-6 lg:px-8 lg:pb-24">
+
+        <div class="relative overflow-hidden rounded-[2rem] border border-black/5 bg-black/[.025] p-8 dark:border-white/5 dark:bg-white/[.025] sm:p-12">
+
+            <div class="relative z-10 flex flex-col gap-7 lg:flex-row lg:items-center lg:justify-between">
+
+                <div class="max-w-2xl">
+
+                    <p class="font-mono text-[9px] uppercase tracking-[.2em] text-zinc-500">
+                        Need More Help?
+                    </p>
+
+                    <h2 class="mt-3 text-2xl font-bold tracking-[-.035em] sm:text-3xl">
+                        We're only a message away.
+                    </h2>
+
+                    <p class="mt-3 text-xs leading-6 text-zinc-500">
+                        Whether you need help with a product or simply want
+                        to know more about the store, feel free to reach out.
+                    </p>
+
+                </div>
+
+
+                <a href="mailto:princeadmin01@gmail.com"
+                   class="btn-shine inline-flex shrink-0 items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-sm font-semibold">
+
+                    Email Support
+
+                    <i class="ph ph-arrow-up-right"></i>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- =========================================================
+     AI ASSISTANT
+========================================================= -->
+<div id="chatbotContainer"
+     class="fixed bottom-5 right-5 z-[70]">
+
+    <!-- Chat Window -->
+    <div id="chatWindow"
+         class="mb-3 hidden w-[calc(100vw-40px)] max-w-[360px] overflow-hidden rounded-3xl border border-black/5 bg-[#f5f5f7] shadow-2xl dark:border-white/5 dark:bg-[#111111]">
+
+        <!-- Header -->
+        <div class="flex items-center justify-between border-b border-black/5 px-4 py-3 dark:border-white/5">
+
+            <div class="flex items-center gap-3">
+
+                <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-black text-white dark:bg-white dark:text-black">
+                    <i class="ph ph-sparkle"></i>
+                </div>
+
+                <div>
+
+                    <p class="text-xs font-bold">
+                        PDH Assistant
+                    </p>
+
+                    <p class="font-mono text-[8px] uppercase tracking-wider text-zinc-500">
+                        Online
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <button id="closeChat"
+                    type="button"
+                    aria-label="Close assistant"
+                    class="flex h-8 w-8 items-center justify-center rounded-lg text-zinc-500 hover:bg-black/5 dark:hover:bg-white/5">
+
+                <i class="ph ph-x"></i>
+
+            </button>
+
+        </div>
+
+
+        <!-- Messages -->
+        <div id="chatMessages"
+             class="h-[310px] space-y-3 overflow-y-auto p-4">
+
+            <div class="flex gap-2">
+
+                <div class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-black/5 dark:bg-white/5">
+                    <i class="ph ph-sparkle text-xs"></i>
+                </div>
+
+                <div class="max-w-[80%] rounded-2xl rounded-tl-md bg-black/5 px-3 py-2.5 text-[11px] leading-5 dark:bg-white/5">
+                    Hi! I'm the Prince Digital Hub assistant. How can I help you?
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Chat Input -->
+        <form id="chatForm"
+              class="flex gap-2 border-t border-black/5 p-3 dark:border-white/5">
+
+            <input
+                id="chatInput"
+                type="text"
+                autocomplete="off"
+                class="min-w-0 flex-1 rounded-xl border border-black/5 bg-black/[.025] px-3 py-2.5 text-xs outline-none dark:border-white/5 dark:bg-white/[.025]"
+                placeholder="Ask something...">
+
+            <button
+                type="submit"
+                aria-label="Send message"
+                class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-black text-white transition hover:scale-105 dark:bg-white dark:text-black">
+
+                <i class="ph ph-paper-plane-tilt"></i>
+
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <!-- Floating Button -->
+    <button id="chatToggle"
+            type="button"
+            aria-label="Open AI Assistant"
+            class="flex h-14 w-14 items-center justify-center rounded-2xl bg-black text-white shadow-2xl transition hover:scale-105 dark:bg-white dark:text-black">
+
+        <i id="chatToggleIcon" class="ph ph-sparkle text-xl"></i>
+
+    </button>
+
+</div>
+
+
+<!-- =========================================================
+     TOAST
+========================================================= -->
+<div id="toast"
+     class="toast fixed bottom-5 left-1/2 z-[100] -translate-x-1/2">
+
+    <div class="flex max-w-[calc(100vw-32px)] items-center gap-3 rounded-2xl border border-black/5 bg-white px-4 py-3 shadow-2xl dark:border-white/5 dark:bg-[#1c1c1e]">
+
+        <div id="toastIcon"
+             class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-black/5 dark:bg-white/5">
+
+            <i class="ph ph-check"></i>
+
+        </div>
+
+        <p id="toastMessage"
+           class="text-xs font-medium">
+            Message sent successfully.
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================================
+     FOOTER
+========================================================= -->
+<footer class="border-t border-black/5 dark:border-white/5">
+
+    <div class="mx-auto max-w-[1440px] px-4 py-12 sm:px-6 lg:px-8">
+
+        <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+
+            <div class="lg:col-span-2">
+
+                <a href="index.html"
+                   class="inline-flex items-center gap-3">
+
+                    <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-[#1d1d1f] text-white dark:bg-white dark:text-black">
+                        <i class="ph ph-cube text-xl"></i>
+                    </div>
+
+                    <span class="text-sm font-bold">
+                        Prince Digital Hub
+                    </span>
+
+                </a>
+
+                <p class="mt-4 max-w-md text-xs leading-6 text-zinc-500">
+                    A modern digital marketplace for useful templates,
+                    e-books, courses, design assets, and more.
+                </p>
+
+            </div>
+
+
+            <div>
+
+                <p class="font-mono text-[9px] uppercase tracking-[.2em] text-zinc-500">
+                    Store
+                </p>
+
+                <div class="mt-4 space-y-3">
+
+                    <a href="products.html"
+                       class="block text-xs text-zinc-500 hover:text-current">
+                        All Products
+                    </a>
+
+                    <a href="cart.html"
+                       class="block text-xs text-zinc-500 hover:text-current">
+                        Shopping Cart
+                    </a>
+
+                    <a href="faq.html"
+                       class="block text-xs text-zinc-500 hover:text-current">
+                        FAQ
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <div>
+
+                <p class="font-mono text-[9px] uppercase tracking-[.2em] text-zinc-500">
+                    Company
+                </p>
+
+                <div class="mt-4 space-y-3">
+
+                    <a href="about.html"
+                       class="block text-xs text-zinc-500 hover:text-current">
+                        About
+                    </a>
+
+                    <a href="contact.html"
+                       class="block text-xs text-zinc-500 hover:text-current">
+                        Contact
+                    </a>
+
+                    <a href="privacy.html"
+                       class="block text-xs text-zinc-500 hover:text-current">
+                        Privacy
+                    </a>
+
+                    <a href="terms.html"
+                       class="block text-xs text-zinc-500 hover:text-current">
+                        Terms
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="mt-10 flex flex-col gap-3 border-t border-black/5 pt-6 dark:border-white/5 sm:flex-row sm:items-center sm:justify-between">
+
+            <p class="text-[10px] text-zinc-500">
+                © <span id="currentYear"></span> Prince Digital Hub.
+                All rights reserved.
+            </p>
+
+            <div class="flex items-center gap-2">
+
+                <span class="h-1.5 w-1.5 rounded-full bg-current"></span>
+
+                <span class="font-mono text-[9px] uppercase tracking-wider text-zinc-500">
+                    Digital. Simple. Reliable.
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+<script>
+    /* =========================================================
+       PRINCE DIGITAL HUB — CONTACT PAGE
+    ========================================================= */
+
+    const STORAGE = {
+        theme: 'pdh_theme',
+        cart: 'pdh_cart',
+        products: 'pdh_products',
+        orders: 'pdh_orders'
+    };
+
+
+    /* =========================================================
+       STORAGE HELPERS
+    ========================================================= */
+
+    function getStorage(key, fallback) {
+
+        try {
+
+            const value =
+                localStorage.getItem(key);
+
+            return value
+                ? JSON.parse(value)
+                : fallback;
+
+        } catch {
+
+            return fallback;
+        }
+    }
+
+
+    /* =========================================================
+       THEME
+    ========================================================= */
+
+    const themeToggle =
+        document.getElementById('themeToggle');
+
+    const themeIcon =
+        document.getElementById('themeIcon');
+
+
+    function updateThemeIcon() {
+
+        const isDark =
+            document.documentElement.classList.contains('dark');
+
+        themeIcon.className =
+            isDark
+                ? 'ph ph-sun text-lg'
+                : 'ph ph-moon text-lg';
+    }
+
+
+    themeToggle.addEventListener(
+        'click',
+        () => {
+
+            const html =
+                document.documentElement;
+
+            const isDark =
+                html.classList.contains('dark');
+
+
+            if (isDark) {
+
+                html.classList.remove('dark');
+
+                localStorage.setItem(
+                    STORAGE.theme,
+                    'light'
+                );
+
+            } else {
+
+                html.classList.add('dark');
+
+                localStorage.setItem(
+                    STORAGE.theme,
+                    'dark'
+                );
+            }
+
+
+            updateThemeIcon();
+        }
+    );
+
+
+    updateThemeIcon();
+
+
+    /* =========================================================
+       MOBILE MENU
+    ========================================================= */
+
+    const menuToggle =
+        document.getElementById('menuToggle');
+
+    const mobileMenu =
+        document.getElementById('mobileMenu');
+
+    const menuIcon =
+        document.getElementById('menuIcon');
+
+
+    menuToggle.addEventListener(
+        'click',
+        () => {
+
+            mobileMenu.classList.toggle('open');
+
+            const isOpen =
+                mobileMenu.classList.contains('open');
+
+            menuIcon.className =
+                isOpen
+                    ? 'ph ph-x text-xl'
+                    : 'ph ph-list text-xl';
+        }
+    );
+
+
+    document
+        .querySelectorAll('#mobileMenu a')
+        .forEach(link => {
+
+            link.addEventListener(
+                'click',
+                () => {
+
+                    mobileMenu.classList.remove('open');
+
+                    menuIcon.className =
+                        'ph ph-list text-xl';
+                }
+            );
+        });
+
+
+    /* =========================================================
+       CART BADGE
+    ========================================================= */
+
+    function updateCartBadge() {
+
+        const cart =
+            getStorage(
+                STORAGE.cart,
+                []
+            );
+
+        const quantity =
+            cart.reduce(
+                (sum, item) =>
+                    sum + Number(item.quantity || 1),
+                0
+            );
+
+
+        const badge =
+            document.getElementById('cartBadge');
+
+
+        if (quantity > 0) {
+
+            badge.textContent =
+                quantity > 99
+                    ? '99+'
+                    : quantity;
+
+            badge.classList.remove('hidden');
+
+        } else {
+
+            badge.classList.add('hidden');
+        }
+    }
+
+
+    updateCartBadge();
+
+
+    /* =========================================================
+       TOAST
+    ========================================================= */
+
+    let toastTimer = null;
+
+
+    function showToast(
+        message,
+        type = 'success'
+    ) {
+
+        const toast =
+            document.getElementById('toast');
+
+        const toastMessage =
+            document.getElementById('toastMessage');
+
+        const toastIcon =
+            document.getElementById('toastIcon');
+
+
+        toastMessage.textContent =
+            message;
+
+
+        toastIcon.innerHTML =
+            type === 'error'
+                ? '<i class="ph ph-warning-circle"></i>'
+                : '<i class="ph ph-check-circle"></i>';
+
+
+        toast.classList.add('show');
+
+
+        clearTimeout(toastTimer);
+
+
+        toastTimer =
+            setTimeout(
+                () => {
+                    toast.classList.remove('show');
+                },
+                4000
+            );
+    }
+
+
+    /* =========================================================
+       EMAILJS
+    ========================================================= */
+
+    const EMAILJS_USER_PUBLIC_KEY =
+        'XKIVcNFRVl47lqNFu';
+
+    const EMAILJS_SERVICE_ID =
+        'service_ka4p68b';
+
+    const EMAILJS_ADMIN_TEMPLATE =
+        'template_eo99y1i';
+
+    const EMAILJS_USER_TEMPLATE =
+        'template_unsofjq';
+
+
+    let emailJSReady = false;
+
+
+    try {
+
+        if (
+            typeof emailjs !== 'undefined'
+        ) {
+
+            emailjs.init({
+                publicKey:
+                    EMAILJS_USER_PUBLIC_KEY
+            });
+
+            emailJSReady = true;
+        }
+
+    } catch (error) {
+
+        console.warn(
+            'EmailJS initialization failed:',
+            error
+        );
+    }
+
+
+    /* =========================================================
+       CONTACT FORM
+    ========================================================= */
+
+    const contactForm =
+        document.getElementById('contactForm');
+
+    const nameInput =
+        document.getElementById('name');
+
+    const emailInput =
+        document.getElementById('email');
+
+    const subjectInput =
+        document.getElementById('subject');
+
+    const messageInput =
+        document.getElementById('message');
+
+    const messageCount =
+        document.getElementById('messageCount');
+
+    const submitButton =
+        document.getElementById('submitButton');
+
+    const submitText =
+        document.getElementById('submitText');
+
+    const submitIcon =
+        document.getElementById('submitIcon');
+
+    const submitSpinner =
+        document.getElementById('submitSpinner');
+
+
+    /* =========================================================
+       MESSAGE COUNTER
+    ========================================================= */
+
+    messageInput.addEventListener(
+        'input',
+        () => {
+
+            messageCount.textContent =
+                `${messageInput.value.length} / 2000`;
+        }
+    );
+
+
+    /* =========================================================
+       VALIDATION
+    ========================================================= */
+
+    function showFieldError(
+        id,
+        show
+    ) {
+
+        const element =
+            document.getElementById(id);
+
+        element.classList.toggle(
+            'hidden',
+            !show
+        );
+    }
+
+
+    function isValidEmail(email) {
+
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+            .test(email);
+    }
+
+
+    function validateForm() {
+
+        let valid = true;
+
+
+        const name =
+            nameInput.value.trim();
+
+        const email =
+            emailInput.value.trim();
+
+        const subject =
+            subjectInput.value;
+
+        const message =
+            messageInput.value.trim();
+
+
+        if (!name) {
+
+            showFieldError(
+                'nameError',
+                true
+            );
+
+            valid = false;
+
+        } else {
+
+            showFieldError(
+                'nameError',
+                false
+            );
+        }
+
+
+        if (
+            !email ||
+            !isValidEmail(email)
+        ) {
+
+            showFieldError(
+                'emailError',
+                true
+            );
+
+            valid = false;
+
+        } else {
+
+            showFieldError(
+                'emailError',
+                false
+            );
+        }
+
+
+        if (!subject) {
+
+            showFieldError(
+                'subjectError',
+                true
+            );
+
+            valid = false;
+
+        } else {
+
+            showFieldError(
+                'subjectError',
+                false
+            );
+        }
+
+
+        if (
+            !message ||
+            message.length < 5
+        ) {
+
+            showFieldError(
+                'messageError',
+                true
+            );
+
+            valid = false;
+
+        } else {
+
+            showFieldError(
+                'messageError',
+                false
+            );
+        }
+
+
+        return valid;
+    }
+
+
+    /* =========================================================
+       BUTTON LOADING
+    ========================================================= */
+
+    function setSubmitting(
+        state
+    ) {
+
+        submitButton.disabled =
+            state;
+
+        if (state) {
+
+            submitText.textContent =
+                'Sending...';
+
+            submitIcon.classList.add(
+                'hidden'
+            );
+
+            submitSpinner.classList.remove(
+                'hidden'
+            );
+
+        } else {
+
+            submitText.textContent =
+                'Send Message';
+
+            submitIcon.classList.remove(
+                'hidden'
+            );
+
+            submitSpinner.classList.add(
+                'hidden'
+            );
+        }
+    }
+
+
+    /* =========================================================
+       EMAIL PARAMETERS
+    ========================================================= */
+
+    function buildEmailParams() {
+
+        const name =
+            nameInput.value.trim();
+
+        const email =
+            emailInput.value.trim();
+
+        const subject =
+            subjectInput.value;
+
+        const message =
+            messageInput.value.trim();
+
+
+        return {
+
+            name: name,
+            user_name: name,
+
+            email: email,
+            user_email: email,
+
+            subject: subject,
+
+            message: message,
+
+            reply_to: email,
+
+            from_name:
+                'Prince Digital Hub Contact Form',
+
+            store_name:
+                'Prince Digital Hub',
+
+            support_email:
+                'princeadmin01@gmail.com',
+
+            submitted_at:
+                new Date().toLocaleString(
+                    'en-IN',
+                    {
+                        dateStyle: 'medium',
+                        timeStyle: 'short'
+                    }
+                )
+        };
+    }
+
+
+    /* =========================================================
+       SEND CONTACT FORM
+    ========================================================= */
+
+    contactForm.addEventListener(
+        'submit',
+        async event => {
+
+            event.preventDefault();
+
+
+            if (!validateForm()) {
+
+                showToast(
+                    'Please check the highlighted fields.',
+                    'error'
+                );
+
+                return;
+            }
+
+
+            if (!emailJSReady) {
+
+                showToast(
+                    'Email service is currently unavailable. Please email princeadmin01@gmail.com.',
+                    'error'
+                );
+
+                return;
+            }
+
+
+            setSubmitting(true);
+
+
+            const params =
+                buildEmailParams();
+
+
+            try {
+
+                /*
+                 * Send admin notification.
+                 */
+                await emailjs.send(
+                    EMAILJS_SERVICE_ID,
+                    EMAILJS_ADMIN_TEMPLATE,
+                    params
+                );
+
+
+                /*
+                 * Send user auto-reply.
+                 */
+                try {
+
+                    await emailjs.send(
+                        EMAILJS_SERVICE_ID,
+                        EMAILJS_USER_TEMPLATE,
+                        params
+                    );
+
+                } catch (replyError) {
+
+                    /*
+                     * Admin message was already delivered.
+                     * A failure in the auto-reply should not
+                     * make the main contact request fail.
+                     */
+                    console.warn(
+                        'User auto-reply failed:',
+                        replyError
+                    );
+                }
+
+
+                showToast(
+                    'Message sent successfully. We will get back to you soon.'
+                );
+
+
+                contactForm.reset();
+
+                messageCount.textContent =
+                    '0 / 2000';
+
+
+            } catch (error) {
+
+                console.error(
+                    'EmailJS error:',
+                    error
+                );
+
+
+                showToast(
+                    'Unable to send your message right now. Please try again.',
+                    'error'
+                );
+
+            } finally {
+
+                setSubmitting(false);
+            }
+        }
+    );
+
+
+    /* =========================================================
+       AI ASSISTANT
+    ========================================================= */
+
+    const chatToggle =
+        document.getElementById('chatToggle');
+
+    const chatToggleIcon =
+        document.getElementById('chatToggleIcon');
+
+    const chatWindow =
+        document.getElementById('chatWindow');
+
+    const closeChat =
+        document.getElementById('closeChat');
+
+    const chatForm =
+        document.getElementById('chatForm');
+
+    const chatInput =
+        document.getElementById('chatInput');
+
+    const chatMessages =
+        document.getElementById('chatMessages');
+
+
+    let chatOpen = false;
+
+
+    function toggleChat() {
+
+        chatOpen =
+            !chatOpen;
+
+
+        if (chatOpen) {
+
+            chatWindow.classList.remove(
+                'hidden'
+            );
+
+            chatWindow.classList.add(
+                'pop-in'
+            );
+
+            chatToggleIcon.className =
+                'ph ph-x text-xl';
+
+            setTimeout(
+                () => chatInput.focus(),
+                100
+            );
+
+        } else {
+
+            chatWindow.classList.add(
+                'hidden'
+            );
+
+            chatToggleIcon.className =
+                'ph ph-sparkle text-xl';
+        }
+    }
+
+
+    chatToggle.addEventListener(
+        'click',
+        toggleChat
+    );
+
+
+    closeChat.addEventListener(
+        'click',
+        () => {
+
+            if (chatOpen) {
+                toggleChat();
+            }
+        }
+    );
+
+
+    function appendChatMessage(
+        text,
+        sender = 'bot'
+    ) {
+
+        const wrapper =
+            document.createElement('div');
+
+
+        if (sender === 'user') {
+
+            wrapper.className =
+                'flex justify-end';
+
+
+            wrapper.innerHTML = `
+                <div class="max-w-[80%] rounded-2xl rounded-tr-md bg-black px-3 py-2.5 text-[11px] leading-5 text-white dark:bg-white dark:text-black">
+                    ${escapeHTML(text)}
+                </div>
+            `;
+
+        } else {
+
+            wrapper.className =
+                'flex gap-2';
+
+
+            wrapper.innerHTML = `
+                <div class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-black/5 dark:bg-white/5">
+                    <i class="ph ph-sparkle text-xs"></i>
+                </div>
+                <div class="max-w-[80%] rounded-2xl rounded-tl-md bg-black/5 px-3 py-2.5 text-[11px] leading-5 dark:bg-white/5">
+                    ${escapeHTML(text)}
+                </div>
+            `;
+        }
+
+
+        chatMessages.appendChild(
+            wrapper
+        );
+
+
+        chatMessages.scrollTop =
+            chatMessages.scrollHeight;
+    }
+
+
+    function appendTyping() {
+
+        const typing =
+            document.createElement('div');
+
+        typing.id =
+            'chatTyping';
+
+        typing.className =
+            'flex gap-2';
+
+
+        typing.innerHTML = `
+            <div class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-black/5 dark:bg-white/5">
+                <i class="ph ph-sparkle text-xs"></i>
+            </div>
+            <div class="rounded-2xl rounded-tl-md bg-black/5 px-3 py-2.5 dark:bg-white/5">
+                <span class="inline-flex gap-1">
+                    <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-current opacity-40"></span>
+                    <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-current opacity-60"></span>
+                    <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-current opacity-80"></span>
+                </span>
+            </div>
+        `;
+
+
+        chatMessages.appendChild(
+            typing
+        );
+
+
+        chatMessages.scrollTop =
+            chatMessages.scrollHeight;
+    }
+
+
+    function removeTyping() {
+
+        const typing =
+            document.getElementById(
+                'chatTyping'
+            );
+
+        if (typing) {
+            typing.remove();
+        }
+    }
+
+
+    function escapeHTML(value) {
+
+        return String(value)
+            .replaceAll('&', '&amp;')
+            .replaceAll('<', '&lt;')
+            .replaceAll('>', '&gt;')
+            .replaceAll('"', '&quot;')
+            .replaceAll("'", '&#039;');
+    }
+
+
+    function getBotResponse(
+        input
+    ) {
+
+        const text =
+            input
+                .toLowerCase()
+                .trim();
+
+
+        if (
+            /^(hi|hello|hey|hii|namaste)\b/.test(text)
+        ) {
+
+            return 'Hi! Welcome to Prince Digital Hub. You can ask me about products, prices, orders, payments, downloads, refunds, or anything about our store.';
+
+        }
+
+
+        if (
+            text.includes('product') &&
+            (
+                text.includes('find') ||
+                text.includes('search') ||
+                text.includes('show')
+            )
+        ) {
+
+            return 'You can browse all available products from the Products page. Products are organized into Templates, E-Books, Courses, and Design categories.';
+
+        }
+
+
+        if (
+            text.includes('template')
+        ) {
+
+            return 'Templates are available through the Products section. Open a product to view its details, pricing, rating, and purchase options.';
+
+        }
+
+
+        if (
+            text.includes('ebook') ||
+            text.includes('e-book')
+        ) {
+
+            return 'Our E-Book category is designed for digital readers and learners. Check the Products page for currently available titles.';
+
+        }
+
+
+        if (
+            text.includes('course') ||
+            text.includes('learn')
+        ) {
+
+            return 'Courses are listed in the Products section. You can open any course product to check its description and available features.';
+
+        }
+
+
+        if (
+            text.includes('design')
+        ) {
+
+            return 'Design products are available from the Products page. Use category filters to find them quickly.';
+
+        }
+
+
+        if (
+            text.includes('price') ||
+            text.includes('cost') ||
+            text.includes('₹') ||
+            text.includes('rupee')
+        ) {
+
+            return 'Product prices are displayed directly on each product card and product detail page. The final checkout amount may also include applicable tax and payment fees.';
+
+        }
+
+
+        if (
+            text.includes('payment') ||
+            text.includes('razorpay')
+        ) {
+
+            return 'Payments are processed through Razorpay Checkout. If you experience a payment issue, contact support with your order or payment details.';
+
+        }
+
+
+        if (
+            text.includes('order')
+        ) {
+
+            return 'For order help, please contact support with your order ID and the email address used during checkout.';
+
+        }
+
+
+        if (
+            text.includes('download')
+        ) {
+
+            return 'After a successful digital-product purchase, use the download link provided on the success/order page. If the link does not work, contact support.';
+
+        }
+
+
+        if (
+            text.includes('refund')
+        ) {
+
+            return 'Please review our Refund Policy for eligibility and the refund process. You can also contact support if you need help with a specific purchase.';
+
+        }
+
+
+        if (
+            text.includes('contact') ||
+            text.includes('support') ||
+            text.includes('help')
+        ) {
+
+            return 'You can use the contact form on this page or email princeadmin01@gmail.com for support.';
+
+        }
+
+
+        if (
+            text.includes('about') ||
+            text.includes('who are you')
+        ) {
+
+            return 'Prince Digital Hub is a digital marketplace focused on useful templates, E-Books, courses, design products, and a simple customer experience.';
+
+        }
+
+
+        if (
+            text.includes('cart')
+        ) {
+
+            return 'Your cart is stored locally in your browser. Open the Cart page to review items, update quantities, and continue to checkout.';
+
+        }
+
+
+        if (
+            text.includes('faq') ||
+            text.includes('question')
+        ) {
+
+            return 'For common questions about products, payments, orders, and refunds, visit the FAQ page.';
+
+        }
+
+
+        if (
+            text.includes('thank') ||
+            text.includes('thanks')
+        ) {
+
+            return 'You’re welcome! If you need anything else, just ask.';
+
+        }
+
+
+        return 'I can help with products, categories, pricing, orders, payments, downloads, refunds, the shopping cart, or contacting support. What would you like to know?';
+    }
+
+
+    chatForm.addEventListener(
+        'submit',
+        event => {
+
+            event.preventDefault();
+
+
+            const message =
+                chatInput.value.trim();
+
+
+            if (!message) {
+                return;
+            }
+
+
+            appendChatMessage(
+                message,
+                'user'
+            );
+
+
+            chatInput.value =
+                '';
+
+
+            appendTyping();
+
+
+            setTimeout(
+                () => {
+
+                    removeTyping();
+
+                    appendChatMessage(
+                        getBotResponse(message),
+                        'bot'
+                    );
+
+                },
+                550
+            );
+        }
+    );
+
+
+    /* =========================================================
+       YEAR
+    ========================================================= */
+
+    document.getElementById(
+        'currentYear'
+    ).textContent =
+        new Date().getFullYear();
+
+
+    /* =========================================================
+       STORAGE SYNC
+    ========================================================= */
+
+    window.addEventListener(
+        'storage',
+        event => {
+
+            if (
+                event.key === STORAGE.cart
+            ) {
+                updateCartBadge();
+            }
+
+
+            if (
+                event.key === STORAGE.theme
+            ) {
+
+                if (
+                    event.newValue === 'light'
+                ) {
+
+                    document.documentElement
+                        .classList
+                        .remove('dark');
+
+                } else {
+
+                    document.documentElement
+                        .classList
+                        .add('dark');
+                }
+
+
+                updateThemeIcon();
+            }
+        }
+    );
+</script>
+
+</body>
+</html>

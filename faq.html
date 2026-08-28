@@ -1,0 +1,2380 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0a0a0a">
+    <meta name="description" content="Frequently asked questions about Prince Digital Hub products, payments, orders, downloads and refunds.">
+    <title>FAQ — Prince Digital Hub</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web@2.1.1/src/index.js"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace']
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: Inter, sans-serif;
+            background: #0a0a0a;
+            color: #f5f5f7;
+            transition: background .3s ease, color .3s ease;
+        }
+
+        html:not(.dark) body {
+            background: #f5f5f7;
+            color: #1d1d1f;
+        }
+
+        .font-mono {
+            font-family: 'JetBrains Mono', monospace !important;
+        }
+
+        .glass {
+            background: rgba(17, 17, 17, .6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,255,255,.05);
+        }
+
+        html:not(.dark) .glass {
+            background: rgba(255,255,255,.72);
+            border: 1px solid rgba(0,0,0,.05);
+        }
+
+        .btn-shine {
+            position: relative;
+            overflow: hidden;
+            background: #f5f5f7;
+            color: #1d1d1f;
+            transition: transform .2s ease;
+        }
+
+        .btn-shine::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -60%;
+            width: 40%;
+            height: 200%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255,255,255,.55),
+                transparent
+            );
+            transform: rotate(25deg);
+            transition: left .5s ease;
+        }
+
+        .btn-shine:hover::after {
+            left: 120%;
+        }
+
+        .btn-shine:hover {
+            transform: scale(1.02);
+        }
+
+        .secondary-btn {
+            transition: all .2s ease;
+        }
+
+        .secondary-btn:hover {
+            transform: translateY(-1px);
+            background: rgba(255,255,255,.06);
+        }
+
+        html:not(.dark) .secondary-btn:hover {
+            background: rgba(0,0,0,.05);
+        }
+
+        .hero-grid {
+            background-image:
+                linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+            background-size: 42px 42px;
+        }
+
+        html:not(.dark) .hero-grid {
+            background-image:
+                linear-gradient(rgba(0,0,0,.035) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0,0,0,.035) 1px, transparent 1px);
+        }
+
+        .mobile-menu {
+            max-height: 0;
+            overflow: hidden;
+            opacity: 0;
+            transition:
+                max-height .3s ease,
+                opacity .25s ease;
+        }
+
+        .mobile-menu.open {
+            max-height: 500px;
+            opacity: 1;
+        }
+
+        .faq-item {
+            transition:
+                border-color .25s ease,
+                transform .25s ease,
+                box-shadow .25s ease;
+        }
+
+        .faq-item:hover {
+            transform: translateY(-1px);
+        }
+
+        .faq-answer {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows .35s ease;
+        }
+
+        .faq-answer-inner {
+            overflow: hidden;
+        }
+
+        .faq-item.open .faq-answer {
+            grid-template-rows: 1fr;
+        }
+
+        .faq-chevron {
+            transition: transform .3s ease;
+        }
+
+        .faq-item.open .faq-chevron {
+            transform: rotate(180deg);
+        }
+
+        .category-tab {
+            transition:
+                background .2s ease,
+                color .2s ease,
+                transform .2s ease;
+        }
+
+        .category-tab:hover {
+            transform: translateY(-1px);
+        }
+
+        .category-tab.active {
+            background: #f5f5f7;
+            color: #1d1d1f;
+        }
+
+        html:not(.dark) .category-tab.active {
+            background: #1d1d1f;
+            color: #f5f5f7;
+        }
+
+        .fade-in-up {
+            animation: fadeInUp .6s ease both;
+        }
+
+        .delay-1 {
+            animation-delay: .08s;
+        }
+
+        .delay-2 {
+            animation-delay: .16s;
+        }
+
+        .delay-3 {
+            animation-delay: .24s;
+        }
+
+        .delay-4 {
+            animation-delay: .32s;
+        }
+
+        .pop-in {
+            animation: popIn .3s ease both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes popIn {
+            from {
+                opacity: 0;
+                transform: scale(.92);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .toast {
+            transform: translateY(20px);
+            opacity: 0;
+            pointer-events: none;
+            transition:
+                opacity .25s ease,
+                transform .25s ease;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: .01ms !important;
+                transition-duration: .01ms !important;
+            }
+        }
+    </style>
+
+    <!-- Theme Initialization -->
+    <script>
+        (() => {
+            try {
+                const theme = localStorage.getItem('pdh_theme');
+
+                if (theme === 'light') {
+                    document.documentElement.classList.remove('dark');
+                } else {
+                    document.documentElement.classList.add('dark');
+                }
+            } catch {
+                document.documentElement.classList.add('dark');
+            }
+        })();
+    </script>
+</head>
+
+<body class="min-h-screen antialiased">
+
+<!-- =========================================================
+     NAVBAR
+========================================================= -->
+<header class="sticky top-0 z-50 border-b border-black/5 bg-[#f5f5f7]/80 backdrop-blur-xl dark:border-white/5 dark:bg-[#0a0a0a]/80">
+
+    <div class="mx-auto flex h-16 max-w-[1440px] items-center justify-between px-4 sm:px-6 lg:px-8">
+
+        <!-- Logo -->
+        <a href="index.html" class="flex items-center gap-3">
+
+            <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-[#1d1d1f] text-white dark:bg-white dark:text-black">
+                <i class="ph ph-cube text-xl"></i>
+            </div>
+
+            <div>
+                <div class="text-sm font-bold tracking-tight">
+                    Prince Digital Hub
+                </div>
+
+                <div class="font-mono text-[8px] uppercase tracking-[.2em] text-zinc-500">
+                    Digital Store
+                </div>
+            </div>
+
+        </a>
+
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden items-center gap-1 md:flex">
+
+            <a href="index.html"
+               class="rounded-lg px-3 py-2 text-xs text-zinc-500 transition hover:bg-black/5 hover:text-current dark:hover:bg-white/5">
+                Home
+            </a>
+
+            <a href="products.html"
+               class="rounded-lg px-3 py-2 text-xs text-zinc-500 transition hover:bg-black/5 hover:text-current dark:hover:bg-white/5">
+                Products
+            </a>
+
+            <a href="about.html"
+               class="rounded-lg px-3 py-2 text-xs text-zinc-500 transition hover:bg-black/5 hover:text-current dark:hover:bg-white/5">
+                About
+            </a>
+
+            <a href="contact.html"
+               class="rounded-lg px-3 py-2 text-xs text-zinc-500 transition hover:bg-black/5 hover:text-current dark:hover:bg-white/5">
+                Contact
+            </a>
+
+            <a href="faq.html"
+               class="rounded-lg bg-black/5 px-3 py-2 text-xs font-semibold dark:bg-white/5">
+                FAQ
+            </a>
+
+        </nav>
+
+
+        <!-- Actions -->
+        <div class="flex items-center gap-2">
+
+            <a href="cart.html"
+               aria-label="Shopping Cart"
+               class="relative flex h-10 w-10 items-center justify-center rounded-xl text-zinc-500 transition hover:bg-black/5 hover:text-current dark:hover:bg-white/5">
+
+                <i class="ph ph-shopping-cart text-lg"></i>
+
+                <span id="cartBadge"
+                      class="absolute -right-0.5 -top-0.5 hidden min-w-4 rounded-full bg-white px-1 text-center font-mono text-[8px] leading-4 text-black">
+                    0
+                </span>
+
+            </a>
+
+
+            <button id="themeToggle"
+                    type="button"
+                    aria-label="Toggle theme"
+                    class="flex h-10 w-10 items-center justify-center rounded-xl text-zinc-500 transition hover:bg-black/5 hover:text-current dark:hover:bg-white/5">
+
+                <i id="themeIcon" class="ph ph-sun text-lg"></i>
+
+            </button>
+
+
+            <button id="menuToggle"
+                    type="button"
+                    aria-label="Open menu"
+                    class="flex h-10 w-10 items-center justify-center rounded-xl text-zinc-500 transition hover:bg-black/5 md:hidden dark:hover:bg-white/5">
+
+                <i id="menuIcon" class="ph ph-list text-xl"></i>
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- Mobile Navigation -->
+    <div id="mobileMenu"
+         class="mobile-menu border-t border-black/5 md:hidden dark:border-white/5">
+
+        <nav class="mx-auto max-w-[1440px] space-y-1 px-4 py-3">
+
+            <a href="index.html"
+               class="block rounded-xl px-4 py-3 text-sm text-zinc-500 hover:bg-black/5 dark:hover:bg-white/5">
+                Home
+            </a>
+
+            <a href="products.html"
+               class="block rounded-xl px-4 py-3 text-sm text-zinc-500 hover:bg-black/5 dark:hover:bg-white/5">
+                Products
+            </a>
+
+            <a href="about.html"
+               class="block rounded-xl px-4 py-3 text-sm text-zinc-500 hover:bg-black/5 dark:hover:bg-white/5">
+                About
+            </a>
+
+            <a href="contact.html"
+               class="block rounded-xl px-4 py-3 text-sm text-zinc-500 hover:bg-black/5 dark:hover:bg-white/5">
+                Contact
+            </a>
+
+            <a href="faq.html"
+               class="block rounded-xl bg-black/5 px-4 py-3 text-sm font-semibold dark:bg-white/5">
+                FAQ
+            </a>
+
+        </nav>
+
+    </div>
+
+</header>
+
+
+<main>
+
+    <!-- =====================================================
+         HERO
+    ====================================================== -->
+    <section class="hero-grid border-b border-black/5 dark:border-white/5">
+
+        <div class="mx-auto max-w-[1200px] px-4 py-16 text-center sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+
+            <div class="fade-in-up inline-flex items-center gap-2 rounded-full border border-black/5 bg-white/60 px-3 py-1.5 dark:border-white/5 dark:bg-white/[.04]">
+
+                <i class="ph ph-question text-sm"></i>
+
+                <span class="font-mono text-[9px] uppercase tracking-[.2em] text-zinc-500">
+                    Frequently Asked Questions
+                </span>
+
+            </div>
+
+
+            <h1 class="fade-in-up delay-1 mx-auto mt-6 max-w-4xl text-4xl font-extrabold tracking-[-.055em] sm:text-6xl">
+                Questions?
+                <span class="text-zinc-500">
+                    We've got answers.
+                </span>
+            </h1>
+
+
+            <p class="fade-in-up delay-2 mx-auto mt-5 max-w-2xl text-sm leading-7 text-zinc-500 sm:text-base">
+                Find answers about products, payments, orders, downloads,
+                refunds, and everything else related to Prince Digital Hub.
+            </p>
+
+
+            <!-- Search -->
+            <div class="fade-in-up delay-3 relative mx-auto mt-8 max-w-2xl">
+
+                <i class="ph ph-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-lg text-zinc-500"></i>
+
+                <input
+                    id="faqSearch"
+                    type="search"
+                    autocomplete="off"
+                    class="w-full rounded-2xl border border-black/5 bg-white/70 py-4 pl-12 pr-4 text-sm outline-none transition focus:border-black/20 dark:border-white/5 dark:bg-white/[.04] dark:focus:border-white/20"
+                    placeholder="Search frequently asked questions...">
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         FAQ AREA
+    ====================================================== -->
+    <section class="mx-auto max-w-[1100px] px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-24">
+
+        <!-- Category Filters -->
+        <div class="fade-in-up mb-8 flex gap-2 overflow-x-auto pb-2">
+
+            <button
+                type="button"
+                class="category-tab active shrink-0 rounded-xl border border-black/5 px-4 py-2.5 text-xs font-semibold dark:border-white/5"
+                data-category="all">
+                All
+            </button>
+
+            <button
+                type="button"
+                class="category-tab shrink-0 rounded-xl border border-black/5 px-4 py-2.5 text-xs font-semibold text-zinc-500 dark:border-white/5"
+                data-category="general">
+                General
+            </button>
+
+            <button
+                type="button"
+                class="category-tab shrink-0 rounded-xl border border-black/5 px-4 py-2.5 text-xs font-semibold text-zinc-500 dark:border-white/5"
+                data-category="products">
+                Products
+            </button>
+
+            <button
+                type="button"
+                class="category-tab shrink-0 rounded-xl border border-black/5 px-4 py-2.5 text-xs font-semibold text-zinc-500 dark:border-white/5"
+                data-category="payments">
+                Payments
+            </button>
+
+            <button
+                type="button"
+                class="category-tab shrink-0 rounded-xl border border-black/5 px-4 py-2.5 text-xs font-semibold text-zinc-500 dark:border-white/5"
+                data-category="orders">
+                Orders
+            </button>
+
+            <button
+                type="button"
+                class="category-tab shrink-0 rounded-xl border border-black/5 px-4 py-2.5 text-xs font-semibold text-zinc-500 dark:border-white/5"
+                data-category="refunds">
+                Refunds
+            </button>
+
+        </div>
+
+
+        <!-- FAQ List -->
+        <div id="faqList"
+             class="space-y-3">
+
+            <!-- GENERAL -->
+            <article
+                class="faq-item glass rounded-2xl"
+                data-category="general"
+                data-question="What is Prince Digital Hub?">
+
+                <button
+                    type="button"
+                    class="faq-question flex w-full items-center justify-between gap-5 px-5 py-5 text-left sm:px-6"
+                    aria-expanded="false">
+
+                    <span class="text-sm font-semibold">
+                        What is Prince Digital Hub?
+                    </span>
+
+                    <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-black/5 dark:bg-white/5">
+                        <i class="faq-chevron ph ph-caret-down text-sm"></i>
+                    </span>
+
+                </button>
+
+                <div class="faq-answer">
+
+                    <div class="faq-answer-inner">
+
+                        <div class="px-5 pb-5 text-xs leading-6 text-zinc-500 sm:px-6">
+                            Prince Digital Hub is a digital products marketplace
+                            where customers can discover and purchase useful
+                            digital products such as templates, E-Books,
+                            courses, and design assets.
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <article
+                class="faq-item glass rounded-2xl"
+                data-category="general"
+                data-question="How do I browse products?">
+
+                <button
+                    type="button"
+                    class="faq-question flex w-full items-center justify-between gap-5 px-5 py-5 text-left sm:px-6"
+                    aria-expanded="false">
+
+                    <span class="text-sm font-semibold">
+                        How do I browse products?
+                    </span>
+
+                    <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-black/5 dark:bg-white/5">
+                        <i class="faq-chevron ph ph-caret-down text-sm"></i>
+                    </span>
+
+                </button>
+
+                <div class="faq-answer">
+
+                    <div class="faq-answer-inner">
+
+                        <div class="px-5 pb-5 text-xs leading-6 text-zinc-500 sm:px-6">
+                            Open the Products page from the navigation.
+                            You can search products and filter them by
+                            category to find what you need quickly.
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <article
+                class="faq-item glass rounded-2xl"
+                data-category="general"
+                data-question="Do I need an account to purchase?">
+
+                <button
+                    type="button"
+                    class="faq-question flex w-full items-center justify-between gap-5 px-5 py-5 text-left sm:px-6"
+                    aria-expanded="false">
+
+                    <span class="text-sm font-semibold">
+                        Do I need an account to purchase a product?
+                    </span>
+
+                    <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-black/5 dark:bg-white/5">
+                        <i class="faq-chevron ph ph-caret-down text-sm"></i>
+                    </span>
+
+                </button>
+
+                <div class="faq-answer">
+
+                    <div class="faq-answer-inner">
+
+                        <div class="px-5 pb-5 text-xs leading-6 text-zinc-500 sm:px-6">
+                            No traditional customer account is required.
+                            Your cart and certain store information are
+                            maintained locally in your browser.
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- PRODUCTS -->
+            <article
+                class="faq-item glass rounded-2xl"
+                data-category="products"
+                data-question="What types of digital products are available?">
+
+                <button
+                    type="button"
+                    class="faq-question flex w-full items-center justify-between gap-5 px-5 py-5 text-left sm:px-6"
+                    aria-expanded="false">
+
+                    <span class="text-sm font-semibold">
+                        What types of digital products are available?
+                    </span>
+
+                    <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-black/5 dark:bg-white/5">
+                        <i class="faq-chevron ph ph-caret-down text-sm"></i>
+                    </span>
+
+                </button>
+
+                <div class="faq-answer">
+
+                    <div class="faq-answer-inner">
+
+                        <div class="px-5 pb-5 text-xs leading-6 text-zinc-500 sm:px-6">
+                            Products can include Templates, E-Books,
+                            Courses, and Design resources. Availability
+                            depends on the products currently published
+                            in the store.
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <article
+                class="faq-item glass rounded-2xl"
+                data-category="products"
+                data-question="How can I see product details before buying?">
+
+                <button
+                    type="button"
+                    class="faq-question flex w-full items-center justify-between gap-5 px-5 py-5 text-left sm:px-6"
+                    aria-expanded="false">
+
+                    <span class="text-sm font-semibold">
+                        How can I see product details before buying?
+                    </span>
+
+                    <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-black/5 dark:bg-white/5">
+                        <i class="faq-chevron ph ph-caret-down text-sm"></i>
+                    </span>
+
+                </button>
+
+                <div class="faq-answer">
+
+                    <div class="faq-answer-inner">
+
+                        <div class="px-5 pb-5 text-xs leading-6 text-zinc-500 sm:px-6">
+                            Open a product card to access its dedicated
+                            product-detail page. Depending on the product,
+                            you may see its description, images, video,
+                            rating, FAQs, testimonials, and purchase options.
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <article
+                class="faq-item glass rounded-2xl"
+                data-category="products"
+                data-question="Are digital products delivered physically?">
+
+                <button
+                    type="button"
+                    class="faq-question flex w-full items-center justify-between gap-5 px-5 py-5 text-left sm:px-6"
+                    aria-expanded="false">
+
+                    <span class="text-sm font-semibold">
+                        Are digital products delivered physically?
+                    </span>
+
+                    <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-black/5 dark:bg-white/5">
+                        <i class="faq-chevron ph ph-caret-down text-sm"></i>
+                    </span>
+
+                </button>
+
+                <div class="faq-answer">
+
+                    <div class="faq-answer-inner">
+
+                        <div class="px-5 pb-5 text-xs leading-6 text-zinc-500 sm:px-6">
+                            No. Products sold through Prince Digital Hub
+                            are digital products. Delivery is handled
+                            digitally through the available download or
+                            access link.
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- PAYMENTS -->
+            <article
+                class="faq-item glass rounded-2xl"
+                data-category="payments"
+                data-question="Which payment gateway is used?">
+
+                <button
+                    type="button"
+                    class="faq-question flex w-full items-center justify-between gap-5 px-5 py-5 text-left sm:px-6"
+                    aria-expanded="false">
+
+                    <span class="text-sm font-semibold">
+                        Which payment gateway is used?
+                    </span>
+
+                    <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-black/5 dark:bg-white/5">
+                        <i class="faq-chevron ph ph-caret-down text-sm"></i>
+                    </span>
+
+                </button>
+
+                <div class="faq-answer">
+
+                    <div class="faq-answer-inner">
+
+                        <div class="px-5 pb-5 text-xs leading-6 text-zinc-500 sm:px-6">
+                            Checkout is designed to use Razorpay Checkout
+                            for payment processing. The exact payment
+                            methods shown depend on Razorpay and the
+                            payment options available to you.
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <article
+                class="faq-item glass rounded-2xl"
+                data-category="payments"
+                data-question="Is my payment information stored by the website?">
+
+                <button
+                    type="button"
+                    class="faq-question flex w-full items-center justify-between gap-5 px-5 py-5 text-left sm:px-6"
+                    aria-expanded="false">
+
+                    <span class="text-sm font-semibold">
+                        Is my payment information stored by the website?
+                    </span>
+
+                    <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-black/5 dark:bg-white/5">
+                        <i class="faq-chevron ph ph-caret-down text-sm"></i>
+                    </span>
+
+                </button>
+
+                <div class="faq-answer">
+
+                    <div class="faq-answer-inner">
+
+                        <div class="px-5 pb-5 text-xs leading-6 text-zinc-500 sm:px-6">
+                            The front-end store does not need to store your
+                            card or banking credentials. Payment processing
+                            is handled through the Razorpay checkout flow.
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <article
+                class="faq-item glass rounded-2xl"
+                data-category="payments"
+                data-question="Why does my checkout total differ from the product price?">
+
+                <button
+                    type="button"
+                    class="faq-question flex w-full items-center justify-between gap-5 px-5 py-5 text-left sm:px-6"
+                    aria-expanded="false">
+
+                    <span class="text-sm font-semibold">
+                        Why does my checkout total differ from the product price?
+                    </span>
+
+                    <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-black/5 dark:bg-white/5">
+                        <i class="faq-chevron ph ph-caret-down text-sm"></i>
+                    </span>
+
+                </button>
+
+                <div class="faq-answer">
+
+                    <div class="faq-answer-inner">
+
+                        <div class="px-5 pb-5 text-xs leading-6 text-zinc-500 sm:px-6">
+                            The checkout page may calculate applicable tax
+                            and payment-related fees in addition to the
+                            listed product price. Always review the final
+                            order summary before completing payment.
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- ORDERS -->
+            <article
+                class="faq-item glass rounded-2xl"
+                data-category="orders"
+                data-question="What happens after successful payment?">
+
+                <button
+                    type="button"
+                    class="faq-question flex w-full items-center justify-between gap-5 px-5 py-5 text-left sm:px-6"
+                    aria-expanded="false">
+
+                    <span class="text-sm font-semibold">
+                        What happens after successful payment?
+                    </span>
+
+                    <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-black/5 dark:bg-white/5">
+                        <i class="faq-chevron ph ph-caret-down text-sm"></i>
+                    </span>
+
+                </button>
+
+                <div class="faq-answer">
+
+                    <div class="faq-answer-inner">
+
+                        <div class="px-5 pb-5 text-xs leading-6 text-zinc-500 sm:px-6">
+                            After successful payment, the store can create
+                            an order record and show an order-success page
+                            containing the relevant order information and
+                            available digital download link.
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <article
+                class="faq-item glass rounded-2xl"
+                data-category="orders"
+                data-question="Where can I find my order ID?">
+
+                <button
+                    type="button"
+                    class="faq-question flex w-full items-center justify-between gap-5 px-5 py-5 text-left sm:px-6"
+                    aria-expanded="false">
+
+                    <span class="text-sm font-semibold">
+                        Where can I find my order ID?
+                    </span>
+
+                    <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-black/5 dark:bg-white/5">
+                        <i class="faq-chevron ph ph-caret-down text-sm"></i>
+                    </span>
+
+                </button>
+
+                <div class="faq-answer">
+
+                    <div class="faq-answer-inner">
+
+                        <div class="px-5 pb-5 text-xs leading-6 text-zinc-500 sm:px-6">
+                            Your order ID is generated during checkout and
+                            is displayed on the payment-success/order page.
+                            Keep it available when contacting support.
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <article
+                class="faq-item glass rounded-2xl"
+                data-category="orders"
+                data-question="I paid but did not receive my download. What should I do?">
+
+                <button
+                    type="button"
+                    class="faq-question flex w-full items-center justify-between gap-5 px-5 py-5 text-left sm:px-6"
+                    aria-expanded="false">
+
+                    <span class="text-sm font-semibold">
+                        I paid but did not receive my download. What should I do?
+                    </span>
+
+                    <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-black/5 dark:bg-white/5">
+                        <i class="faq-chevron ph ph-caret-down text-sm"></i>
+                    </span>
+
+                </button>
+
+                <div class="faq-answer">
+
+                    <div class="faq-answer-inner">
+
+                        <div class="px-5 pb-5 text-xs leading-6 text-zinc-500 sm:px-6">
+                            First, check the payment-success page and any
+                            confirmation email. If the download is still
+                            unavailable, contact support with your order ID,
+                            payment ID, and checkout email.
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- REFUNDS -->
+            <article
+                class="faq-item glass rounded-2xl"
+                data-category="refunds"
+                data-question="Do you offer refunds?">
+
+                <button
+                    type="button"
+                    class="faq-question flex w-full items-center justify-between gap-5 px-5 py-5 text-left sm:px-6"
+                    aria-expanded="false">
+
+                    <span class="text-sm font-semibold">
+                        Do you offer refunds?
+                    </span>
+
+                    <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-black/5 dark:bg-white/5">
+                        <i class="faq-chevron ph ph-caret-down text-sm"></i>
+                    </span>
+
+                </button>
+
+                <div class="faq-answer">
+
+                    <div class="faq-answer-inner">
+
+                        <div class="px-5 pb-5 text-xs leading-6 text-zinc-500 sm:px-6">
+                            Refund eligibility is governed by the current
+                            Refund Policy. Please review that page before
+                            submitting a refund request.
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <article
+                class="faq-item glass rounded-2xl"
+                data-category="refunds"
+                data-question="How do I request a refund?">
+
+                <button
+                    type="button"
+                    class="faq-question flex w-full items-center justify-between gap-5 px-5 py-5 text-left sm:px-6"
+                    aria-expanded="false">
+
+                    <span class="text-sm font-semibold">
+                        How do I request a refund?
+                    </span>
+
+                    <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-black/5 dark:bg-white/5">
+                        <i class="faq-chevron ph ph-caret-down text-sm"></i>
+                    </span>
+
+                </button>
+
+                <div class="faq-answer">
+
+                    <div class="faq-answer-inner">
+
+                        <div class="px-5 pb-5 text-xs leading-6 text-zinc-500 sm:px-6">
+                            Contact support using the Contact page and
+                            provide your order ID, payment details, the
+                            email used for purchase, and the reason for
+                            your request.
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <article
+                class="faq-item glass rounded-2xl"
+                data-category="refunds"
+                data-question="How long does a refund take?">
+
+                <button
+                    type="button"
+                    class="faq-question flex w-full items-center justify-between gap-5 px-5 py-5 text-left sm:px-6"
+                    aria-expanded="false">
+
+                    <span class="text-sm font-semibold">
+                        How long does a refund take?
+                    </span>
+
+                    <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-black/5 dark:bg-white/5">
+                        <i class="faq-chevron ph ph-caret-down text-sm"></i>
+                    </span>
+
+                </button>
+
+                <div class="faq-answer">
+
+                    <div class="faq-answer-inner">
+
+                        <div class="px-5 pb-5 text-xs leading-6 text-zinc-500 sm:px-6">
+                            Processing time can depend on the review process
+                            and payment provider. Any applicable refund
+                            timeline will be communicated after your request
+                            is reviewed.
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- MORE GENERAL -->
+            <article
+                class="faq-item glass rounded-2xl"
+                data-category="general"
+                data-question="How can I contact Prince Digital Hub?">
+
+                <button
+                    type="button"
+                    class="faq-question flex w-full items-center justify-between gap-5 px-5 py-5 text-left sm:px-6"
+                    aria-expanded="false">
+
+                    <span class="text-sm font-semibold">
+                        How can I contact Prince Digital Hub?
+                    </span>
+
+                    <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-black/5 dark:bg-white/5">
+                        <i class="faq-chevron ph ph-caret-down text-sm"></i>
+                    </span>
+
+                </button>
+
+                <div class="faq-answer">
+
+                    <div class="faq-answer-inner">
+
+                        <div class="px-5 pb-5 text-xs leading-6 text-zinc-500 sm:px-6">
+                            You can use the Contact page or email
+                            princeadmin01@gmail.com for support and general
+                            inquiries.
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <article
+                class="faq-item glass rounded-2xl"
+                data-category="general"
+                data-question="Can I use the website on mobile?">
+
+                <button
+                    type="button"
+                    class="faq-question flex w-full items-center justify-between gap-5 px-5 py-5 text-left sm:px-6"
+                    aria-expanded="false">
+
+                    <span class="text-sm font-semibold">
+                        Can I use the website on mobile?
+                    </span>
+
+                    <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-black/5 dark:bg-white/5">
+                        <i class="faq-chevron ph ph-caret-down text-sm"></i>
+                    </span>
+
+                </button>
+
+                <div class="faq-answer">
+
+                    <div class="faq-answer-inner">
+
+                        <div class="px-5 pb-5 text-xs leading-6 text-zinc-500 sm:px-6">
+                            Yes. The store interface is designed to work
+                            responsively across mobile phones, tablets,
+                            laptops, desktops, and larger displays.
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+        </div>
+
+
+        <!-- Empty Search State -->
+        <div id="emptyState"
+             class="hidden py-16 text-center">
+
+            <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-black/5 dark:bg-white/5">
+                <i class="ph ph-magnifying-glass-minus text-2xl text-zinc-500"></i>
+            </div>
+
+            <h3 class="mt-5 text-base font-bold">
+                No matching questions
+            </h3>
+
+            <p class="mx-auto mt-2 max-w-md text-xs leading-6 text-zinc-500">
+                Try a different search term or choose another FAQ category.
+            </p>
+
+            <button
+                id="resetSearch"
+                type="button"
+                class="secondary-btn mt-5 rounded-xl border border-black/5 px-4 py-3 text-xs font-semibold dark:border-white/5">
+                Clear Search
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         CTA
+    ====================================================== -->
+    <section class="mx-auto max-w-[1100px] px-4 pb-16 sm:px-6 lg:px-8 lg:pb-24">
+
+        <div class="relative overflow-hidden rounded-[2rem] border border-black/5 bg-black/[.025] p-8 dark:border-white/5 dark:bg-white/[.025] sm:p-12">
+
+            <div class="relative z-10 flex flex-col gap-7 lg:flex-row lg:items-center lg:justify-between">
+
+                <div class="max-w-2xl">
+
+                    <p class="font-mono text-[9px] uppercase tracking-[.2em] text-zinc-500">
+                        Still Need Help?
+                    </p>
+
+                    <h2 class="mt-3 text-2xl font-bold tracking-[-.035em] sm:text-3xl">
+                        Can't find your answer?
+                    </h2>
+
+                    <p class="mt-3 text-xs leading-6 text-zinc-500">
+                        Send us a message and our support team will help
+                        you with your question.
+                    </p>
+
+                </div>
+
+
+                <a href="contact.html"
+                   class="btn-shine inline-flex shrink-0 items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-sm font-semibold">
+
+                    Contact Support
+
+                    <i class="ph ph-arrow-up-right"></i>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- =========================================================
+     AI ASSISTANT
+========================================================= -->
+<div id="chatbotContainer"
+     class="fixed bottom-5 right-5 z-[70]">
+
+    <div id="chatWindow"
+         class="mb-3 hidden w-[calc(100vw-40px)] max-w-[360px] overflow-hidden rounded-3xl border border-black/5 bg-[#f5f5f7] shadow-2xl dark:border-white/5 dark:bg-[#111111]">
+
+        <!-- Chat Header -->
+        <div class="flex items-center justify-between border-b border-black/5 px-4 py-3 dark:border-white/5">
+
+            <div class="flex items-center gap-3">
+
+                <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-black text-white dark:bg-white dark:text-black">
+                    <i class="ph ph-sparkle"></i>
+                </div>
+
+                <div>
+
+                    <p class="text-xs font-bold">
+                        PDH Assistant
+                    </p>
+
+                    <p class="font-mono text-[8px] uppercase tracking-wider text-zinc-500">
+                        Online
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <button
+                id="closeChat"
+                type="button"
+                aria-label="Close assistant"
+                class="flex h-8 w-8 items-center justify-center rounded-lg text-zinc-500 hover:bg-black/5 dark:hover:bg-white/5">
+
+                <i class="ph ph-x"></i>
+
+            </button>
+
+        </div>
+
+
+        <!-- Messages -->
+        <div id="chatMessages"
+             class="h-[310px] space-y-3 overflow-y-auto p-4">
+
+            <div class="flex gap-2">
+
+                <div class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-black/5 dark:bg-white/5">
+                    <i class="ph ph-sparkle text-xs"></i>
+                </div>
+
+                <div class="max-w-[80%] rounded-2xl rounded-tl-md bg-black/5 px-3 py-2.5 text-[11px] leading-5 dark:bg-white/5">
+                    Hi! I'm the Prince Digital Hub assistant. Ask me about products, payments, orders, downloads, or refunds.
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Input -->
+        <form id="chatForm"
+              class="flex gap-2 border-t border-black/5 p-3 dark:border-white/5">
+
+            <input
+                id="chatInput"
+                type="text"
+                autocomplete="off"
+                class="min-w-0 flex-1 rounded-xl border border-black/5 bg-black/[.025] px-3 py-2.5 text-xs outline-none dark:border-white/5 dark:bg-white/[.025]"
+                placeholder="Ask something...">
+
+            <button
+                type="submit"
+                aria-label="Send message"
+                class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-black text-white transition hover:scale-105 dark:bg-white dark:text-black">
+
+                <i class="ph ph-paper-plane-tilt"></i>
+
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <!-- Floating Button -->
+    <button
+        id="chatToggle"
+        type="button"
+        aria-label="Open AI Assistant"
+        class="flex h-14 w-14 items-center justify-center rounded-2xl bg-black text-white shadow-2xl transition hover:scale-105 dark:bg-white dark:text-black">
+
+        <i id="chatToggleIcon" class="ph ph-sparkle text-xl"></i>
+
+    </button>
+
+</div>
+
+
+<!-- =========================================================
+     FOOTER
+========================================================= -->
+<footer class="border-t border-black/5 dark:border-white/5">
+
+    <div class="mx-auto max-w-[1440px] px-4 py-12 sm:px-6 lg:px-8">
+
+        <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+
+            <div class="lg:col-span-2">
+
+                <a href="index.html"
+                   class="inline-flex items-center gap-3">
+
+                    <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-[#1d1d1f] text-white dark:bg-white dark:text-black">
+                        <i class="ph ph-cube text-xl"></i>
+                    </div>
+
+                    <span class="text-sm font-bold">
+                        Prince Digital Hub
+                    </span>
+
+                </a>
+
+                <p class="mt-4 max-w-md text-xs leading-6 text-zinc-500">
+                    A modern digital marketplace for useful templates,
+                    E-Books, courses, design assets, and more.
+                </p>
+
+            </div>
+
+
+            <div>
+
+                <p class="font-mono text-[9px] uppercase tracking-[.2em] text-zinc-500">
+                    Store
+                </p>
+
+                <div class="mt-4 space-y-3">
+
+                    <a href="products.html"
+                       class="block text-xs text-zinc-500 hover:text-current">
+                        All Products
+                    </a>
+
+                    <a href="cart.html"
+                       class="block text-xs text-zinc-500 hover:text-current">
+                        Shopping Cart
+                    </a>
+
+                    <a href="faq.html"
+                       class="block text-xs text-zinc-500 hover:text-current">
+                        FAQ
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <div>
+
+                <p class="font-mono text-[9px] uppercase tracking-[.2em] text-zinc-500">
+                    Company
+                </p>
+
+                <div class="mt-4 space-y-3">
+
+                    <a href="about.html"
+                       class="block text-xs text-zinc-500 hover:text-current">
+                        About
+                    </a>
+
+                    <a href="contact.html"
+                       class="block text-xs text-zinc-500 hover:text-current">
+                        Contact
+                    </a>
+
+                    <a href="privacy.html"
+                       class="block text-xs text-zinc-500 hover:text-current">
+                        Privacy
+                    </a>
+
+                    <a href="terms.html"
+                       class="block text-xs text-zinc-500 hover:text-current">
+                        Terms
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="mt-10 flex flex-col gap-3 border-t border-black/5 pt-6 dark:border-white/5 sm:flex-row sm:items-center sm:justify-between">
+
+            <p class="text-[10px] text-zinc-500">
+                © <span id="currentYear"></span> Prince Digital Hub.
+                All rights reserved.
+            </p>
+
+            <div class="flex items-center gap-2">
+
+                <span class="h-1.5 w-1.5 rounded-full bg-current"></span>
+
+                <span class="font-mono text-[9px] uppercase tracking-wider text-zinc-500">
+                    Digital. Simple. Reliable.
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+<script>
+    /* =========================================================
+       PRINCE DIGITAL HUB — FAQ
+    ========================================================= */
+
+    const STORAGE = {
+        theme: 'pdh_theme',
+        cart: 'pdh_cart'
+    };
+
+
+    /* =========================================================
+       THEME
+    ========================================================= */
+
+    const themeToggle =
+        document.getElementById('themeToggle');
+
+    const themeIcon =
+        document.getElementById('themeIcon');
+
+
+    function updateThemeIcon() {
+
+        const isDark =
+            document.documentElement.classList.contains('dark');
+
+        themeIcon.className =
+            isDark
+                ? 'ph ph-sun text-lg'
+                : 'ph ph-moon text-lg';
+    }
+
+
+    themeToggle.addEventListener(
+        'click',
+        () => {
+
+            const html =
+                document.documentElement;
+
+            const isDark =
+                html.classList.contains('dark');
+
+
+            if (isDark) {
+
+                html.classList.remove('dark');
+
+                localStorage.setItem(
+                    STORAGE.theme,
+                    'light'
+                );
+
+            } else {
+
+                html.classList.add('dark');
+
+                localStorage.setItem(
+                    STORAGE.theme,
+                    'dark'
+                );
+            }
+
+
+            updateThemeIcon();
+        }
+    );
+
+
+    updateThemeIcon();
+
+
+    /* =========================================================
+       MOBILE MENU
+    ========================================================= */
+
+    const menuToggle =
+        document.getElementById('menuToggle');
+
+    const mobileMenu =
+        document.getElementById('mobileMenu');
+
+    const menuIcon =
+        document.getElementById('menuIcon');
+
+
+    menuToggle.addEventListener(
+        'click',
+        () => {
+
+            mobileMenu.classList.toggle('open');
+
+            const isOpen =
+                mobileMenu.classList.contains('open');
+
+            menuIcon.className =
+                isOpen
+                    ? 'ph ph-x text-xl'
+                    : 'ph ph-list text-xl';
+        }
+    );
+
+
+    document
+        .querySelectorAll('#mobileMenu a')
+        .forEach(link => {
+
+            link.addEventListener(
+                'click',
+                () => {
+
+                    mobileMenu.classList.remove('open');
+
+                    menuIcon.className =
+                        'ph ph-list text-xl';
+                }
+            );
+        });
+
+
+    /* =========================================================
+       CART BADGE
+    ========================================================= */
+
+    function getCart() {
+
+        try {
+
+            return JSON.parse(
+                localStorage.getItem(
+                    STORAGE.cart
+                ) || '[]'
+            );
+
+        } catch {
+
+            return [];
+        }
+    }
+
+
+    function updateCartBadge() {
+
+        const cart =
+            getCart();
+
+        const quantity =
+            cart.reduce(
+                (sum, item) =>
+                    sum + Number(item.quantity || 1),
+                0
+            );
+
+
+        const badge =
+            document.getElementById('cartBadge');
+
+
+        if (quantity > 0) {
+
+            badge.textContent =
+                quantity > 99
+                    ? '99+'
+                    : quantity;
+
+            badge.classList.remove('hidden');
+
+        } else {
+
+            badge.classList.add('hidden');
+        }
+    }
+
+
+    updateCartBadge();
+
+
+    /* =========================================================
+       FAQ ACCORDION
+    ========================================================= */
+
+    const faqItems =
+        [...document.querySelectorAll('.faq-item')];
+
+    const faqQuestions =
+        document.querySelectorAll('.faq-question');
+
+
+    faqQuestions.forEach(
+        button => {
+
+            button.addEventListener(
+                'click',
+                () => {
+
+                    const item =
+                        button.closest('.faq-item');
+
+                    const wasOpen =
+                        item.classList.contains('open');
+
+
+                    /*
+                     * Close all other items.
+                     */
+                    faqItems.forEach(
+                        other => {
+
+                            if (other !== item) {
+
+                                other.classList.remove(
+                                    'open'
+                                );
+
+                                const otherButton =
+                                    other.querySelector(
+                                        '.faq-question'
+                                    );
+
+                                if (otherButton) {
+
+                                    otherButton.setAttribute(
+                                        'aria-expanded',
+                                        'false'
+                                    );
+                                }
+                            }
+                        }
+                    );
+
+
+                    /*
+                     * Toggle selected item.
+                     */
+                    if (wasOpen) {
+
+                        item.classList.remove(
+                            'open'
+                        );
+
+                        button.setAttribute(
+                            'aria-expanded',
+                            'false'
+                        );
+
+                    } else {
+
+                        item.classList.add(
+                            'open'
+                        );
+
+                        button.setAttribute(
+                            'aria-expanded',
+                            'true'
+                        );
+                    }
+                }
+            );
+        }
+    );
+
+
+    /* =========================================================
+       FAQ FILTERING
+    ========================================================= */
+
+    const categoryTabs =
+        document.querySelectorAll(
+            '.category-tab'
+        );
+
+    const faqSearch =
+        document.getElementById(
+            'faqSearch'
+        );
+
+    const emptyState =
+        document.getElementById(
+            'emptyState'
+        );
+
+
+    let activeCategory =
+        'all';
+
+
+    function filterFAQs() {
+
+        const query =
+            faqSearch.value
+                .trim()
+                .toLowerCase();
+
+
+        let visibleCount =
+            0;
+
+
+        faqItems.forEach(
+            item => {
+
+                const category =
+                    item.dataset.category || '';
+
+                const question =
+                    item.dataset.question || '';
+
+                const content =
+                    item.textContent || '';
+
+
+                const categoryMatch =
+                    activeCategory === 'all' ||
+                    category === activeCategory;
+
+
+                const searchMatch =
+                    !query ||
+                    question
+                        .toLowerCase()
+                        .includes(query) ||
+                    content
+                        .toLowerCase()
+                        .includes(query);
+
+
+                const visible =
+                    categoryMatch &&
+                    searchMatch;
+
+
+                if (visible) {
+
+                    item.classList.remove(
+                        'hidden'
+                    );
+
+                    visibleCount++;
+
+                } else {
+
+                    item.classList.add(
+                        'hidden'
+                    );
+
+                    item.classList.remove(
+                        'open'
+                    );
+
+                    const button =
+                        item.querySelector(
+                            '.faq-question'
+                        );
+
+                    if (button) {
+
+                        button.setAttribute(
+                            'aria-expanded',
+                            'false'
+                        );
+                    }
+                }
+            }
+        );
+
+
+        emptyState.classList.toggle(
+            'hidden',
+            visibleCount !== 0
+        );
+    }
+
+
+    categoryTabs.forEach(
+        tab => {
+
+            tab.addEventListener(
+                'click',
+                () => {
+
+                    categoryTabs.forEach(
+                        item => {
+
+                            item.classList.remove(
+                                'active'
+                            );
+
+                            item.classList.add(
+                                'text-zinc-500'
+                            );
+                        }
+                    );
+
+
+                    tab.classList.add(
+                        'active'
+                    );
+
+                    tab.classList.remove(
+                        'text-zinc-500'
+                    );
+
+
+                    activeCategory =
+                        tab.dataset.category ||
+                        'all';
+
+
+                    filterFAQs();
+                }
+            );
+        }
+    );
+
+
+    faqSearch.addEventListener(
+        'input',
+        filterFAQs
+    );
+
+
+    document
+        .getElementById('resetSearch')
+        .addEventListener(
+            'click',
+            () => {
+
+                faqSearch.value =
+                    '';
+
+                activeCategory =
+                    'all';
+
+
+                categoryTabs.forEach(
+                    tab => {
+
+                        const active =
+                            tab.dataset.category === 'all';
+
+                        tab.classList.toggle(
+                            'active',
+                            active
+                        );
+
+                        tab.classList.toggle(
+                            'text-zinc-500',
+                            !active
+                        );
+                    }
+                );
+
+
+                filterFAQs();
+            }
+        );
+
+
+    /* =========================================================
+       AI ASSISTANT
+    ========================================================= */
+
+    const chatToggle =
+        document.getElementById('chatToggle');
+
+    const chatToggleIcon =
+        document.getElementById('chatToggleIcon');
+
+    const chatWindow =
+        document.getElementById('chatWindow');
+
+    const closeChat =
+        document.getElementById('closeChat');
+
+    const chatForm =
+        document.getElementById('chatForm');
+
+    const chatInput =
+        document.getElementById('chatInput');
+
+    const chatMessages =
+        document.getElementById('chatMessages');
+
+
+    let chatOpen = false;
+
+
+    function toggleChat() {
+
+        chatOpen =
+            !chatOpen;
+
+
+        if (chatOpen) {
+
+            chatWindow.classList.remove(
+                'hidden'
+            );
+
+            chatWindow.classList.add(
+                'pop-in'
+            );
+
+            chatToggleIcon.className =
+                'ph ph-x text-xl';
+
+            setTimeout(
+                () => chatInput.focus(),
+                100
+            );
+
+        } else {
+
+            chatWindow.classList.add(
+                'hidden'
+            );
+
+            chatToggleIcon.className =
+                'ph ph-sparkle text-xl';
+        }
+    }
+
+
+    chatToggle.addEventListener(
+        'click',
+        toggleChat
+    );
+
+
+    closeChat.addEventListener(
+        'click',
+        () => {
+
+            if (chatOpen) {
+                toggleChat();
+            }
+        }
+    );
+
+
+    function escapeHTML(value) {
+
+        return String(value)
+            .replaceAll('&', '&amp;')
+            .replaceAll('<', '&lt;')
+            .replaceAll('>', '&gt;')
+            .replaceAll('"', '&quot;')
+            .replaceAll("'", '&#039;');
+    }
+
+
+    function appendChatMessage(
+        text,
+        sender = 'bot'
+    ) {
+
+        const wrapper =
+            document.createElement('div');
+
+
+        if (sender === 'user') {
+
+            wrapper.className =
+                'flex justify-end';
+
+            wrapper.innerHTML = `
+                <div class="max-w-[80%] rounded-2xl rounded-tr-md bg-black px-3 py-2.5 text-[11px] leading-5 text-white dark:bg-white dark:text-black">
+                    ${escapeHTML(text)}
+                </div>
+            `;
+
+        } else {
+
+            wrapper.className =
+                'flex gap-2';
+
+            wrapper.innerHTML = `
+                <div class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-black/5 dark:bg-white/5">
+                    <i class="ph ph-sparkle text-xs"></i>
+                </div>
+
+                <div class="max-w-[80%] rounded-2xl rounded-tl-md bg-black/5 px-3 py-2.5 text-[11px] leading-5 dark:bg-white/5">
+                    ${escapeHTML(text)}
+                </div>
+            `;
+        }
+
+
+        chatMessages.appendChild(
+            wrapper
+        );
+
+
+        chatMessages.scrollTop =
+            chatMessages.scrollHeight;
+    }
+
+
+    function appendTyping() {
+
+        const typing =
+            document.createElement('div');
+
+        typing.id =
+            'chatTyping';
+
+        typing.className =
+            'flex gap-2';
+
+
+        typing.innerHTML = `
+            <div class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-black/5 dark:bg-white/5">
+                <i class="ph ph-sparkle text-xs"></i>
+            </div>
+
+            <div class="rounded-2xl rounded-tl-md bg-black/5 px-3 py-2.5 dark:bg-white/5">
+
+                <span class="inline-flex gap-1">
+
+                    <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-current opacity-40"></span>
+
+                    <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-current opacity-60"></span>
+
+                    <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-current opacity-80"></span>
+
+                </span>
+
+            </div>
+        `;
+
+
+        chatMessages.appendChild(
+            typing
+        );
+
+
+        chatMessages.scrollTop =
+            chatMessages.scrollHeight;
+    }
+
+
+    function removeTyping() {
+
+        const typing =
+            document.getElementById(
+                'chatTyping'
+            );
+
+        if (typing) {
+            typing.remove();
+        }
+    }
+
+
+    function getBotResponse(
+        input
+    ) {
+
+        const text =
+            input
+                .toLowerCase()
+                .trim();
+
+
+        if (
+            /^(hi|hello|hey|hii|namaste)\b/.test(text)
+        ) {
+
+            return 'Hi! Welcome to Prince Digital Hub. Ask me about products, payments, orders, downloads, refunds, or store policies.';
+
+        }
+
+
+        if (
+            text.includes('what') &&
+            text.includes('prince digital hub')
+        ) {
+
+            return 'Prince Digital Hub is a digital marketplace for Templates, E-Books, Courses, Design resources, and other useful digital products.';
+
+        }
+
+
+        if (
+            text.includes('product') ||
+            text.includes('buy')
+        ) {
+
+            return 'You can browse all available products from the Products page. Open any product to view its details, price, rating, and purchase options.';
+
+        }
+
+
+        if (
+            text.includes('template')
+        ) {
+
+            return 'Templates are one of our product categories. Visit Products and use the category filter to find available Templates.';
+
+        }
+
+
+        if (
+            text.includes('ebook') ||
+            text.includes('e-book')
+        ) {
+
+            return 'E-Books are available through the Products page whenever they are published in the store.';
+
+        }
+
+
+        if (
+            text.includes('course')
+        ) {
+
+            return 'Courses can be found through the Products page. Open a course to view its description and available information.';
+
+        }
+
+
+        if (
+            text.includes('payment') ||
+            text.includes('razorpay')
+        ) {
+
+            return 'Checkout uses Razorpay. The final checkout amount can include applicable tax and payment-related fees, so review the order summary before paying.';
+
+        }
+
+
+        if (
+            text.includes('order')
+        ) {
+
+            return 'For order support, keep your order ID, payment ID, and checkout email ready and contact support through the Contact page.';
+
+        }
+
+
+        if (
+            text.includes('download')
+        ) {
+
+            return 'Digital products are delivered electronically. After successful payment, check the success/order page for the available download or access link.';
+
+        }
+
+
+        if (
+            text.includes('refund')
+        ) {
+
+            return 'Refunds are handled according to the current Refund Policy. Visit refund.html for the detailed policy and request process.';
+
+        }
+
+
+        if (
+            text.includes('contact') ||
+            text.includes('support')
+        ) {
+
+            return 'You can contact Prince Digital Hub through the Contact page or email princeadmin01@gmail.com.';
+
+        }
+
+
+        if (
+            text.includes('cart')
+        ) {
+
+            return 'Your shopping cart is stored in your browser using localStorage. Open Cart to review your products and continue to checkout.';
+
+        }
+
+
+        if (
+            text.includes('thank') ||
+            text.includes('thanks')
+        ) {
+
+            return 'You’re welcome! Let me know if there is anything else I can help with.';
+
+        }
+
+
+        return 'I can help with products, payments, orders, downloads, refunds, cart questions, and store information. Try asking one of those.';
+    }
+
+
+    chatForm.addEventListener(
+        'submit',
+        event => {
+
+            event.preventDefault();
+
+
+            const message =
+                chatInput.value.trim();
+
+
+            if (!message) {
+                return;
+            }
+
+
+            appendChatMessage(
+                message,
+                'user'
+            );
+
+
+            chatInput.value =
+                '';
+
+
+            appendTyping();
+
+
+            setTimeout(
+                () => {
+
+                    removeTyping();
+
+                    appendChatMessage(
+                        getBotResponse(message),
+                        'bot'
+                    );
+
+                },
+                550
+            );
+        }
+    );
+
+
+    /* =========================================================
+       STORAGE SYNC
+    ========================================================= */
+
+    window.addEventListener(
+        'storage',
+        event => {
+
+            if (
+                event.key === STORAGE.cart
+            ) {
+                updateCartBadge();
+            }
+
+
+            if (
+                event.key === STORAGE.theme
+            ) {
+
+                if (
+                    event.newValue === 'light'
+                ) {
+
+                    document.documentElement
+                        .classList
+                        .remove('dark');
+
+                } else {
+
+                    document.documentElement
+                        .classList
+                        .add('dark');
+                }
+
+
+                updateThemeIcon();
+            }
+        }
+    );
+
+
+    /* =========================================================
+       YEAR
+    ========================================================= */
+
+    document.getElementById(
+        'currentYear'
+    ).textContent =
+        new Date().getFullYear();
+
+
+    /*
+     * Initial FAQ state.
+     */
+    filterFAQs();
+</script>
+
+</body>
+</html>
